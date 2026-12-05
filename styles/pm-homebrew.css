@@ -1,0 +1,8 @@
+.pm5e-dialog { display: grid; gap: .75rem; padding: .5rem; }
+.pm5e-dialog label { display: flex; align-items: center; gap: .5rem; }
+.pm5e-dialog select, .pm5e-dialog input { min-width: 8rem; }
+.pm5e-card { border-left: 3px solid #a33539; padding: .4rem .7rem; margin: .3rem 0; background: rgba(125, 20, 30, .08); }
+.pm5e-card .pm5e-resource { display: inline-block; border-radius: .3rem; padding: .1rem .45rem; background: #6c2127; color: white; font-weight: bold; }
+.pm5e-hud { display: flex; gap: .35rem; flex-wrap: wrap; font-size: .85em; }
+.pm5e-hud span { padding: .15rem .35rem; border: 1px solid currentColor; border-radius: .2rem; }
+.pm5e-choice { display: grid; gap: .35rem; max-height: 45vh; overflow: auto; }

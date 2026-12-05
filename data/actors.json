@@ -1,0 +1,78 @@
+[
+  {
+    "name": "人体派装置艺术·作品名",
+    "type": "npc",
+    "img": "icons/svg/mystery-man.svg",
+    "system": {
+      "details": {
+        "alignment": "绝对中立",
+        "type": {
+          "value": "humanoid"
+        }
+      },
+      "abilities": {
+        "str": {
+          "value": 16
+        },
+        "dex": {
+          "value": 10
+        },
+        "con": {
+          "value": 16
+        },
+        "int": {
+          "value": 3
+        },
+        "wis": {
+          "value": 10
+        },
+        "cha": {
+          "value": 3
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "custom",
+          "formula": "10 + @prof",
+          "value": 12
+        },
+        "hp": {
+          "value": 150,
+          "max": 150,
+          "formula": "20d8+60"
+        },
+        "movement": {
+          "walk": 0,
+          "units": "ft"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "dr": {
+          "value": [
+            "acid",
+            "bludgeoning",
+            "cold",
+            "fire",
+            "force",
+            "lightning",
+            "necrotic",
+            "piercing",
+            "poison",
+            "psychic",
+            "radiant",
+            "slashing",
+            "thunder"
+          ]
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "ring-installation",
+        "creatorFormula": "10 + @prof",
+        "decayDays": "1d4+1"
+      }
+    }
+  }
+]

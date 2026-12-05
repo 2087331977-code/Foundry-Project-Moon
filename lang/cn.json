@@ -1,0 +1,21 @@
+{
+  "PM5E": {
+    "title": "PM 私设内容包",
+    "import": "导入 / 更新 PM 私设内容",
+    "importHint": "将九个子职业及相关特性、装备和 NPC 导入世界，并更新晋升 UUID。",
+    "importMode": "导入位置",
+    "world": "世界物品与角色文件夹",
+    "compendium": "世界物品合集（角色仍导入世界）",
+    "firstRun": "检测到 PM 内容尚未导入。现在导入吗？",
+    "complete": "PM 内容导入完成：{items} 件物品，{actors} 个角色。",
+    "gmOnly": "只有 GM 可以导入或修改 PM 内容。",
+    "missingModule": "可选模组 {module} 未启用；相关自动化将跳过。",
+    "choose": "选择能力效果",
+    "cancel": "取消",
+    "confirm": "确认",
+    "resource": "资源",
+    "insufficient": "{name} 的资源不足。",
+    "manual": "此规则需要 GM 确认或手动裁定：{name}。",
+    "error": "PM 自动化执行失败：{name}。详情见控制台。"
+  }
+}

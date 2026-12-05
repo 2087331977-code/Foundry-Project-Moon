@@ -1,0 +1,112 @@
+[
+  {
+    "name": "拇指子弹匣",
+    "type": "loot",
+    "img": "icons/svg/target.svg",
+    "system": {
+      "description": {
+        "value": "<p>最大填弹量为熟练加值的两倍。短休或长休可免费补充基础弹；特殊弹制作价格参见拇指子弹。</p>"
+      },
+      "quantity": 1,
+      "weight": 0,
+      "price": {
+        "value": 0,
+        "denomination": "gp"
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "thumb-magazine",
+        "subclass": "thumb"
+      }
+    }
+  },
+  {
+    "name": "点彩派画笔长柄刀",
+    "type": "weapon",
+    "img": "icons/svg/sword.svg",
+    "system": {
+      "description": {
+        "value": "<p>灵巧、单手、+1 长柄刀；攻击时可选择穿刺或挥砍。</p>"
+      },
+      "quantity": 1,
+      "properties": [
+        "fin",
+        "mgc"
+      ],
+      "damage": {
+        "parts": [
+          [
+            "1d10 + @mod + 1",
+            "slashing"
+          ]
+        ]
+      },
+      "attackBonus": "1"
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "ring-brush",
+        "subclass": "ring"
+      }
+    }
+  },
+  {
+    "name": "硬血武器模板",
+    "type": "weapon",
+    "img": "icons/svg/sword.svg",
+    "system": {
+      "description": {
+        "value": "<p>选择一种军用武器作为原型。攻击使用魅力；强化加值随术士等级提高。</p>"
+      },
+      "quantity": 1,
+      "properties": [
+        "mgc"
+      ],
+      "damage": {
+        "parts": [
+          [
+            "1d8 + @mod",
+            "slashing"
+          ]
+        ]
+      },
+      "ability": "cha"
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "hardblood-template",
+        "subclass": "bloodfiend-hardblood"
+      }
+    }
+  },
+  {
+    "name": "野兽派兽爪",
+    "type": "weapon",
+    "img": "icons/svg/fist.svg",
+    "system": {
+      "description": {
+        "value": "<p>灵巧魔法近战武器，可触发偷袭；浴血时伤害骰依等级提升。</p>"
+      },
+      "quantity": 1,
+      "properties": [
+        "fin",
+        "mgc"
+      ],
+      "damage": {
+        "parts": [
+          [
+            "1d8 + @mod",
+            "slashing"
+          ]
+        ]
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "ring-claw",
+        "subclass": "ring"
+      }
+    }
+  }
+]

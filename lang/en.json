@@ -1,0 +1,21 @@
+{
+  "PM5E": {
+    "title": "PM Homebrew Content",
+    "import": "Import / Update PM Content",
+    "importHint": "Import nine subclasses, related features, equipment, and NPCs, then resolve advancement UUIDs.",
+    "importMode": "Import destination",
+    "world": "World item and actor folders",
+    "compendium": "World item compendium (actor in world)",
+    "firstRun": "PM content has not been imported. Import now?",
+    "complete": "PM content imported: {items} items, {actors} actors.",
+    "gmOnly": "Only a GM can import or modify PM content.",
+    "missingModule": "Optional module {module} is inactive; associated automation is skipped.",
+    "choose": "Choose feature effect",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "resource": "Resource",
+    "insufficient": "Insufficient resource for {name}.",
+    "manual": "GM adjudication is required for {name}.",
+    "error": "PM automation failed for {name}; see console."
+  }
+}
