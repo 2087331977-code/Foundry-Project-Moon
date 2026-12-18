@@ -22,6 +22,7 @@ export function roundId() { return `${game.combat?.id ?? 'none'}:${game.combat?.
 export function tokenOf(actor) { return actor?.getActiveTokens?.()[0] ?? canvas?.tokens?.placeables?.find(t=>t.actor?.id===actor?.id); }
 export function distance(a,b) {
   const x=tokenOf(a),y=tokenOf(b); if (!x||!y) return Infinity;
+  if (typeof canvas.grid?.measurePath === 'function') return canvas.grid.measurePath([x.center,y.center]).distance;
   return canvas.grid.measureDistance(x.center,y.center);
 }
 export function allies(actor,range=Infinity) { return canvas.tokens.placeables.filter(t => t.actor && t.actor.id!==actor.id && t.document.disposition===tokenOf(actor)?.document.disposition && distance(actor,t.actor)<=range); }
@@ -43,7 +44,7 @@ export async function once(actor,name,id=turnId()) {
   if (flag(actor,`${name}Stamp`)===id) return false;
   await setFlag(actor,`${name}Stamp`,id); return true;
 }
-export async function roll(formula) { return (await new Roll(formula).evaluate({async:true})).total; }
+export async function roll(formula) { return (await new Roll(formula).evaluate()).total; }
 export async function hp(actor,delta,{floor=0,cap=true}={}) {
   if (!authority()||!actor) return;
   const h=actor.system.attributes.hp; await actor.update({'system.attributes.hp.value':Math.max(floor,Math.min(cap?Number(h.max):Infinity,Number(h.value)+delta))});
@@ -52,6 +53,12 @@ export async function tempHp(actor,value) { if(authority()&&actor) await actor.u
 export async function chat(actor,text) { if(authority()) await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),content:`<div class="pm5e-card">${text}</div>`}); }
 export async function choice(title,choices) {
   if (!authority()) return null;
+  const DialogV2 = foundry.applications?.api?.DialogV2;
+  if (DialogV2?.wait) {
+    const buttons = choices.map(([id,label],idx)=>({action:id,label,default:idx===0,callback:()=>id}));
+    buttons.push({action:'cancel',label:tr('cancel'),callback:()=>null});
+    return DialogV2.wait({window:{title},content:'<div class="pm5e-choice"></div>',buttons,rejectClose:false});
+  }
   const buttons=Object.fromEntries(choices.map(([id,label])=>[id,{label,callback:()=>id}]));
   buttons.cancel={label:tr('cancel'),callback:()=>null};
   return Dialog.wait({title,content:'<div class="pm5e-choice"></div>',buttons,default:choices[0]?.[0],close:()=>null});
@@ -81,7 +88,7 @@ export async function augmentRoll(workflow,kind,formula) {
   const property=kind==='attack'?'attackRoll':'damageRoll';
   const setter=kind==='attack'?'setAttackRoll':'setDamageRoll';
   const old=workflow?.[property]; if(!old)return false;
-  const next=await new Roll(`(${old.formula}) + (${formula})`,old.data??{}).evaluate({async:true});
+  const next=await new Roll(`(${old.formula}) + (${formula})`,old.data??{}).evaluate();
   if(typeof workflow[setter]==='function') await workflow[setter](next);
   else workflow[property]=next;
   return true;

@@ -17,7 +17,29 @@ EXPECTED={
  'ring':('rogue',{3,9,13,17}),
  'bloodfiend-hardblood':('sorcerer',{1,6,14,18}),
  'heishou-mao':('warlock',{1,6,10,14}),
+ 'collective-unconscious':('warlock',{1,3,5,6,7,9,10,14}),
  'district-21-inventor':('wizard',{2,6,10,14}),
+}
+BUILTIN_SPELLS={
+ 'warlock-spell-stride':(3,'trs','damage'),
+ 'warlock-spell-steelwind':(5,'con','attack'),
+ 'chronurgy-gift-of-alacrity':(1,'div','utility'),
+ 'chronurgy-magnify-gravity':(1,'trs','save'),
+ 'chronurgy-fortunes-favor':(2,'div','utility'),
+ 'chronurgy-immovable-object':(2,'trs','utility'),
+ 'chronurgy-pulse-wave':(3,'evo','save'),
+ 'chronurgy-gravity-sinkhole':(4,'evo','save'),
+ 'chronurgy-temporal-shunt':(5,'trs','save'),
+ 'chronurgy-tether-essence':(7,'nec','save'),
+ 'chronurgy-reality-break':(8,'con','save'),
+ 'chronurgy-dark-star':(8,'evo','save'),
+ 'chronurgy-time-ravage':(9,'nec','save'),
+ 'chronurgy-ravenous-void':(9,'evo','save'),
+ 'sea-spell-alacrity':(1,'div','utility'),
+ 'sea-spell-absorb':(1,'abj','utility'),
+ 'sea-spell-mindwhip':(2,'enc','save'),
+ 'sea-spell-waterwall':(3,'evo','utility'),
+ 'sea-spell-holyweapon':(5,'evo','save'),
 }
 
 def load(path):
@@ -29,7 +51,7 @@ def check(test,message):
 def validate():
     manifest=load('module.json')
     check(manifest['id']==ID,'manifest id')
-    check(manifest['compatibility']=={'minimum':'11','verified':'12','maximum':'13'},'Foundry compatibility')
+    check(manifest['compatibility']=={'minimum':'11','verified':'14','maximum':'14'},'Foundry compatibility')
     check(manifest['esmodules']==['scripts/main.mjs'],'entry point')
     check(not manifest.get('packs'),'broken or undeclared pack path')
     check({x['id'] for x in manifest['relationships']['systems']}=={'dnd5e'},'system relationship')
@@ -41,9 +63,9 @@ def validate():
     features=load('data/features.json')
     items=load('data/items.json')
     actors=load('data/actors.json')
-    check(len(subclasses)==9,'nine subclasses required')
-    check(len(features)>=70,'feature count')
-    check(sum(f['type']=='spell' for f in features)==20,'referenced spell count')
+    check(len(subclasses)==10,'ten subclasses required')
+    check(len(features)>=75,'feature count')
+    check(sum(f['type']=='spell' for f in features)==42,'spell count')
     feature_keys={f['flags'][ID]['key'] for f in features}
     check(len(feature_keys)==len(features),'duplicate feature key')
     keys=set()
@@ -80,11 +102,34 @@ def validate():
         check('midi-qol' in f['flags'] and isinstance(f['effects'],list),'automation data')
         check(f['system']['description']['value'],f"empty description {meta['key']}")
         if f['type']=='spell':
-            check(f['name'] in rules and meta.get('sourceName'),f"invalid spell reference: {f['name']}")
+            check(meta.get('sourceName'),f"missing spell source name: {f['name']}")
+            if meta['key'] in BUILTIN_SPELLS:
+                level,school,activity_type=BUILTIN_SPELLS[meta['key']]
+                system=f['system']
+                check(meta.get('referenceOnly') is False,f"reference-only built-in spell: {f['name']}")
+                check(meta['subclass']==('heishou-mao' if meta['key'].startswith('warlock-') else 'collective-unconscious' if meta['key'].startswith('sea-') else 'district-21-inventor'),f"spell subclass: {f['name']}")
+                check(system.get('level')==level and system.get('school')==school,f"spell level/school: {f['name']}")
+                check(system['description']['value'].startswith('<p>') and len(system['description']['value'])>80,f"spell description: {f['name']}")
+                check(system.get('actionType') and 'parts' in system.get('damage',{}) and 'ability' in system.get('save',{}),f"legacy spell fields: {f['name']}")
+                activities=system.get('activities',{})
+                check(activities and any(a['type']==activity_type for a in activities.values()),f"spell activity: {f['name']}")
+                check('onUseMacroName' in f['flags']['midi-qol'],f"midi-qol metadata: {f['name']}")
+                if system['save']['ability']:
+                    check(any(a.get('save',{}).get('ability')==[system['save']['ability']] for a in activities.values()),f"save activity: {f['name']}")
+                if system['damage']['parts']:
+                    check(any(a.get('damage',{}).get('parts') for a in activities.values()),f"damage activity: {f['name']}")
+                if meta['key'] in {'warlock-spell-stride','chronurgy-gift-of-alacrity','sea-spell-alacrity'}:
+                    expected_key='system.attributes.movement.walk' if meta['key']=='warlock-spell-stride' else 'system.attributes.init.bonus'
+                    check(any(c['key']==expected_key for e in f['effects'] for c in e['changes']),f"DAE effect: {f['name']}")
+                if meta['key']=='warlock-spell-steelwind':
+                    check(system['damage']['parts']==[['6d10','force']] and system['target']['value']==5,'steel wind attack')
+            else:
+                check(f['name'] in rules and meta.get('referenceOnly') is True,f"invalid spell reference: {f['name']}")
         if 'choiceGroup' not in meta and f['type']=='feat':
             check(f['name'] in rules,f"name absent from canonical rules: {f['name']}")
             description=' '.join(html.unescape(re.sub(r'<[^>]+>',' ',f['system']['description']['value'])).split())
             check(description in normalized_rules,f"description differs from canonical rules: {f['name']}")
+    check({f['flags'][ID]['key'] for f in features if f['type']=='spell' and f['flags'][ID].get('referenceOnly') is False}==set(BUILTIN_SPELLS),'built-in spell keys')
     check(any(x['flags'][ID]['key']=='thumb-magazine' for x in items),'magazine')
     check(any(x['flags'][ID]['key']=='hardblood-template' for x in items),'hardblood template')
     check(len(actors)==1 and actors[0]['type']=='npc','installation actor')
@@ -94,7 +139,7 @@ def validate():
     check(actor['attributes']['ac']['formula']=='10 + @prof','installation AC')
     check(len(actor['traits']['dr']['value'])==13,'installation all damage resistance')
     modules=list((ROOT/'scripts').rglob('*.mjs'))
-    check(len(modules)==13,'expected module count')
+    check(len(modules)==14,'expected module count')
     for path in modules:
         text=path.read_text(encoding='utf-8')
         for relative in re.findall(r"(?:import|export)\s+(?:[^;]*?\s+from\s+)?['\"](\.[^'\"]+)['\"]",text):

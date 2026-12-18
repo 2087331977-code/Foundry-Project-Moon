@@ -7,9 +7,10 @@ import {registerPaladin} from './paladin-confucian.mjs';
 import {registerRing} from './rogue-ring.mjs';
 import {registerBloodfiend} from './sorcerer-bloodfiend.mjs';
 import {registerMao} from './warlock-mao.mjs';
+import {registerSea} from './warlock-sea.mjs';
 import {registerTCorp} from './wizard-tcorp.mjs';
 
-const registrations=[registerYou,registerWuma,registerThumb,registerMiddle,registerPaladin,registerRing,registerBloodfiend,registerMao,registerTCorp];
+const registrations=[registerYou,registerWuma,registerThumb,registerMiddle,registerPaladin,registerRing,registerBloodfiend,registerMao,registerSea,registerTCorp];
 const lastTurnActors=new Map();
 export function registerAutomations() {
   if(game.system.id!=='dnd5e') return;
@@ -41,8 +42,11 @@ export function registerAutomations() {
     if(has(actor,'wuma-moon')) await setFlag(actor,'moonUses',prof(actor));
     if(has(actor,'mao-speed')) await setFlag(actor,'maoInitReaction',false);
     if(has(actor,'mao-speed')) await setFlag(actor,'maoInitBoostArmed',false);
+    if(has(actor,'sea-pact')) { await setFlag(actor,'seaPactUsed',false); await setFlag(actor,'seaLinkedTarget',null); }
+    if(has(actor,'sea-gaze')) await setFlag(actor,'seaLegendUsed',false);
     if(long) {
-      for(const name of ['youUndyingUsed','youDanceUsed','middleElderUsed','paladinEgoUsed','tcorpCollectionUsed','ringMasterUsed']) await setFlag(actor,name,false);
+      for(const name of ['youUndyingUsed','youDanceUsed','middleElderUsed','paladinEgoUsed','tcorpCollectionUsed','ringMasterUsed','seaEternalUsed']) await setFlag(actor,name,false);
+      await clearEffect(actor,'永远·等级暂降1级');
     }
   },'rest');
   on('updateCombat',async(combat,changes)=>{
@@ -77,6 +81,9 @@ export function registerAutomations() {
     } else if(has(actor,'middle-elder') && !flag(actor,'middleElderUsed')) {
       changes.system.attributes.hp.value=1;
       queueMicrotask(async()=>{await actor.setFlag('pm-homebrew-5e','middleElderUsed',true);await actor.setFlag('pm-homebrew-5e','middleElderPending',true);await actor.setFlag('pm-homebrew-5e','middleElderExpiry',Number(game.combat?.round??0)+1);await actor.setFlag('pm-homebrew-5e','ledger',10);await actor.update({'system.attributes.hp.temp':Math.max(Number(actor.system.attributes.hp.temp??0),2*Number(actor.system?.details?.level??17))});await chat(actor,'长兄：保持 1 HP，获得临时生命值，复仇账簿补至 10。');});
+    } else if(has(actor,'sea-eternal') && !flag(actor,'seaEternalUsed')) {
+      changes.system.attributes.hp.value=Math.max(1,Number(actor.system?.details?.level??14));
+      queueMicrotask(async()=>{await game.pmHomebrew.automations.get('sea-eternal-revive')?.(actor);});
     } else if(has(actor,'paladin-ego') && flag(actor,'egoActive')) {
       changes.system.attributes.hp.value=1;
       queueMicrotask(async()=>{

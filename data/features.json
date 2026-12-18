@@ -4050,43 +4050,6 @@
     "effects": []
   },
   {
-    "name": "阿莎德隆奔行",
-    "type": "spell",
-    "img": "icons/svg/book.svg",
-    "system": {
-      "description": {
-        "value": "<p>阿莎德隆奔行（Ashardalon's Stride）：本项仅记录原规则的法术引用。导入器会优先从已安装的 dnd5e 合集复制完整法术；若未找到，请由 GM 从合法来源补入。</p>"
-      },
-      "level": 3,
-      "school": "abj",
-      "preparation": {
-        "mode": "prepared",
-        "prepared": false
-      }
-    },
-    "flags": {
-      "pm-homebrew-5e": {
-        "key": "spell-heishou-mao-ashardalons-stride",
-        "subclass": "heishou-mao",
-        "level": 5,
-        "automationId": "spell-heishou-mao-ashardalons-stride",
-        "sourceName": "Ashardalon's Stride",
-        "referenceOnly": true
-      },
-      "chris-premades": {
-        "info": {
-          "name": "阿莎德隆奔行",
-          "version": "1.0.0",
-          "identifier": "spell-heishou-mao-ashardalons-stride"
-        }
-      },
-      "midi-qol": {
-        "onUseMacroName": ""
-      }
-    },
-    "effects": []
-  },
-  {
     "name": "行动自如",
     "type": "spell",
     "img": "icons/svg/book.svg",
@@ -4161,43 +4124,6 @@
     "effects": []
   },
   {
-    "name": "钢风斩",
-    "type": "spell",
-    "img": "icons/svg/book.svg",
-    "system": {
-      "description": {
-        "value": "<p>钢风斩（Steel Wind Strike）：本项仅记录原规则的法术引用。导入器会优先从已安装的 dnd5e 合集复制完整法术；若未找到，请由 GM 从合法来源补入。</p>"
-      },
-      "level": 5,
-      "school": "abj",
-      "preparation": {
-        "mode": "prepared",
-        "prepared": false
-      }
-    },
-    "flags": {
-      "pm-homebrew-5e": {
-        "key": "spell-heishou-mao-steel-wind-strike",
-        "subclass": "heishou-mao",
-        "level": 9,
-        "automationId": "spell-heishou-mao-steel-wind-strike",
-        "sourceName": "Steel Wind Strike",
-        "referenceOnly": true
-      },
-      "chris-premades": {
-        "info": {
-          "name": "钢风斩",
-          "version": "1.0.0",
-          "identifier": "spell-heishou-mao-steel-wind-strike"
-        }
-      },
-      "midi-qol": {
-        "onUseMacroName": ""
-      }
-    },
-    "effects": []
-  },
-  {
     "name": "假象术",
     "type": "spell",
     "img": "icons/svg/book.svg",
@@ -4233,5 +4159,2388 @@
       }
     },
     "effects": []
+  },
+  {
+    "name": "阿莎德隆奔行",
+    "type": "spell",
+    "img": "icons/magic/fire/flame-burning-fist-strike.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>阿莎德隆奔行（Ashardalon's Stride）</strong></p><p>龙焰沿着你的脚步蔓延。持续期间你的步行速度增加20尺，移动不会引发借机攻击。你每回合首次移动到某生物或无人穿戴、无人携带的物件5尺内时，它受到1d6火焰伤害。同一目标每回合只会受到此法术一次伤害。</p><p>以高于3环的法术位施放时，每高出一环，速度再增加5尺，伤害再增加1d6。每回合按施法者实际移动路径结算接触伤害。</p>"
+      },
+      "level": 3,
+      "school": "trs",
+      "activation": {
+        "type": "bonus",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 1,
+        "units": "minute"
+      },
+      "range": {
+        "value": 0,
+        "units": "self"
+      },
+      "target": {
+        "value": 0,
+        "type": "self"
+      },
+      "properties": [
+        "vocal",
+        "somatic",
+        "concentration"
+      ],
+      "actionType": "other",
+      "save": {
+        "ability": "",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "1d6",
+            "fire"
+          ]
+        ]
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "utility",
+          "name": "施放阿莎德隆奔行"
+        },
+        "pm-flame": {
+          "type": "damage",
+          "name": "移动触发：龙焰伤害",
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "1d6"
+                },
+                "types": [
+                  "fire"
+                ]
+              }
+            ]
+          },
+          "activation": {
+            "type": "special",
+            "value": 1,
+            "condition": "每名生物每回合首次触发时；不再消耗法术位"
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": []
+          }
+        }
+      },
+      "scaling": {
+        "mode": "level",
+        "formula": "1d6"
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "warlock-spell-stride",
+        "subclass": "heishou-mao",
+        "level": 3,
+        "automationId": "warlock-spell-stride",
+        "sourceName": "Ashardalon's Stride",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "阿莎德隆奔行",
+          "version": "1.0.0",
+          "identifier": "warlock-spell-stride"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": true
+      }
+    },
+    "effects": [
+      {
+        "name": "阿莎德隆奔行：速度 +20 尺",
+        "icon": "icons/magic/time/clock-stopwatch-white-blue.webp",
+        "disabled": false,
+        "transfer": false,
+        "duration": {
+          "seconds": 60
+        },
+        "changes": [
+          {
+            "key": "system.attributes.movement.walk",
+            "mode": 2,
+            "value": "+20",
+            "priority": 20
+          }
+        ],
+        "flags": {
+          "dae": {
+            "stackable": "noneName",
+            "specialDuration": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "钢风斩",
+    "type": "spell",
+    "img": "icons/magic/air/wind-tornado-spiral-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>钢风斩（Steel Wind Strike）</strong></p><p>你挥舞近战武器，选择射程内至多五个可见生物，并分别对每个目标进行一次近战法术攻击。每次命中造成6d10力场伤害。</p><p>完成所有攻击后，你可以传送到其中一个目标5尺内未被占据的位置。对每个目标分别掷攻击和伤害；传送位置由施法者选择。</p>"
+      },
+      "level": 5,
+      "school": "con",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 0,
+        "units": "inst"
+      },
+      "range": {
+        "value": 30,
+        "units": "ft"
+      },
+      "target": {
+        "value": 5,
+        "type": "creature"
+      },
+      "properties": [
+        "vocal",
+        "somatic"
+      ],
+      "actionType": "msak",
+      "save": {
+        "ability": "",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "6d10",
+            "force"
+          ]
+        ]
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "attack",
+          "name": "钢风斩",
+          "attack": {
+            "type": {
+              "value": "melee",
+              "classification": "spell"
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "6d10"
+                },
+                "types": [
+                  "force"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "warlock-spell-steelwind",
+        "subclass": "heishou-mao",
+        "level": 5,
+        "automationId": "warlock-spell-steelwind",
+        "sourceName": "Steel Wind Strike",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "钢风斩",
+          "version": "1.0.0",
+          "identifier": "warlock-spell-steelwind"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "敏锐赠礼",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>敏锐赠礼（Gift of Alacrity）</strong></p><p>触碰一名自愿生物，使其在法术持续期间的先攻检定额外获得1d8加值。重复施放不会叠加同名效果。</p>"
+      },
+      "level": 1,
+      "school": "div",
+      "activation": {
+        "type": "minute",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 8,
+        "units": "hour"
+      },
+      "range": {
+        "value": 0,
+        "units": "touch"
+      },
+      "target": {
+        "value": 1,
+        "type": "creature"
+      },
+      "properties": [
+        "vocal",
+        "somatic"
+      ],
+      "actionType": "other",
+      "save": {
+        "ability": "",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": []
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "utility",
+          "name": "敏锐赠礼"
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-gift-of-alacrity",
+        "subclass": "district-21-inventor",
+        "level": 1,
+        "automationId": "chronurgy-gift-of-alacrity",
+        "sourceName": "Gift of Alacrity",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "敏锐赠礼",
+          "version": "1.0.0",
+          "identifier": "chronurgy-gift-of-alacrity"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": true
+      }
+    },
+    "effects": [
+      {
+        "name": "敏锐赠礼：先攻 +1d8",
+        "icon": "icons/magic/time/clock-stopwatch-white-blue.webp",
+        "disabled": false,
+        "transfer": false,
+        "duration": {
+          "seconds": 28800
+        },
+        "changes": [
+          {
+            "key": "system.attributes.init.bonus",
+            "mode": 2,
+            "value": "+1d8",
+            "priority": 20
+          }
+        ],
+        "flags": {
+          "dae": {
+            "stackable": "noneName",
+            "specialDuration": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "重力放大",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>重力放大（Magnify Gravity）</strong></p><p>指定60尺内一点。以该点为中心的10尺半径球形区域内的生物进行体质豁免；失败受到2d8力场伤害，且速度减半直至其下一回合结束；成功只承受一半伤害且速度不受影响。区域内无人看管的物件在这段时间内难以拾起，拾取者须通过对抗法术豁免DC的力量检定。</p><p>使用高于1环的法术位施放时，每高出一环增加1d8伤害。</p>"
+      },
+      "level": 1,
+      "school": "trs",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 0,
+        "units": "inst"
+      },
+      "range": {
+        "value": 60,
+        "units": "ft"
+      },
+      "target": {
+        "value": 10,
+        "type": "sphere",
+        "units": "ft"
+      },
+      "properties": [
+        "vocal",
+        "somatic"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "con",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "2d8",
+            "force"
+          ]
+        ]
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "重力放大",
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "2d8"
+                },
+                "types": [
+                  "force"
+                ]
+              }
+            ],
+            "onSave": "half"
+          }
+        }
+      },
+      "scaling": {
+        "mode": "level",
+        "formula": "1d8"
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-magnify-gravity",
+        "subclass": "district-21-inventor",
+        "level": 1,
+        "automationId": "chronurgy-magnify-gravity",
+        "sourceName": "Magnify Gravity",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "重力放大",
+          "version": "1.0.0",
+          "identifier": "chronurgy-magnify-gravity"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "命运抉择",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>命运抉择（Fortune's Favor）</strong></p><p>指定射程内一名自愿生物，为其保留一次扭转命运的机会。在持续时间内，该生物进行一次攻击、属性检定或豁免后，可以使那次掷骰重掷并选用新结果；也可以在针对自己的攻击命中时要求攻击者重掷。使用后法术结束。</p><p>施法消耗一颗价值至少100金币的珍珠；施法者与目标需在使用时确认选择。</p>"
+      },
+      "level": 2,
+      "school": "div",
+      "activation": {
+        "type": "minute",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 1,
+        "units": "hour"
+      },
+      "range": {
+        "value": 60,
+        "units": "ft"
+      },
+      "target": {
+        "value": 1,
+        "type": "creature"
+      },
+      "properties": [
+        "vocal",
+        "somatic"
+      ],
+      "actionType": "other",
+      "save": {
+        "ability": "",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": []
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "utility",
+          "name": "命运抉择"
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-fortunes-favor",
+        "subclass": "district-21-inventor",
+        "level": 2,
+        "automationId": "chronurgy-fortunes-favor",
+        "sourceName": "Fortune's Favor",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "命运抉择",
+          "version": "1.0.0",
+          "identifier": "chronurgy-fortunes-favor"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "不动物件",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>不动物件（Immovable Object）</strong></p><p>触碰一件重量不超过10磅的物件，将它固定在当前空间。你以及施法时指定的生物仍可正常移动它；你还可设定口令，在物件5尺内说出口令，可暂时压制固定效果1分钟。固定在空中的物件最多承受4,000磅负载，超过时便会坠落。其他生物可以用动作进行对抗你的法术豁免DC的力量检定；成功则可移动物件最多10尺。</p><p>以4或5环施放时，移动检定的DC增加5，承重上限变为8,000磅，持续时间变为24小时；以6环或更高环施放时，DC增加10，承重上限变为20,000磅，效果持续至被解除。</p>"
+      },
+      "level": 2,
+      "school": "trs",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 1,
+        "units": "hour"
+      },
+      "range": {
+        "value": 0,
+        "units": "touch"
+      },
+      "target": {
+        "value": 1,
+        "type": "object"
+      },
+      "properties": [
+        "vocal",
+        "somatic"
+      ],
+      "actionType": "other",
+      "save": {
+        "ability": "",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": []
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "utility",
+          "name": "不动物件"
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-immovable-object",
+        "subclass": "district-21-inventor",
+        "level": 2,
+        "automationId": "chronurgy-immovable-object",
+        "sourceName": "Immovable Object",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "不动物件",
+          "version": "1.0.0",
+          "identifier": "chronurgy-immovable-object"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "脉冲波",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>脉冲波（Pulse Wave）</strong></p><p>从你所在位置发出30尺锥形冲击。锥内生物进行体质豁免；失败时受到6d6力场伤害，你可将其朝远离或靠近你的方向移动最多15尺；成功时伤害减半且不被移动。</p><p>使用高于3环的法术位施放时，每高出一环增加1d6伤害，并增加5尺推动或牵引距离。</p>"
+      },
+      "level": 3,
+      "school": "evo",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 0,
+        "units": "inst"
+      },
+      "range": {
+        "value": 0,
+        "units": "self"
+      },
+      "target": {
+        "value": 30,
+        "type": "cone",
+        "units": "ft"
+      },
+      "properties": [
+        "vocal",
+        "somatic"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "con",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "6d6",
+            "force"
+          ]
+        ]
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "脉冲波",
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "6d6"
+                },
+                "types": [
+                  "force"
+                ]
+              }
+            ],
+            "onSave": "half"
+          }
+        }
+      },
+      "scaling": {
+        "mode": "level",
+        "formula": "1d6"
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-pulse-wave",
+        "subclass": "district-21-inventor",
+        "level": 3,
+        "automationId": "chronurgy-pulse-wave",
+        "sourceName": "Pulse Wave",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "脉冲波",
+          "version": "1.0.0",
+          "identifier": "chronurgy-pulse-wave"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "重力沉降",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>重力沉降（Gravity Sinkhole）</strong></p><p>指定射程内一点。该点周围20尺半径球形区域内的生物进行体质豁免；失败时受到5d10力场伤害，并被拉向中心；成功时伤害减半且不被拉动。中心被占据时，GM 决定最近的可用位置。</p><p>使用高于4环的法术位施放时，每高出一环增加1d10伤害。</p>"
+      },
+      "level": 4,
+      "school": "evo",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 0,
+        "units": "inst"
+      },
+      "range": {
+        "value": 120,
+        "units": "ft"
+      },
+      "target": {
+        "value": 20,
+        "type": "sphere",
+        "units": "ft"
+      },
+      "properties": [
+        "vocal",
+        "somatic"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "con",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "5d10",
+            "force"
+          ]
+        ]
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "重力沉降",
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "5d10"
+                },
+                "types": [
+                  "force"
+                ]
+              }
+            ],
+            "onSave": "half"
+          }
+        }
+      },
+      "scaling": {
+        "mode": "level",
+        "formula": "1d10"
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-gravity-sinkhole",
+        "subclass": "district-21-inventor",
+        "level": 4,
+        "automationId": "chronurgy-gravity-sinkhole",
+        "sourceName": "Gravity Sinkhole",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "重力沉降",
+          "version": "1.0.0",
+          "identifier": "chronurgy-gravity-sinkhole"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "时间分流",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>时间分流（Temporal Shunt）</strong></p><p>当120尺内你能看见的生物发动攻击或施放法术时，以反应打断它。目标进行感知豁免；失败则暂时从当前时间线消失，该攻击未命中或该法术无效且已消耗。目标在其下一回合开始时回到原位；原位被占据时回到最近的空位。</p><p>使用高于5环的法术位施放时，每高出一环可额外选择一名目标；所有目标须相距不超过30尺，并分别进行豁免。</p>"
+      },
+      "level": 5,
+      "school": "trs",
+      "activation": {
+        "type": "reaction",
+        "cost": 1,
+        "condition": "当120尺内可见生物发动攻击或施放法术时"
+      },
+      "duration": {
+        "value": 0,
+        "units": "inst"
+      },
+      "range": {
+        "value": 120,
+        "units": "ft"
+      },
+      "target": {
+        "value": 1,
+        "type": "creature"
+      },
+      "properties": [
+        "vocal",
+        "somatic"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "wis",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": []
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "时间分流",
+          "save": {
+            "ability": [
+              "wis"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          }
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-temporal-shunt",
+        "subclass": "district-21-inventor",
+        "level": 5,
+        "automationId": "chronurgy-temporal-shunt",
+        "sourceName": "Temporal Shunt",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "时间分流",
+          "version": "1.0.0",
+          "identifier": "chronurgy-temporal-shunt"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "束缚重力",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>束缚重力（Tether Essence）</strong></p><p>选择射程内两名可见生物，将它们的生命本质相连。每名目标进行体质豁免，成功者不受影响；两者都失败时，持续期间其中一者受到伤害，另一者也受到等量的心灵伤害；其中一者恢复生命值，另一者也恢复等量生命值。</p><p>任一目标降至0生命值时连接结束。两名目标需分别结算豁免和转移，避免转移的伤害再次触发本法术。</p>"
+      },
+      "level": 7,
+      "school": "nec",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 1,
+        "units": "hour"
+      },
+      "range": {
+        "value": 60,
+        "units": "ft"
+      },
+      "target": {
+        "value": 2,
+        "type": "creature"
+      },
+      "properties": [
+        "vocal",
+        "somatic",
+        "concentration"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "con",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": []
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "束缚重力",
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          }
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-tether-essence",
+        "subclass": "district-21-inventor",
+        "level": 7,
+        "automationId": "chronurgy-tether-essence",
+        "sourceName": "Tether Essence",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "束缚重力",
+          "version": "1.0.0",
+          "identifier": "chronurgy-tether-essence"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "现实撕裂",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>现实撕裂（Reality Break）</strong></p><p>选择60尺内一个可见生物，使其进行感知豁免。失败者在持续期间无法使用反应。每当目标的回合开始，掷1d10并按下表结算；该目标在每个回合结束时可再次进行感知豁免，成功即结束法术。</p><p>1–2：目标受到6d12心灵伤害，并震慑至本回合结束。3–5：目标进行敏捷豁免，失败受到8d12力场伤害，成功减半。6–8：施法者将目标及其携带物传送至30尺内一个可见空位；目标受到10d12力场伤害并倒地。9–10：目标受到10d12冷冻伤害，并目盲至本回合结束。</p><p>每轮使用相应的伤害活动结算；传送位置及状态由 GM 在场景内确认。</p>"
+      },
+      "level": 8,
+      "school": "con",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 1,
+        "units": "minute"
+      },
+      "range": {
+        "value": 60,
+        "units": "ft"
+      },
+      "target": {
+        "value": 1,
+        "type": "creature"
+      },
+      "properties": [
+        "vocal",
+        "somatic",
+        "concentration"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "wis",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": []
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "现实撕裂",
+          "save": {
+            "ability": [
+              "wis"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          }
+        },
+        "pm-vision": {
+          "type": "damage",
+          "name": "1–2 心灵裂隙",
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "6d12"
+                },
+                "types": [
+                  "psychic"
+                ]
+              }
+            ]
+          },
+          "activation": {
+            "type": "special",
+            "value": 1,
+            "condition": "受影响目标回合开始按 d10 结果使用；不再消耗法术位"
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": []
+          }
+        },
+        "pm-rift": {
+          "type": "save",
+          "name": "3–5 撕裂裂隙",
+          "save": {
+            "ability": [
+              "dex"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "8d12"
+                },
+                "types": [
+                  "force"
+                ]
+              }
+            ],
+            "onSave": "half"
+          },
+          "activation": {
+            "type": "special",
+            "value": 1,
+            "condition": "受影响目标回合开始按 d10 结果使用；不再消耗法术位"
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": []
+          }
+        },
+        "pm-wormhole": {
+          "type": "damage",
+          "name": "6–8 虫洞",
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "10d12"
+                },
+                "types": [
+                  "force"
+                ]
+              }
+            ]
+          },
+          "activation": {
+            "type": "special",
+            "value": 1,
+            "condition": "受影响目标回合开始按 d10 结果使用；不再消耗法术位"
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": []
+          }
+        },
+        "pm-chill": {
+          "type": "damage",
+          "name": "9–10 虚空寒意",
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "10d12"
+                },
+                "types": [
+                  "cold"
+                ]
+              }
+            ]
+          },
+          "activation": {
+            "type": "special",
+            "value": 1,
+            "condition": "受影响目标回合开始按 d10 结果使用；不再消耗法术位"
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": []
+          }
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-reality-break",
+        "subclass": "district-21-inventor",
+        "level": 8,
+        "automationId": "chronurgy-reality-break",
+        "sourceName": "Reality Break",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "现实撕裂",
+          "version": "1.0.0",
+          "identifier": "chronurgy-reality-break"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "暗星",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>暗星（Dark Star）</strong></p><p>在150尺内一点制造最大40尺半径的黑暗球体。区域内是困难地形，非魔法光源不能照亮它，黑暗视觉也无法看透。声音不能在球体内产生或穿过它；完全处于其中的生物耳聋，且不能施放需要言语成分的法术。完全处于其中的生物和物件免疫雷鸣伤害。</p><p>生物每回合首次进入球体或在球体内开始回合时进行体质豁免；失败受到8d10力场伤害，成功减半。因该伤害降至0生命值的生物化为尘埃，魔法物品不受此摧毁效果影响。</p>"
+      },
+      "level": 8,
+      "school": "evo",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 1,
+        "units": "minute"
+      },
+      "range": {
+        "value": 150,
+        "units": "ft"
+      },
+      "target": {
+        "value": 40,
+        "type": "sphere",
+        "units": "ft"
+      },
+      "properties": [
+        "vocal",
+        "somatic",
+        "concentration"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "con",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "8d10",
+            "force"
+          ]
+        ]
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "暗星",
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "8d10"
+                },
+                "types": [
+                  "force"
+                ]
+              }
+            ],
+            "onSave": "half"
+          }
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-dark-star",
+        "subclass": "district-21-inventor",
+        "level": 8,
+        "automationId": "chronurgy-dark-star",
+        "sourceName": "Dark Star",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "暗星",
+          "version": "1.0.0",
+          "identifier": "chronurgy-dark-star"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "时间毁灭",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>时间毁灭（Time Ravage）</strong></p><p>选择90尺内一名可见生物，使其进行体质豁免。失败受到10d12黯蚀伤害，成功则伤害减半。失败者及其身上非魔法装备迅速衰老，目标只剩30天自然寿命，并获得一级力竭。</p><p>此衰老与力竭不能通过普通休息消除；需用祈愿术或以9环法术位施放的高等复原术解除。GM 记录到期时间与装备状态。</p>"
+      },
+      "level": 9,
+      "school": "nec",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 0,
+        "units": "inst"
+      },
+      "range": {
+        "value": 90,
+        "units": "ft"
+      },
+      "target": {
+        "value": 1,
+        "type": "creature"
+      },
+      "properties": [
+        "vocal",
+        "somatic"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "con",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "10d12",
+            "necrotic"
+          ]
+        ]
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "时间毁灭",
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "10d12"
+                },
+                "types": [
+                  "necrotic"
+                ]
+              }
+            ],
+            "onSave": "half"
+          }
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-time-ravage",
+        "subclass": "district-21-inventor",
+        "level": 9,
+        "automationId": "chronurgy-time-ravage",
+        "sourceName": "Time Ravage",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "时间毁灭",
+          "version": "1.0.0",
+          "identifier": "chronurgy-time-ravage"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "贪婪黑洞",
+    "type": "spell",
+    "img": "icons/magic/time/clock-stopwatch-white-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>贪婪黑洞（Ravenous Void）</strong></p><p>在1000尺内一点制造20尺半径的引力空洞，持续期间空洞内是困难地形。每名位于中心100尺内的生物在其回合开始时都必须进行力量豁免；失败者被拉向中心，并在进入空洞后受到束缚。空洞内的生物在回合开始时进行力量豁免，失败受到5d10力场伤害，成功则伤害减半。</p><p>被束缚的生物可用动作进行力量检定对抗你的法术豁免DC，成功后脱离束缚；死亡或被毁的非魔法物件可被空洞吞没。GM 逐回合根据位置结算牵引、伤害和脱离。</p>"
+      },
+      "level": 9,
+      "school": "evo",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "duration": {
+        "value": 1,
+        "units": "minute"
+      },
+      "range": {
+        "value": 1000,
+        "units": "ft"
+      },
+      "target": {
+        "value": 20,
+        "type": "sphere",
+        "units": "ft"
+      },
+      "properties": [
+        "vocal",
+        "somatic",
+        "concentration"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "str",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "5d10",
+            "force"
+          ]
+        ]
+      },
+      "preparation": {
+        "mode": "prepared",
+        "prepared": false
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "贪婪黑洞",
+          "save": {
+            "ability": [
+              "str"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "5d10"
+                },
+                "types": [
+                  "force"
+                ]
+              }
+            ],
+            "onSave": "half"
+          }
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "chronurgy-ravenous-void",
+        "subclass": "district-21-inventor",
+        "level": 9,
+        "automationId": "chronurgy-ravenous-void",
+        "sourceName": "Ravenous Void",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "贪婪黑洞",
+          "version": "1.0.0",
+          "identifier": "chronurgy-ravenous-void"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "",
+        "effectActivation": false
+      }
+    },
+    "effects": []
+  },
+  {
+    "name": "深潜之契",
+    "type": "feat",
+    "img": "icons/weapons/swords/sword-guard-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p>你与潜意识之海的连接在最基础的层面上重塑了你的战斗方式。你获得中甲、盾牌和军用武器的熟练项。当你使用一件具有熟练项的武器进行攻击时，你可以用你的魅力调整值替代力量或敏捷调整值来进行攻击检定和伤害掷骰。 此外，你可以用一个附赠动作，将一件你握持的武器“浸入”你自己的潜意识之中，使其成为你的魔契武器。魔契武器在持续期间，对命中后的第一个敌人进行心灵“链接”：同（咒剑诅咒 Hexblade's Curse ） · 你对链接”目标投掷的伤害掷骰得到加值。其数值等同于你的熟练加值。 · 你对链接”目标发动的攻击检定在掷出19或20时即可形成重击。 持续10分钟，或直到你再次使用此附赠动作选择另一件武器。 击杀目标或者时间持续结束后，直到你完成一次短休或长休前你都无法再次使用它。</p>"
+      },
+      "activation": {
+        "type": "bonus",
+        "cost": 1,
+        "condition": ""
+      },
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "requirements": "潜意识之海 1级"
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-pact",
+        "subclass": "collective-unconscious",
+        "level": 1,
+        "automationId": "sea-pact"
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-pact",
+          "version": "1.0.0",
+          "identifier": "sea-pact"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-pact"
+      }
+    }
+  },
+  {
+    "name": "潜意识共鸣",
+    "type": "feat",
+    "img": "icons/magic/symbols/runes-star-cyan.webp",
+    "system": {
+      "description": {
+        "value": "<p>你不需要特定的魔契来约束你的力量。潜意识之海本身就是一切可能的容器，它不在乎你以什么形式与它相连。 在选择魔能祈唤时，你可以无视其先决条件中关于魔契类型的要求（例如“刃之魔契”“链之魔契”“书之魔契”或“护符之魔契”）。你仍然需要满足祈唤所要求的邪术师等级。 换句话说，一个潜意识之海的邪术师可以在没有刃之魔契的情况下选取“饥渴魔刃”或“饮命者”。 这条特性只解除魔契类型的前提，不解除等级前提。一个5级以下的角色仍然不能选择要求“第5级”的祈唤。</p>"
+      },
+      "activation": {
+        "type": "",
+        "cost": null,
+        "condition": ""
+      },
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "requirements": "潜意识之海 1级"
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-resonance",
+        "subclass": "collective-unconscious",
+        "level": 1,
+        "automationId": "sea-resonance"
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-resonance",
+          "version": "1.0.0",
+          "identifier": "sea-resonance"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-resonance"
+      }
+    }
+  },
+  {
+    "name": "不灭",
+    "type": "feat",
+    "img": "icons/magic/death/skull-energy-light-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p>你的肉体已经异化为了别的东西，理论上你还是你自己，但是这个身体是纯粹的如同机关拼接在一起所组成的物质，你的本体早就在“海洋”之中与其融为一体了。 每当一个单位的生命归0，你回复熟练加值的生命值。 你不会受到毒素的效果，且不会因魔法效应而陷入睡眠。</p>"
+      },
+      "activation": {
+        "type": "",
+        "cost": null,
+        "condition": ""
+      },
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "requirements": "潜意识之海 6级"
+    },
+    "effects": [
+      {
+        "name": "不灭·免疫毒素",
+        "icon": "icons/magic/death/skull-energy-light-blue.webp",
+        "transfer": true,
+        "changes": [
+          {
+            "key": "system.traits.di.value",
+            "value": "poison",
+            "mode": 2,
+            "priority": 20
+          },
+          {
+            "key": "system.traits.ci.value",
+            "value": "poisoned",
+            "mode": 2,
+            "priority": 20
+          }
+        ]
+      }
+    ],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-undying",
+        "subclass": "collective-unconscious",
+        "level": 6,
+        "automationId": "sea-undying"
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-undying",
+          "version": "1.0.0",
+          "identifier": "sea-undying"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-undying"
+      }
+    }
+  },
+  {
+    "name": "深渊凝视",
+    "type": "feat",
+    "img": "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+    "system": {
+      "description": {
+        "value": "<p>你已经深潜到足够深的地方，深到海开始反过来看着你。你的眼睛在黑暗中能看见常人看不见的东西——情绪的颜色，记忆的残影，一个人身上哪一处精神最薄、最容易被打穿。你获得以下增益： 当你进行一次对抗心灵伤害的豁免检定时，你可以使用你的反应，在豁免检定上获得优势。如果该次豁免成功，你获得等于你邪术师等级一半的临时生命值（向下取整），并且你的下一次武器攻击在命中时额外造成1d6点心灵伤害。 当你受到对抗魅惑、恐惧效应的豁免检定时，无效魅惑、恐惧效果，并且直接获得如上收益，这个效果无法被友军主动触发。 你可以随意施展侦测思想（Detect Thoughts） ，无需消耗法术位。 每当你完成一次短休或长休，你可以从潜意识之海中“打捞”一条信息：同“通晓传奇”</p>"
+      },
+      "activation": {
+        "type": "reaction",
+        "cost": 1,
+        "condition": ""
+      },
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "requirements": "潜意识之海 10级"
+    },
+    "effects": [
+      {
+        "name": "深渊凝视·免疫魅惑恐惧",
+        "icon": "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+        "transfer": true,
+        "changes": [
+          {
+            "key": "system.traits.ci.value",
+            "value": "charmed",
+            "mode": 2,
+            "priority": 20
+          },
+          {
+            "key": "system.traits.ci.value",
+            "value": "frightened",
+            "mode": 2,
+            "priority": 20
+          }
+        ]
+      }
+    ],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-gaze",
+        "subclass": "collective-unconscious",
+        "level": 10,
+        "automationId": "sea-gaze"
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-gaze",
+          "version": "1.0.0",
+          "identifier": "sea-gaze"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-gaze"
+      }
+    }
+  },
+  {
+    "name": "永远",
+    "type": "feat",
+    "img": "icons/magic/life/heart-glowing-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p>当你的生命值归0，你恢复你等级的生命并复活，这次复活不会因为“灵魂牢笼”等效果打断，并且你无视这类效果。触发效果后你的等级下降1级，这会导致你使用的最高法术位下降和熟练值下降，但是不会扣除生命和已知法术。长休后恢复，一次长休内仅能触发一次本效果。 你免疫心灵伤害。当你进行一次对抗心灵伤害的豁免检定时，直接触发（获得等于你邪术师等级一半的临时生命值（向下取整），并且你的下一次武器攻击在命中时额外造成1d6点心灵伤害。）的效果，这个效果无法被友军主动触发。</p>"
+      },
+      "activation": {
+        "type": "",
+        "cost": null,
+        "condition": ""
+      },
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "requirements": "潜意识之海 14级"
+    },
+    "effects": [
+      {
+        "name": "永远·心灵免疫",
+        "icon": "icons/magic/life/heart-glowing-blue.webp",
+        "transfer": true,
+        "changes": [
+          {
+            "key": "system.traits.di.value",
+            "value": "psychic",
+            "mode": 2,
+            "priority": 20
+          }
+        ]
+      }
+    ],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-eternal",
+        "subclass": "collective-unconscious",
+        "level": 14,
+        "automationId": "sea-eternal"
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-eternal",
+          "version": "1.0.0",
+          "identifier": "sea-eternal"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-eternal"
+      }
+    }
+  },
+  {
+    "name": "灵敏之赐",
+    "type": "spell",
+    "img": "icons/magic/time/hourglass-yellow-green.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>灵敏之赐（Gift of Alacrity）</strong></p><p>你触碰一名自愿生物。在持续时间（8小时）内，该生物在先攻检定中可以额外掷一枚 1d8 并将其结果加到先攻中。</p>"
+      },
+      "level": 1,
+      "school": "div",
+      "activation": {
+        "type": "minute",
+        "cost": 1,
+        "condition": ""
+      },
+      "range": {
+        "value": null,
+        "units": "touch"
+      },
+      "target": {
+        "value": null,
+        "type": ""
+      },
+      "duration": {
+        "value": 8,
+        "units": "hour"
+      },
+      "properties": [
+        "vocal",
+        "somatic"
+      ],
+      "actionType": "util",
+      "save": {
+        "ability": "",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": []
+      },
+      "scaling": {
+        "mode": "none",
+        "formula": ""
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "utility",
+          "name": "灵敏之赐"
+        }
+      },
+      "preparation": {
+        "mode": "always",
+        "prepared": true
+      }
+    },
+    "effects": [
+      {
+        "name": "灵敏之赐",
+        "icon": "icons/magic/time/hourglass-yellow-green.webp",
+        "transfer": false,
+        "changes": [
+          {
+            "key": "system.attributes.init.bonus",
+            "value": "+1d8",
+            "mode": 2,
+            "priority": 20
+          }
+        ],
+        "duration": {
+          "seconds": 28800
+        }
+      }
+    ],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-spell-alacrity",
+        "subclass": "collective-unconscious",
+        "level": 1,
+        "automationId": "sea-spell-alacrity",
+        "sourceName": "Gift of Alacrity",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-spell-alacrity",
+          "version": "1.0.0",
+          "identifier": "sea-spell-alacrity"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-spell-alacrity"
+      }
+    }
+  },
+  {
+    "name": "吸收元素",
+    "type": "spell",
+    "img": "icons/magic/defensive/shield-barrier-flaming-diamond-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>吸收元素（Absorb Elements）</strong></p><p>反应：当你受到强酸、冷冻、火焰、闪电或雷鸣伤害时施放。直到你的下个回合开始前，你对触发该法术的伤害类型具有抗性。此外，你在下个回合第一次用近战攻击命中目标时，额外造成 1d6 对应类型的伤害，之后法术结束。升环每高一环额外伤害增加 1d6。</p>"
+      },
+      "level": 1,
+      "school": "abj",
+      "activation": {
+        "type": "reaction",
+        "cost": 1,
+        "condition": ""
+      },
+      "range": {
+        "value": null,
+        "units": "self"
+      },
+      "target": {
+        "value": null,
+        "type": ""
+      },
+      "duration": {
+        "value": 1,
+        "units": "round"
+      },
+      "properties": [
+        "somatic"
+      ],
+      "actionType": "util",
+      "save": {
+        "ability": "",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "1d6",
+            ""
+          ]
+        ]
+      },
+      "scaling": {
+        "mode": "level",
+        "formula": "1d6"
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "utility",
+          "name": "吸收元素",
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "1d6"
+                },
+                "types": []
+              }
+            ]
+          }
+        }
+      },
+      "preparation": {
+        "mode": "always",
+        "prepared": true
+      }
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-spell-absorb",
+        "subclass": "collective-unconscious",
+        "level": 1,
+        "automationId": "sea-spell-absorb",
+        "sourceName": "Absorb Elements",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-spell-absorb",
+          "version": "1.0.0",
+          "identifier": "sea-spell-absorb"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-spell-absorb"
+      }
+    }
+  },
+  {
+    "name": "迷踪步",
+    "type": "spell",
+    "img": "icons/magic/symbols/runes-star-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p>SRD 引用法术：迷踪步（Misty Step）。</p>"
+      },
+      "level": 2,
+      "school": "con",
+      "preparation": {
+        "mode": "always",
+        "prepared": true
+      }
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-spell-misty",
+        "subclass": "collective-unconscious",
+        "level": 3,
+        "automationId": "sea-spell-misty",
+        "sourceName": "Misty Step",
+        "referenceOnly": true
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-spell-misty",
+          "version": "1.0.0",
+          "identifier": "sea-spell-misty"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-spell-misty"
+      }
+    }
+  },
+  {
+    "name": "塔莎心灵鞭",
+    "type": "spell",
+    "img": "icons/magic/control/fear-fright-shadow-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>塔莎心灵鞭（Tasha's Mind Whip）</strong></p><p>你用灵能鞭笞 90 尺内一名可见生物。目标必须进行一次智力豁免。失败则受到 3d6 心灵伤害，且直到你的下个回合结束前无法使用反应，并在其下个回合中只能在移动、动作、附赠动作中择一执行。豁免成功则伤害减半且不承受其它效果。升环每高一环可额外指定一名 30 尺内的目标。</p>"
+      },
+      "level": 2,
+      "school": "enc",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "range": {
+        "value": 90,
+        "units": "ft"
+      },
+      "target": {
+        "value": 1,
+        "type": "creature"
+      },
+      "duration": {
+        "value": 1,
+        "units": "round"
+      },
+      "properties": [
+        "vocal"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "int",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "3d6",
+            "psychic"
+          ]
+        ]
+      },
+      "scaling": {
+        "mode": "none",
+        "formula": ""
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "塔莎心灵鞭",
+          "save": {
+            "ability": [
+              "int"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "3d6"
+                },
+                "types": [
+                  "psychic"
+                ]
+              }
+            ],
+            "onSave": "half"
+          }
+        }
+      },
+      "preparation": {
+        "mode": "always",
+        "prepared": true
+      }
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-spell-mindwhip",
+        "subclass": "collective-unconscious",
+        "level": 3,
+        "automationId": "sea-spell-mindwhip",
+        "sourceName": "Tasha's Mind Whip",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-spell-mindwhip",
+          "version": "1.0.0",
+          "identifier": "sea-spell-mindwhip"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-spell-mindwhip"
+      }
+    }
+  },
+  {
+    "name": "加速术",
+    "type": "spell",
+    "img": "icons/magic/symbols/runes-star-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p>SRD 引用法术：加速术（Haste）。</p>"
+      },
+      "level": 3,
+      "school": "trs",
+      "preparation": {
+        "mode": "always",
+        "prepared": true
+      }
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-spell-haste",
+        "subclass": "collective-unconscious",
+        "level": 5,
+        "automationId": "sea-spell-haste",
+        "sourceName": "Haste",
+        "referenceOnly": true
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-spell-haste",
+          "version": "1.0.0",
+          "identifier": "sea-spell-haste"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-spell-haste"
+      }
+    }
+  },
+  {
+    "name": "水墙术",
+    "type": "spell",
+    "img": "icons/magic/water/wave-water-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>水墙术（Wall of Water）</strong></p><p>你在 60 尺内一处制造一道最长 30 尺、高 10 尺、厚 1 尺的水墙（或直径 20 尺、高 20 尺的环形水墙），专注最多 10 分钟。水墙所在空间为困难地形，远程武器攻击穿过水墙具有劣势，火焰伤害穿过水墙减半，冷冻伤害会冻结水墙使其变为冰墙。</p>"
+      },
+      "level": 3,
+      "school": "evo",
+      "activation": {
+        "type": "action",
+        "cost": 1,
+        "condition": ""
+      },
+      "range": {
+        "value": 60,
+        "units": "ft"
+      },
+      "target": {
+        "value": null,
+        "type": ""
+      },
+      "duration": {
+        "value": 10,
+        "units": "minute"
+      },
+      "properties": [
+        "vocal",
+        "somatic",
+        "material",
+        "concentration"
+      ],
+      "actionType": "util",
+      "save": {
+        "ability": "",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": []
+      },
+      "scaling": {
+        "mode": "none",
+        "formula": ""
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "utility",
+          "name": "水墙术"
+        }
+      },
+      "preparation": {
+        "mode": "always",
+        "prepared": true
+      }
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-spell-waterwall",
+        "subclass": "collective-unconscious",
+        "level": 5,
+        "automationId": "sea-spell-waterwall",
+        "sourceName": "Wall of Water",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-spell-waterwall",
+          "version": "1.0.0",
+          "identifier": "sea-spell-waterwall"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-spell-waterwall"
+      }
+    }
+  },
+  {
+    "name": "鬼斧神工",
+    "type": "spell",
+    "img": "icons/magic/symbols/runes-star-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p>SRD 引用法术：鬼斧神工（Fabricate）。</p>"
+      },
+      "level": 4,
+      "school": "trs",
+      "preparation": {
+        "mode": "always",
+        "prepared": true
+      }
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-spell-fabricate",
+        "subclass": "collective-unconscious",
+        "level": 7,
+        "automationId": "sea-spell-fabricate",
+        "sourceName": "Fabricate",
+        "referenceOnly": true
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-spell-fabricate",
+          "version": "1.0.0",
+          "identifier": "sea-spell-fabricate"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-spell-fabricate"
+      }
+    }
+  },
+  {
+    "name": "火墙术",
+    "type": "spell",
+    "img": "icons/magic/symbols/runes-star-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p>SRD 引用法术：火墙术（Wall of Fire）。</p>"
+      },
+      "level": 4,
+      "school": "evo",
+      "preparation": {
+        "mode": "always",
+        "prepared": true
+      }
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-spell-wallfire",
+        "subclass": "collective-unconscious",
+        "level": 7,
+        "automationId": "sea-spell-wallfire",
+        "sourceName": "Wall of Fire",
+        "referenceOnly": true
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-spell-wallfire",
+          "version": "1.0.0",
+          "identifier": "sea-spell-wallfire"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-spell-wallfire"
+      }
+    }
+  },
+  {
+    "name": "力场墙",
+    "type": "spell",
+    "img": "icons/magic/symbols/runes-star-blue.webp",
+    "system": {
+      "description": {
+        "value": "<p>SRD 引用法术：力场墙（Wall of Force）。</p>"
+      },
+      "level": 5,
+      "school": "evo",
+      "preparation": {
+        "mode": "always",
+        "prepared": true
+      }
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-spell-wallforce",
+        "subclass": "collective-unconscious",
+        "level": 9,
+        "automationId": "sea-spell-wallforce",
+        "sourceName": "Wall of Force",
+        "referenceOnly": true
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-spell-wallforce",
+          "version": "1.0.0",
+          "identifier": "sea-spell-wallforce"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-spell-wallforce"
+      }
+    }
+  },
+  {
+    "name": "神圣武器",
+    "type": "spell",
+    "img": "icons/weapons/swords/sword-holy-light-gold.webp",
+    "system": {
+      "description": {
+        "value": "<p><strong>神圣武器（Holy Weapon）</strong></p><p>附赠动作触碰一把武器，专注最多 1 小时。该武器发出 30 尺明亮光照与 30 尺微光光照，视为魔法武器，且每次命中额外造成 2d8 光耀伤害。你也可以用附赠动作提前解除法术爆发圣光，使 30 尺内选定生物进行体质豁免，失败受到 4d8 光耀伤害并目盲 1 分钟（成功减半且不目盲）。</p>"
+      },
+      "level": 5,
+      "school": "evo",
+      "activation": {
+        "type": "bonus",
+        "cost": 1,
+        "condition": ""
+      },
+      "range": {
+        "value": null,
+        "units": "touch"
+      },
+      "target": {
+        "value": null,
+        "type": ""
+      },
+      "duration": {
+        "value": 1,
+        "units": "hour"
+      },
+      "properties": [
+        "vocal",
+        "somatic",
+        "concentration"
+      ],
+      "actionType": "save",
+      "save": {
+        "ability": "con",
+        "dc": null,
+        "scaling": "spell"
+      },
+      "damage": {
+        "parts": [
+          [
+            "2d8",
+            "radiant"
+          ]
+        ]
+      },
+      "scaling": {
+        "mode": "none",
+        "formula": ""
+      },
+      "activities": {
+        "pm-cast": {
+          "type": "save",
+          "name": "神圣武器",
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "spellcasting",
+              "formula": ""
+            }
+          },
+          "damage": {
+            "parts": [
+              {
+                "custom": {
+                  "enabled": true,
+                  "formula": "2d8"
+                },
+                "types": [
+                  "radiant"
+                ]
+              }
+            ],
+            "onSave": "half"
+          }
+        }
+      },
+      "preparation": {
+        "mode": "always",
+        "prepared": true
+      }
+    },
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "sea-spell-holyweapon",
+        "subclass": "collective-unconscious",
+        "level": 9,
+        "automationId": "sea-spell-holyweapon",
+        "sourceName": "Holy Weapon",
+        "referenceOnly": false
+      },
+      "chris-premades": {
+        "info": {
+          "name": "sea-spell-holyweapon",
+          "version": "1.0.0",
+          "identifier": "sea-spell-holyweapon"
+        }
+      },
+      "midi-qol": {
+        "onUseMacroName": "[postActiveEffects]pm-homebrew-5e.sea-spell-holyweapon"
+      }
+    }
   }
 ]

@@ -2,26 +2,65 @@ import {ID,authority,tr} from './utils.mjs';
 import {importAll} from './importer.mjs';
 import {registerAutomations} from './automations/index.mjs';
 
-class ImportMenu extends FormApplication {
-  static get defaultOptions() { return foundry.utils.mergeObject(super.defaultOptions,{id:'pm5e-import',title:tr('import'),width:480,closeOnSubmit:true}); }
-  getData() { return {hint:tr('importHint'),mode:game.settings.get(ID,'importMode')}; }
-  async _updateObject(_event,formData) { await game.settings.set(ID,'importMode',formData.mode); await importAll(formData.mode); }
-  async _renderInner() {
-    const current=game.settings.get(ID,'importMode');
-    return $(`<form class="pm5e-dialog"><p>${tr('importHint')}</p><label>${tr('importMode')}<select name="mode"><option value="world" ${current==='world'?'selected':''}>${tr('world')}</option><option value="compendium" ${current==='compendium'?'selected':''}>${tr('compendium')}</option></select></label><button type="submit"><i class="fas fa-file-import"></i> ${tr('import')}</button></form>`);
+async function openImportDialog() {
+  const current=game.settings.get(ID,'importMode');
+  const content=`<form class="pm5e-dialog"><p>${tr('importHint')}</p><label>${tr('importMode')}<select name="mode"><option value="world" ${current==='world'?'selected':''}>${tr('world')}</option><option value="compendium" ${current==='compendium'?'selected':''}>${tr('compendium')}</option></select></label></form>`;
+  const DialogV2=foundry.applications?.api?.DialogV2;
+  if(DialogV2?.wait) {
+    return DialogV2.wait({
+      window:{title:tr('import')},
+      content,
+      buttons:[{
+        action:'import',
+        label:tr('import'),
+        icon:'fas fa-file-import',
+        default:true,
+        callback:async(_event,button)=>{
+          const mode=button.form?.elements?.mode?.value ?? current;
+          await game.settings.set(ID,'importMode',mode);
+          await importAll(mode);
+        }
+      },{action:'cancel',label:tr('cancel')}],
+      rejectClose:false
+    });
   }
+  return new Dialog({
+    title:tr('import'),
+    content,
+    buttons:{
+      import:{
+        icon:'<i class="fas fa-file-import"></i>',
+        label:tr('import'),
+        callback:async(html)=>{
+          const mode=html.find('[name="mode"]').val() ?? current;
+          await game.settings.set(ID,'importMode',mode);
+          await importAll(mode);
+        }
+      },
+      cancel:{label:tr('cancel')}
+    },
+    default:'import'
+  }).render(true);
+}
+
+const BaseForm=foundry.appv1?.api?.FormApplication ?? globalThis.FormApplication;
+class ImportMenu extends BaseForm {
+  render() { openImportDialog(); return this; }
 }
 
 Hooks.once('init',()=>{
   game.settings.register(ID,'importMode',{name:tr('importMode'),hint:tr('importHint'),scope:'world',config:true,type:String,choices:{world:tr('world'),compendium:tr('compendium')},default:'world'});
   game.settings.register(ID,'importedVersion',{name:'Imported version',scope:'world',config:false,type:String,default:''});
   game.settings.registerMenu(ID,'importMenu',{name:tr('import'),label:tr('import'),hint:tr('importHint'),icon:'fas fa-file-import',type:ImportMenu,restricted:true});
-  game.pmHomebrew={importAll,openImporter:()=>new ImportMenu().render(true),version:'1.0.0'};
+  game.pmHomebrew={importAll,openImporter:openImportDialog,version:'1.0.0'};
 });
 Hooks.once('ready',async()=>{
   registerAutomations();
   if(authority() && !game.settings.get(ID,'importedVersion')) {
-    const answer=await Dialog.confirm({title:tr('title'),content:`<p>${tr('firstRun')}</p>`});
-    if(answer) new ImportMenu().render(true);
+    const DialogV2=foundry.applications?.api?.DialogV2;
+    const answer=DialogV2?.confirm
+      ? await DialogV2.confirm({window:{title:tr('title')},content:`<p>${tr('firstRun')}</p>`,rejectClose:false})
+      : await Dialog.confirm({title:tr('title'),content:`<p>${tr('firstRun')}</p>`});
+    if(answer) await openImportDialog();
   }
 });

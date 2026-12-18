@@ -57,18 +57,36 @@ function normalize(item) {
   if(isV4() && result.type==='feat' && result.system?.activation?.type) {
     result.system.activities ??= {'pm-action':{type:'utility',name:result.name,activation:{type:result.system.activation.type,value:result.system.activation.cost||1,condition:result.system.activation.condition||''}}};
   }
+  if(isV4() && result.type==='spell' && !result.system?.activities &&
+      (result.system?.actionType || result.system?.save?.ability || result.system?.damage?.parts?.length)) {
+    const system=result.system??{};
+    const parts=(system.damage?.parts??[]).map(([formula,damageType])=>({custom:{enabled:true,formula},types:damageType?[damageType]:[]}));
+    const saveAbility=system.save?.ability;
+    const type=system.actionType==='msak'||system.actionType==='rsak'?'attack':saveAbility?'save':parts.length?'damage':'utility';
+    const activity={type,name:result.name};
+    if(type==='attack')activity.attack={type:{value:system.actionType==='msak'?'melee':'ranged',classification:'spell'}};
+    if(type==='save')activity.save={ability:[saveAbility],dc:{calculation:'spellcasting',formula:''}};
+    if(parts.length)activity.damage={parts,...(type==='save'?{onSave:'none'}:{})};
+    result.system.activities={'pm-cast':activity};
+  }
   return result;
 }
 function resolve(subclass,refs) {
   const out=foundry.utils.deepClone(subclass);
-  for(const adv of out.system.advancement??[]) if(adv.type==='ItemGrant') {
-    adv.configuration.items=(adv.configuration.items??[]).filter(entry=>!refs.get(entry.flags?.[ID]?.featureKey)?.getFlag?.(ID,'referenceOnly'));
-    for(const entry of adv.configuration.items) {
-      const featureKey=entry.flags?.[ID]?.featureKey;
-      const doc=refs.get(featureKey);
-      if(!doc?.uuid) throw new Error(`Unresolved advancement: ${featureKey}`);
-      entry.uuid=doc.uuid;
-      delete entry.flags;
+  let idx=0;
+  for(const adv of out.system.advancement??[]) {
+    idx++;
+    adv._id ??= foundry.utils.randomID?.() ?? `pm5eadv${String(idx).padStart(9,'0')}`;
+    adv.value ??= {};
+    if(adv.type==='ItemGrant') {
+      adv.configuration.items=(adv.configuration.items??[]).filter(entry=>!refs.get(entry.flags?.[ID]?.featureKey)?.getFlag?.(ID,'referenceOnly'));
+      for(const entry of adv.configuration.items) {
+        const featureKey=entry.flags?.[ID]?.featureKey;
+        const doc=refs.get(featureKey);
+        if(!doc?.uuid) throw new Error(`Unresolved advancement: ${featureKey}`);
+        entry.uuid=doc.uuid;
+        delete entry.flags;
+      }
     }
   }
   return out;
@@ -78,6 +96,7 @@ export async function importAll(mode=game.settings.get(ID,'importMode')) {
   const [features,equipment,subclasses,actors]=await Promise.all(['features','items','subclasses','actors'].map(read));
   const root=await folder('PM私设内容包','Item');
   const featureFolder=await folder('职业特性','Item',root);
+  const spellFolder=mode==='world' ? await folder('扩展与时间法术','Item',root) : null;
   const equipmentFolder=await folder('特殊装备','Item',root);
   const subclassFolder=await folder('子职业','Item',root);
   const actorFolder=await folder('PM私设内容包','Actor');
@@ -89,7 +108,7 @@ export async function importAll(mode=game.settings.get(ID,'importMode')) {
   for(const data of features) {
     const prepared=await completeSpell(data);
     if(prepared.type==='spell'&&prepared.flags[ID].referenceOnly)missingSpells.push(prepared.name);
-    refs.set(data.flags[ID].key,await upsert(normalize(prepared),opts(featureFolder.id)));
+    refs.set(data.flags[ID].key,await upsert(normalize(prepared),opts(prepared.type==='spell' ? spellFolder?.id : featureFolder.id)));
   }
   for(const data of equipment) await upsert(normalize(data),opts(equipmentFolder.id));
   for(const data of subclasses) await upsert(resolve(data,refs),opts(subclassFolder.id));

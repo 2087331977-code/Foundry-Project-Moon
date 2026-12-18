@@ -35,7 +35,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000001",
+          "value": {}
         },
         {
           "type": "ScaleValue",
@@ -55,7 +57,9 @@
                 "value": 3
               }
             }
-          }
+          },
+          "_id": "pm5eadv000000002",
+          "value": {}
         },
         {
           "type": "ScaleValue",
@@ -74,7 +78,9 @@
                 "faces": 8
               }
             }
-          }
+          },
+          "_id": "pm5eadv000000003",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -92,7 +98,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000004",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -110,7 +118,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000005",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -128,9 +138,14 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000006",
+          "value": {}
         }
-      ]
+      ],
+      "source": {
+        "rules": "2014"
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -165,7 +180,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000007",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -183,7 +200,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000008",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -201,7 +220,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000009",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -219,9 +240,14 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000010",
+          "value": {}
         }
-      ]
+      ],
+      "source": {
+        "rules": "2014"
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -265,7 +291,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000011",
+          "value": {}
         },
         {
           "type": "ScaleValue",
@@ -292,7 +320,9 @@
                 "faces": 12
               }
             }
-          }
+          },
+          "_id": "pm5eadv000000012",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -310,7 +340,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000013",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -328,7 +360,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000014",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -346,7 +380,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000015",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -364,9 +400,14 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000016",
+          "value": {}
         }
-      ]
+      ],
+      "source": {
+        "rules": "2014"
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -401,7 +442,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000017",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -419,7 +462,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000018",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -437,7 +482,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000019",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -455,9 +502,14 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000020",
+          "value": {}
         }
-      ]
+      ],
+      "source": {
+        "rules": "2014"
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -528,7 +580,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000021",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -555,7 +609,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000022",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -573,7 +629,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000023",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -600,7 +658,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000024",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -627,7 +687,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000025",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -645,7 +707,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000026",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -672,7 +736,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000027",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -699,9 +765,14 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000028",
+          "value": {}
         }
-      ]
+      ],
+      "source": {
+        "rules": "2014"
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -745,7 +816,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000029",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -763,7 +836,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000030",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -781,7 +856,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000031",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -799,9 +876,14 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000032",
+          "value": {}
         }
-      ]
+      ],
+      "source": {
+        "rules": "2014"
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -854,7 +936,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000033",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -881,7 +965,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000034",
+          "value": {}
         },
         {
           "type": "ScaleValue",
@@ -901,7 +987,9 @@
                 "value": 3
               }
             }
-          }
+          },
+          "_id": "pm5eadv000000035",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -919,7 +1007,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000036",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -937,9 +1027,14 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000037",
+          "value": {}
         }
-      ]
+      ],
+      "source": {
+        "rules": "2014"
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -992,7 +1087,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000038",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -1010,7 +1107,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000039",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -1028,7 +1127,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000040",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -1046,9 +1147,14 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000041",
+          "value": {}
         }
-      ]
+      ],
+      "source": {
+        "rules": "2014"
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -1092,7 +1198,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000042",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -1110,7 +1218,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000043",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -1128,7 +1238,9 @@
                 }
               }
             ]
-          }
+          },
+          "_id": "pm5eadv000000044",
+          "value": {}
         },
         {
           "type": "ItemGrant",
@@ -1146,13 +1258,263 @@
                 }
               }
             ]
+          },
+          "_id": "pm5eadv000000045",
+          "value": {}
+        }
+      ],
+      "source": {
+        "rules": "2014"
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "district-21-inventor"
+      }
+    }
+  },
+  {
+    "name": "潜意识之海",
+    "type": "subclass",
+    "img": "icons/magic/water/waves-water-blue.webp",
+    "system": {
+      "identifier": "collective-unconscious",
+      "classIdentifier": "warlock",
+      "source": {
+        "rules": "2014"
+      },
+      "description": {
+        "value": "<p>潜意识之海（collective unconscious）</p><p>你并非与某个具体的存在签订了契约。你的宗主是一片海——一片沉在所有人意识最底层的、古老而沉默的集体潜意识之海。人们管它叫“河流”，叫“井”，叫“人类所有可能性的沉积处”。你偶然触碰到了它，或者说，它偶然漫进了你心里。从那以后，你融入了海之中，虽然你现在依旧拥有实体，但是你的精神始终保留在那片海之中，而你从海之中，可以进行潜水，打捞出所需要的技艺或者记忆。</p><p>扩展法术列表：1环 灵敏之赐（时间）、吸收元素；2环 迷踪步、塔莎心灵鞭；3环 加速术、水墙；4环 鬼斧神工、火墙术；5环 力场墙、神圣武器。</p>"
+      },
+      "advancement": [
+        {
+          "_id": "pm5eadv000000046",
+          "type": "ItemGrant",
+          "level": 1,
+          "title": "PM 特性",
+          "value": {},
+          "configuration": {
+            "items": [
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-pact"
+                  }
+                }
+              },
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-resonance"
+                  }
+                }
+              },
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-spell-alacrity"
+                  }
+                }
+              },
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-spell-absorb"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "_id": "pm5eadv000000047",
+          "type": "ItemGrant",
+          "level": 3,
+          "title": "PM 特性",
+          "value": {},
+          "configuration": {
+            "items": [
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-spell-misty"
+                  }
+                }
+              },
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-spell-mindwhip"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "_id": "pm5eadv000000048",
+          "type": "ItemGrant",
+          "level": 5,
+          "title": "PM 特性",
+          "value": {},
+          "configuration": {
+            "items": [
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-spell-haste"
+                  }
+                }
+              },
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-spell-waterwall"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "_id": "pm5eadv000000049",
+          "type": "ItemGrant",
+          "level": 6,
+          "title": "PM 特性",
+          "value": {},
+          "configuration": {
+            "items": [
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-undying"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "_id": "pm5eadv000000050",
+          "type": "ItemGrant",
+          "level": 7,
+          "title": "PM 特性",
+          "value": {},
+          "configuration": {
+            "items": [
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-spell-fabricate"
+                  }
+                }
+              },
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-spell-wallfire"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "_id": "pm5eadv000000051",
+          "type": "ItemGrant",
+          "level": 9,
+          "title": "PM 特性",
+          "value": {},
+          "configuration": {
+            "items": [
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-spell-wallforce"
+                  }
+                }
+              },
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-spell-holyweapon"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "_id": "pm5eadv000000052",
+          "type": "ItemGrant",
+          "level": 10,
+          "title": "PM 特性",
+          "value": {},
+          "configuration": {
+            "items": [
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-gaze"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "_id": "pm5eadv000000053",
+          "type": "ItemGrant",
+          "level": 14,
+          "title": "PM 特性",
+          "value": {},
+          "configuration": {
+            "items": [
+              {
+                "uuid": "",
+                "optional": false,
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "sea-eternal"
+                  }
+                }
+              }
+            ]
           }
         }
       ]
     },
     "flags": {
       "pm-homebrew-5e": {
-        "key": "district-21-inventor"
+        "key": "collective-unconscious"
       }
     }
   }

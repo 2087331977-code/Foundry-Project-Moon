@@ -3,7 +3,7 @@
   "title": "D&D 5E 私设不全书（PM都市主题）",
   "description": "九个 Project Moon 都市主题 D&D 5E 子职业与可选自动化。",
   "version": "1.0.0",
-  "compatibility": { "minimum": "11", "verified": "12", "maximum": "13" },
+  "compatibility": { "minimum": "11", "verified": "14", "maximum": "14" },
   "esmodules": ["scripts/main.mjs"],
   "styles": ["styles/pm-homebrew.css"],
   "languages": [
@@ -11,11 +11,15 @@
     { "lang": "en", "name": "English", "path": "lang/en.json" }
   ],
   "relationships": {
-    "systems": [{ "id": "dnd5e", "type": "system", "compatibility": { "minimum": "3.0.0", "verified": "4.3.0" } }],
+    "systems": [{ "id": "dnd5e", "type": "system", "compatibility": { "minimum": "3.0.0", "verified": "6.0.0" } }],
     "recommends": [
       { "id": "midi-qol", "type": "module" },
       { "id": "dae", "type": "module" },
       { "id": "chris-premades", "type": "module" }
     ]
-  }
+  },
+  "authors": [{ "name": "PM Homebrew" }],
+  "url": "https://github.com/2087331977-code/Foundry-Project-Moon",
+  "manifest": "https://raw.githubusercontent.com/2087331977-code/Foundry-Project-Moon/main/module.json",
+  "download": "https://github.com/2087331977-code/Foundry-Project-Moon/releases/latest/download/module.zip"
 }

@@ -1,0 +1,6 @@
+.codex-tasks/
+dist/
+*.zip
+__pycache__/
+fvtt project moon/
+
