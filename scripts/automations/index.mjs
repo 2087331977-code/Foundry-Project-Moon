@@ -10,7 +10,9 @@ import {registerMao} from './warlock-mao.mjs';
 import {registerSea} from './warlock-sea.mjs';
 import {registerTCorp} from './wizard-tcorp.mjs';
 
-const registrations=[registerYou,registerWuma,registerThumb,registerMiddle,registerPaladin,registerRing,registerBloodfiend,registerMao,registerSea,registerTCorp];
+import {registerFlameFist} from './item-flame-fist.mjs';
+
+const registrations=[registerYou,registerWuma,registerThumb,registerMiddle,registerPaladin,registerRing,registerBloodfiend,registerMao,registerSea,registerTCorp,registerFlameFist];
 const lastTurnActors=new Map();
 export function registerAutomations() {
   if(game.system.id!=='dnd5e') return;

@@ -28,6 +28,7 @@ export function distance(a,b) {
 export function allies(actor,range=Infinity) { return canvas.tokens.placeables.filter(t => t.actor && t.actor.id!==actor.id && t.document.disposition===tokenOf(actor)?.document.disposition && distance(actor,t.actor)<=range); }
 export function enemies(actor,range=Infinity) { return canvas.tokens.placeables.filter(t => t.actor && t.document.disposition!==tokenOf(actor)?.document.disposition && distance(actor,t.actor)<=range); }
 export function targets(workflow) { return [...(workflow?.hitTargets?.size ? workflow.hitTargets : workflow?.targets ?? [])].filter(t=>t?.actor); }
+export function hitTargets(workflow) { return [...(workflow?.hitTargets ?? [])].filter(t=>t?.actor); }
 export function source(workflow) { return workflow?.actor ?? workflow?.item?.actor ?? null; }
 export function weapon(workflow) { return workflow?.item?.type==='weapon'; }
 export function melee(workflow) { return weapon(workflow) && (workflow.item.system?.actionType === 'mwak' || workflow.item.system?.activities?.contents?.some(a=>a.attack?.type?.value==='melee')); }
@@ -64,11 +65,38 @@ export async function choice(title,choices) {
   return Dialog.wait({title,content:'<div class="pm5e-choice"></div>',buttons,default:choices[0]?.[0],close:()=>null});
 }
 export async function confirm(title,body) { return (await choice(title,[['yes',body]]))==='yes'; }
-export async function effect(actor,label,changes,{seconds=0,rounds=0,transfer=false,origin}={}) {
+
+const MODE_MAP = { 0:'custom', 1:'multiply', 2:'add', 3:'downgrade', 4:'upgrade', 5:'override' };
+function modeToType(mode) {
+  if (typeof mode === 'string' && ['add','multiply','override','upgrade','downgrade','subtract','custom'].includes(mode)) return mode;
+  return MODE_MAP[Number(mode)] ?? 'add';
+}
+
+export async function effect(actor,label,changes,{seconds=0,rounds=0,transfer=false,origin,specialDuration=[]}={}) {
   if(!authority()||!actor) return;
   const existing=actor.effects.find(e=>e.name===label && (!origin || e.origin===origin));
   if(existing) await existing.delete();
-  const data={name:label,icon:'icons/svg/aura.svg',origin,transfer,changes:changes.map(([key,value,mode=2])=>({key,value,mode,priority:20})),duration:{startTime:game.time.worldTime,seconds:seconds||undefined,rounds:rounds||undefined,startRound:game.combat?.round,startTurn:game.combat?.turn},flags:{dae:{specialDuration:[]},[ID]:{created:Date.now()}}};
+  const data={
+    name:label,
+    img:'icons/svg/aura.svg',
+    type:'base',
+    origin,
+    transfer,
+    system:{
+      changes:changes.map(([key,value,mode='add'])=>({key,value,type:modeToType(mode),priority:20,phase:'initial'}))
+    },
+    duration:{
+      startTime:game.time.worldTime,
+      seconds:seconds||undefined,
+      rounds:rounds||undefined,
+      startRound:game.combat?.round,
+      startTurn:game.combat?.turn
+    },
+    flags:{
+      dae:{specialDuration,stackable:'noneName'},
+      [ID]:{created:Date.now()}
+    }
+  };
   return actor.createEmbeddedDocuments('ActiveEffect',[data]);
 }
 export async function clearEffect(actor,label) { if(!authority()||!actor)return; const effects=actor.effects.filter(e=>e.name===label); if(effects.length) await actor.deleteEmbeddedDocuments('ActiveEffect',effects.map(e=>e.id)); }
@@ -76,7 +104,7 @@ export async function damage(actor,amount,type='none',sourceActor=null) {
   if(!authority()||!actor) return;
   const target=tokenOf(actor), origin=tokenOf(sourceActor);
   if(active('midi-qol') && globalThis.MidiQOL?.applyTokenDamage && target) {
-    await MidiQOL.applyTokenDamage([{damage:amount,type}],amount,new Set([target]),null,new Set(origin?[origin]:[]));
+    await MidiQOL.applyTokenDamage([{damage:amount,type}],amount,new Set([target]),null,new Set(),{forceApply:true});
   } else await hp(actor,-amount);
 }
 export async function extraDamage(workflow,target,formula,type,flavor) {
@@ -108,3 +136,76 @@ export function itemActivity(item) { return item?.system?.activities?.contents?.
 export function uses(item) { return Number(item?.system?.uses?.value ?? itemActivity(item)?.uses?.value ?? 0); }
 export async function spend(item,n=1) { if(uses(item)<n)return false; await item.update({'system.uses.value':uses(item)-n}); return true; }
 export async function notifyManual(name) { ui.notifications.info(tr('manual',{name})); }
+
+export function findSorceryPointsItem(actor) {
+  return actor?.items?.find(i =>
+    i.system?.identifier === 'font-of-magic' ||
+    i.flags?.['chris-premades']?.info?.identifier === 'sorceryPoints' ||
+    /魔力泉涌|术法点|Font of Magic|Sorcery Points/i.test(i.name ?? '')
+  ) ?? null;
+}
+
+export function getSorceryPoints(actor) {
+  const item = findSorceryPointsItem(actor);
+  if (item) {
+    const val = item.system?.uses?.value;
+    if (val !== undefined && val !== null && Number.isFinite(Number(val))) return Math.max(0, Number(val));
+    const rawMax = Number(item.system?.uses?.max);
+    const max = Number.isFinite(rawMax) && rawMax > 0 ? rawMax : classLevel(actor, 'sorcerer');
+    const spent = Number(item.system?.uses?.spent ?? 0);
+    return Math.max(0, max - spent);
+  }
+  return Number(actor?.system?.resources?.primary?.value ?? 0);
+}
+
+export async function spendSorceryPoints(actor, n) {
+  const item = findSorceryPointsItem(actor);
+  if (item) {
+    const remain = getSorceryPoints(actor);
+    if (remain < n) {
+      ui.notifications.warn('术法点不足');
+      return false;
+    }
+    const spent = Number(item.system?.uses?.spent ?? 0);
+    await item.update({ 'system.uses.spent': spent + n });
+    return true;
+  }
+  const cur = Number(actor?.system?.resources?.primary?.value ?? 0);
+  if (cur < n) {
+    ui.notifications.warn('术法点不足');
+    return false;
+  }
+  await actor.update({ 'system.resources.primary.value': cur - n });
+  return true;
+}
+
+export async function addSorceryPoints(actor, n) {
+  const item = findSorceryPointsItem(actor);
+  if (item) {
+    const spent = Number(item.system?.uses?.spent ?? 0);
+    await item.update({ 'system.uses.spent': Math.max(0, spent - n) });
+    return;
+  }
+  const cur = Number(actor?.system?.resources?.primary?.value ?? 0);
+  const max = Number(actor?.system?.resources?.primary?.max ?? cur + n);
+  await actor.update({ 'system.resources.primary.value': Math.min(max, cur + n) });
+}
+
+export async function triggerWeaponAttack(actor, weaponItem, target) {
+  if (!weaponItem) return null;
+  const activity = weaponItem.system?.activities?.find?.(a => a.type === 'attack') ?? itemActivity(weaponItem);
+  const targetToken = target?.object ?? target ?? null;
+  if (active('midi-qol') && globalThis.MidiQOL?.completeActivityUse && activity) {
+    return MidiQOL.completeActivityUse(
+      activity,
+      { midiOptions: { targetsToUse: targetToken ? new Set([targetToken]) : new Set() } },
+      { configure: false }
+    );
+  }
+  if (active('midi-qol') && globalThis.MidiQOL?.completeItemUse) {
+    const uuid = targetToken?.document?.uuid ?? targetToken?.uuid;
+    return MidiQOL.completeItemUse(weaponItem, { configureDialog: false }, uuid ? { targetUuids: [uuid] } : {});
+  }
+  if (activity?.use) return activity.use({}, { configure: false });
+  return weaponItem.use?.();
+}

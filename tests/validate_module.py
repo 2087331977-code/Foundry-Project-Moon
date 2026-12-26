@@ -132,6 +132,8 @@ def validate():
     check({f['flags'][ID]['key'] for f in features if f['type']=='spell' and f['flags'][ID].get('referenceOnly') is False}==set(BUILTIN_SPELLS),'built-in spell keys')
     check(any(x['flags'][ID]['key']=='thumb-magazine' for x in items),'magazine')
     check(any(x['flags'][ID]['key']=='hardblood-template' for x in items),'hardblood template')
+    check(any(x['flags'][ID]['key']=='flame-fist-gauntlets' for x in items),'flame fist gauntlets')
+    check(any(x['flags'][ID]['key']=='flame-fist-fuel' for x in items),'flame fist fuel')
     check(len(actors)==1 and actors[0]['type']=='npc','installation actor')
     actor=actors[0]['system']
     check(actor['attributes']['hp']['formula']=='20d8+60','installation HP')
@@ -139,7 +141,7 @@ def validate():
     check(actor['attributes']['ac']['formula']=='10 + @prof','installation AC')
     check(len(actor['traits']['dr']['value'])==13,'installation all damage resistance')
     modules=list((ROOT/'scripts').rglob('*.mjs'))
-    check(len(modules)==14,'expected module count')
+    check(len(modules)==15,'expected module count')
     for path in modules:
         text=path.read_text(encoding='utf-8')
         for relative in re.findall(r"(?:import|export)\s+(?:[^;]*?\s+from\s+)?['\"](\.[^'\"]+)['\"]",text):

@@ -108,5 +108,107 @@
         "subclass": "ring"
       }
     }
+  },
+  {
+    "name": "炎拳护臂",
+    "type": "equipment",
+    "img": "icons/svg/fire.svg",
+    "system": {
+      "description": {
+        "value": "<p>炎拳事务所委托工坊制造的同款装备，装备有燃料罐，共有 <strong>10 发充能</strong>。</p><ul><li>启动消耗 <strong>1 点充能</strong>：额外获得 <strong>+5 尺触及</strong>（总计 10 尺），徒手攻击命中目标时造成额外 <span style=\"color:#EE5500\">1d6 火焰伤害</span>。</li><li>当剩余充能 <strong>小于 5</strong> 时：每次启动额外消耗 1 点充能（共消耗 <strong>2 点</strong>，剩余不足时耗尽），造成额外 <span style=\"color:#EE5500\">2d6 火焰伤害</span>。</li><li>燃料全部消耗（归零）后：不再获得额外触及，<strong>1 分钟内</strong>徒手攻击额外获得 <strong>+2 命中与 +2d8 伤害</strong>（燃尽过载）。</li><li>消耗一份「<strong>炎拳燃料</strong>」（10gp）可将充能全部补满（10/10）。</li></ul>"
+      },
+      "quantity": 1,
+      "weight": 2,
+      "equipped": true,
+      "rarity": "rare",
+      "price": {
+        "value": 0,
+        "denomination": "gp"
+      },
+      "type": {
+        "value": "trinket"
+      },
+      "uses": {
+        "max": "10",
+        "spent": 0,
+        "recovery": []
+      },
+      "activities": {
+        "pmflameactivate0": {
+          "_id": "pmflameactivate0",
+          "type": "utility",
+          "name": "启动炎拳",
+          "activation": {
+            "type": "special",
+            "value": 1,
+            "condition": "消耗充能，本回合徒手攻击获得 +5 尺触及与额外火焰伤害；归零则触发 1 分钟燃尽过载"
+          },
+          "consumption": {
+            "targets": []
+          }
+        },
+        "pmflamerefill000": {
+          "_id": "pmflamerefill000",
+          "type": "utility",
+          "name": "补充燃料",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "condition": "消耗 1 份炎拳燃料将充能补满至 10/10"
+          },
+          "consumption": {
+            "targets": []
+          }
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "flame-fist-gauntlets",
+        "subclass": "general",
+        "automationId": "flame-fist-gauntlets"
+      }
+    }
+  },
+  {
+    "name": "炎拳燃料",
+    "type": "consumable",
+    "img": "icons/svg/barrel.svg",
+    "system": {
+      "description": {
+        "value": "<p>炎拳事务所工坊特制燃料罐（每份 10gp）。使用后消耗 1 份燃料，将<strong>炎拳护臂</strong>的充能全部补满（10/10）。</p>"
+      },
+      "quantity": 1,
+      "weight": 1,
+      "price": {
+        "value": 10,
+        "denomination": "gp"
+      },
+      "type": {
+        "value": "trinket"
+      },
+      "activities": {
+        "pmfuelrefill0000": {
+          "_id": "pmfuelrefill0000",
+          "type": "utility",
+          "name": "装填炎拳护臂",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "condition": "将炎拳护臂充能补满至 10/10"
+          },
+          "consumption": {
+            "targets": []
+          }
+        }
+      }
+    },
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "flame-fist-fuel",
+        "subclass": "general",
+        "automationId": "flame-fist-fuel"
+      }
+    }
   }
 ]
