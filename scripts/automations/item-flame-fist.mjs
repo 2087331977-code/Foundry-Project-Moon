@@ -37,19 +37,25 @@ function findUnarmedStrikes(actor) {
   }) ?? [];
 }
 
-async function setUnarmedReach(actor, reachFt) {
+async function setUnarmedReach(actor, enableReach) {
   if (!authority() || !actor) return;
   const weapons = findUnarmedStrikes(actor);
   for (const w of weapons) {
-    const cur = Number(w.system?.range?.value ?? 5);
-    const savedBase = w.getFlag?.(ID, 'baseReach');
-    if (reachFt > 5) {
-      if (savedBase == null) await w.setFlag(ID, 'baseReach', cur || 5);
-      if (cur !== reachFt) await w.update({ 'system.range.value': reachFt, 'system.range.units': 'ft' });
+    const props = new Set(Array.from(w.system?.properties ?? []));
+    const savedHadRch = w.getFlag?.(ID, 'baseHasReach');
+    if (enableReach) {
+      if (savedHadRch == null) await w.setFlag(ID, 'baseHasReach', props.has('rch'));
+      if (!props.has('rch')) {
+        props.add('rch');
+        await w.update({ 'system.properties': Array.from(props) });
+      }
     } else {
-      const targetReach = Number(savedBase ?? 5);
-      if (cur !== targetReach) await w.update({ 'system.range.value': targetReach });
-      if (savedBase != null) await w.unsetFlag(ID, 'baseReach');
+      const keepRch = Boolean(savedHadRch);
+      if (!keepRch && props.has('rch')) {
+        props.delete('rch');
+        await w.update({ 'system.properties': Array.from(props) });
+      }
+      if (savedHadRch != null) await w.unsetFlag(ID, 'baseHasReach');
     }
   }
 }
@@ -89,7 +95,7 @@ export async function activateFlameFist(actor, item = null) {
 
   if (afterRemaining === 0) {
     await clearEffect(actor, EFFECT_ACTIVE);
-    await setUnarmedReach(actor, 5);
+    await setUnarmedReach(actor, false);
     await effect(
       actor,
       EFFECT_OVERLOAD,
@@ -112,7 +118,7 @@ export async function activateFlameFist(actor, item = null) {
     [['system.bonuses.mwak.damage', `+${bonusDice}`, 'add']],
     { rounds: 1, origin: gauntlets.uuid, specialDuration: ['turnEnd'] }
   );
-  await setUnarmedReach(actor, 10);
+  await setUnarmedReach(actor, true);
   await chat(
     actor,
     `<strong>炎拳护臂 · 燃焰${lowFuel ? '（低燃料超压）' : ''}</strong>：消耗 ${cost} 点充能（剩余 <strong>${afterRemaining}/${max}</strong>），本回合徒手攻击获得 <strong>+5 尺触及</strong>（当前 10 尺）与额外 <span style="color:#EE5500">${bonusLabel}伤害</span>。`
@@ -179,6 +185,6 @@ export function registerFlameFist() {
     const actor = deletedEffect?.parent;
     if (!actor || actor.documentName !== 'Actor') return;
     if (actor.effects?.some(e => e.id !== deletedEffect.id && e.name === EFFECT_ACTIVE)) return;
-    await setUnarmedReach(actor, 5);
+    await setUnarmedReach(actor, false);
   }, '炎拳护臂·恢复触及');
 }
