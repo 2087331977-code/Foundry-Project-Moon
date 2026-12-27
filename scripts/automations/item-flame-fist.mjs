@@ -122,7 +122,6 @@ async function syncFueledEffect(actor, gauntlets, remaining) {
 
 async function enterOverload(actor, gauntlets) {
   if (!authority() || !actor) return;
-  await clearEffect(actor, EFFECT_ACTIVE);
   await setUnarmedReach(actor, false);
   await effect(
     actor,
@@ -133,6 +132,7 @@ async function enterOverload(actor, gauntlets) {
     ],
     { seconds: 60, rounds: 10, origin: gauntlets?.uuid }
   );
+  await clearEffect(actor, EFFECT_ACTIVE);
   await setFlag(actor, 'flameFistOn', true);
   const max = Number(gauntlets?.system?.uses?.max || 10);
   await chat(
