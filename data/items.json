@@ -115,7 +115,7 @@
     "img": "icons/svg/fire.svg",
     "system": {
       "description": {
-        "value": "<p>炎拳事务所委托工坊制造的同款装备，装备有燃料罐，共有 <strong>10 发充能</strong>。</p><ul><li>启动消耗 <strong>1 点充能</strong>：额外获得 <strong>+5 尺触及</strong>（总计 10 尺），徒手攻击命中目标时造成额外 <span style=\"color:#EE5500\">1d6 火焰伤害</span>。</li><li>当剩余充能 <strong>小于 5</strong> 时：每次启动额外消耗 1 点充能（共消耗 <strong>2 点</strong>，剩余不足时耗尽），造成额外 <span style=\"color:#EE5500\">2d6 火焰伤害</span>。</li><li>燃料全部消耗（归零）后：不再获得额外触及，<strong>1 分钟内</strong>徒手攻击额外获得 <strong>+2 命中与 +2d8 伤害</strong>（燃尽过载）。</li><li>消耗一份「<strong>炎拳燃料</strong>」（10gp）可将充能全部补满（10/10）。</li></ul>"
+        "value": "<p>炎拳事务所委托工坊制造的同款装备，装备有燃料罐，共有 <strong>10 发充能</strong>。开启后效果持续生效，<strong>每次徒手打击前自动消耗充能并触发效果</strong>，直至燃料耗尽且过载结束或手动关闭：</p><ul><li><strong>常规燃焰（剩余充能 ≥ 5）</strong>：每次徒手打击前自动消耗 <strong>1 点充能</strong>，保持 <strong>+5 尺触及</strong>（总计 10 尺），命中造成额外 <span style=\"color:#EE5500\">1d6 火焰伤害</span>。</li><li><strong>低燃料超压（剩余充能 &lt; 5）</strong>：每次徒手打击前自动额外消耗 1 点充能（共消耗 <strong>2 点</strong>，不足时耗尽），保持 <strong>+5 尺触及</strong>，命中造成额外 <span style=\"color:#EE5500\">2d6 火焰伤害</span>。</li><li><strong>燃尽过载（燃料归零）</strong>：失去额外触及，<strong>1 分钟（10 轮）内</strong>徒手攻击额外获得 <strong>+2 命中与 +2d8 伤害</strong>，过载结束后自动关闭。</li><li><strong>补充燃料</strong>：消耗一份「<strong>炎拳燃料</strong>」（10gp）可将充能全部补满（10/10）。</li></ul>"
       },
       "quantity": 1,
       "weight": 2,
@@ -137,11 +137,11 @@
         "pmflameactivate0": {
           "_id": "pmflameactivate0",
           "type": "utility",
-          "name": "启动炎拳",
+          "name": "启动 / 关闭炎拳",
           "activation": {
             "type": "special",
             "value": 1,
-            "condition": "消耗充能，本回合徒手攻击获得 +5 尺触及与额外火焰伤害；归零则触发 1 分钟燃尽过载"
+            "condition": "开启或手动关闭炎拳护臂；开启后持续生效，每次徒手打击前自动触发"
           },
           "consumption": {
             "targets": []
