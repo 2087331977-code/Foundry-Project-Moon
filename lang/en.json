@@ -2,7 +2,7 @@
   "PM5E": {
     "title": "PM Homebrew Content",
     "import": "Import / Update PM Content",
-    "importHint": "Import nine subclasses, related features, equipment, and NPCs, then resolve advancement UUIDs.",
+    "importHint": "Import subclasses, related features, equipment, and NPCs (including Shi Association Section 2), then resolve advancement UUIDs.",
     "importMode": "Import destination",
     "world": "World item and actor folders",
     "compendium": "World item compendium (actor in world)",

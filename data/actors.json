@@ -74,5 +74,2815 @@
         "decayDays": "1d4+1"
       }
     }
+  },
+  {
+    "name": "柳真",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/shi/yujin-portrait.webp",
+    "prototypeToken": {
+      "name": "柳真",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/shi/yujin-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 16,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 22,
+          "proficient": 1
+        },
+        "con": {
+          "value": 20,
+          "proficient": 1
+        },
+        "int": {
+          "value": 14,
+          "proficient": 1
+        },
+        "wis": {
+          "value": 18,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 16,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "ste": {
+          "value": 2
+        },
+        "prc": {
+          "value": 2
+        },
+        "acr": {
+          "value": 1
+        },
+        "ins": {
+          "value": 1
+        },
+        "itm": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 19,
+          "value": 19
+        },
+        "hp": {
+          "value": 190,
+          "max": 760,
+          "temp": 0,
+          "formula": "80d8 + 400"
+        },
+        "movement": {
+          "walk": 45,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft"
+        }
+      },
+      "details": {
+        "cr": 15,
+        "alignment": "守序中立",
+        "type": {
+          "value": "humanoid",
+          "subtype": "人类（四协会南部 2 科科长）"
+        },
+        "biography": {
+          "value": "<p><strong>し协会（四协会）南部 2 科 · 科长（CR 15 · 传奇生物）</strong></p><p>因连续十天无休执行都市梦魇级委托而遍体鳞伤，开局仅剩 <strong>190 / 760 HP</strong>（长期损伤）。直接沿用 dnd5e 原生<strong>浴血</strong>状态，不重复施加自定义效果。</p><p><em>扮演提示</em>：极度疲惫却责任感极强，始终护着部下；若出示与塞尔玛或苍蓝残响相关的线索，存在停战交涉余地。</p>"
+        }
+      },
+      "resources": {
+        "legact": {
+          "value": 2,
+          "max": 2
+        },
+        "legres": {
+          "value": 3,
+          "max": 3
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ],
+          "custom": "都市通用语、四协会暗杀暗号"
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "披荆斩棘",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p><em>近战武器攻击</em>：命中 <strong>+12</strong>（敏捷 +6、熟练 +5、现死之眼净 +1），触及 5 尺，单一目标。</p><p><em>命中</em>：<span style=\"color:#58586F\">14 (2d6 + 7) 挥砍伤害</span>；若满足「偷袭」条件（含原生<strong>浴血</strong>状态且不具劣势），额外造成 <span style=\"color:#58586F\">35 (10d6) 挥砍伤害</span>（每层手足之情额外 +2d6），单刀合计 <strong>49</strong> 均伤。</p><p>受「现死之眼」影响，重击范围扩大为 <strong>19–20</strong>。</p>",
+            "chat": ""
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 3,
+            "units": "lb"
+          },
+          "price": {
+            "value": 0,
+            "denomination": "gp"
+          },
+          "equipped": true,
+          "proficient": 1,
+          "type": {
+            "value": "martialM",
+            "baseItem": "longsword"
+          },
+          "properties": [
+            "fin",
+            "mgc"
+          ],
+          "range": {
+            "value": 5,
+            "long": null,
+            "units": "ft",
+            "reach": 5
+          },
+          "damage": {
+            "base": {
+              "number": 2,
+              "denomination": 6,
+              "bonus": "1",
+              "types": [
+                "slashing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          },
+          "activities": {
+            "shiyujinkatanaat": {
+              "_id": "shiyujinkatanaat",
+              "type": "attack",
+              "name": "披荆斩棘",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "1",
+                "critical": {
+                  "threshold": 19
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": []
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "count": "1",
+                  "type": "creature"
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-katana",
+            "automationId": "shi-yujin-katana"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-katana",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "疾风飞剑",
+        "type": "feat",
+        "img": "icons/svg/wing.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>充能 5–6</strong>。柳真直线疾冲至多 <strong>30 尺</strong>（不触发借机攻击），对路径旁或终点 5 尺内 <strong>1 名</strong>目标发动极速居合单斩。</p><p><em>命中</em>（<strong>本次攻击检定具有优势</strong>）：<span style=\"color:#58586F\">21 (4d6 + 7) 挥砍伤害</span>（触发「偷袭」额外 <span style=\"color:#58586F\">35 (10d6) 挥砍伤害</span>，合计 <strong>56</strong> 均伤）。直到柳真下回合开始，她的移动速度 <strong>+15 尺</strong>，且针对她的借机攻击具有劣势。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmyjfly000000001": {
+              "_id": "pmyjfly000000001",
+              "type": "attack",
+              "name": "疾风飞剑",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "1",
+                "critical": {
+                  "threshold": 19
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": [
+                  {
+                    "number": 4,
+                    "denomination": 6,
+                    "bonus": "@mod + 1",
+                    "types": [
+                      "slashing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "count": "1",
+                  "type": "creature"
+                }
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "recharge",
+                "formula": "5",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-flying-sword",
+            "automationId": "shi-yujin-flying-sword"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-flying-sword",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "生死界限",
+        "type": "feat",
+        "img": "icons/svg/blood.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>充能 5–6</strong>。柳真将残存气血孤注一掷于跨越生死的单一拔刀斩（<strong>不叠加常规偷袭</strong>），触及 <strong>10 尺</strong>，<strong>无视半身与四分之三掩蔽，无视挥砍伤害抗性</strong>。</p><p><em>命中</em>：基础 <span style=\"color:#58586F\">29 (4d10 + 7) 挥砍伤害</span>，并立刻投掷 1 枚<strong>原生 1d4「生死骰」</strong>（不受任何加值、优势或重投影响）：</p><ul><li><strong>骰面 1–3（界限未破）</strong>：仅造成基础伤害，触发「过度呼吸」返还 1 点传奇动作，并可免费移动 15 尺（不触发借机攻击）。</li><li><strong>骰面 4（斩断生死！25%）</strong>：额外造成 <span style=\"color:#C42B45\">45 力场与挥砍混合伤害</span>（无视抗性；基础重击时 +45 不翻倍），且目标须通过 <strong>DC 19 体质豁免</strong>否则陷入<strong>震慑</strong>直到其下回合结束；同时触发「过度呼吸」返还 1 点传奇动作。</li></ul>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmyjbod000000001": {
+              "_id": "pmyjbod000000001",
+              "type": "attack",
+              "name": "生死界限",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "1",
+                "critical": {
+                  "threshold": 19
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": [
+                  {
+                    "number": 4,
+                    "denomination": 10,
+                    "bonus": "@mod + 1",
+                    "types": [
+                      "slashing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 10,
+                "units": "ft",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "count": "1",
+                  "type": "creature"
+                }
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "recharge",
+                "formula": "5",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-boundary-of-death",
+            "automationId": "shi-yujin-boundary-of-death",
+            "noSneak": true
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-boundary-of-death",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "灵巧步伐",
+        "type": "feat",
+        "img": "icons/svg/boots.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>附赠动作</strong>。柳真可以执行<strong>疾走</strong>、<strong>撤离</strong>、<strong>躲藏</strong>，或<strong>稳定瞄准</strong>（本回合移速降为 0，下一次武器攻击检定具有优势）。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmyjdash00000001": {
+              "_id": "pmyjdash00000001",
+              "type": "utility",
+              "name": "疾走",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            },
+            "pmyjdisg00000001": {
+              "_id": "pmyjdisg00000001",
+              "type": "utility",
+              "name": "撤离",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            },
+            "pmyjhide00000001": {
+              "_id": "pmyjhide00000001",
+              "type": "utility",
+              "name": "躲藏",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            },
+            "pmyjaim000000001": {
+              "_id": "pmyjaim00000001",
+              "type": "utility",
+              "name": "稳定瞄准",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "本回合移动速度降为 0，下一次攻击优势",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-cunning-action",
+            "automationId": "shi-yujin-cunning-action"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-cunning-action",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "直觉闪避",
+        "type": "feat",
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>反应</strong>。当一名可见攻击者以攻击命中柳真时，使此次攻击造成的伤害<strong>减半</strong>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmyjudg000000001": {
+              "_id": "pmyjudg000000001",
+              "type": "utility",
+              "name": "直觉闪避",
+              "activation": {
+                "type": "reaction",
+                "value": 1,
+                "condition": "被可见攻击者命中时伤害减半",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-uncanny-dodge",
+            "automationId": "shi-yujin-uncanny-dodge"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-uncanny-dodge",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "暗杀步伐",
+        "type": "feat",
+        "img": "icons/svg/boots.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>传奇动作（消耗 1 点）</strong>。柳真移动至多 <strong>25 尺</strong>（不触发借机攻击），或立刻尝试一次<strong>躲藏</strong>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmyjlstp00000001": {
+              "_id": "pmyjlstp00000001",
+              "type": "utility",
+              "name": "暗杀步伐",
+              "activation": {
+                "type": "legendary",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "attribute",
+                    "target": "resources.legact.value",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-legendary-step",
+            "automationId": "shi-yujin-legendary-step"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-legendary-step",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "绝命急斩",
+        "type": "feat",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>传奇动作（消耗 2 点）</strong>。柳真发动一次「<strong>披荆斩棘</strong>」单发攻击（命中 <strong>+12</strong>）。因发生在其他生物回合，命中时可<strong>再次触发本回合的「偷袭」</strong>（单刀总均伤 <strong>49</strong>）。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmyjlslh00000001": {
+              "_id": "pmyjlslh00000001",
+              "type": "attack",
+              "name": "绝命急斩",
+              "activation": {
+                "type": "legendary",
+                "value": 2,
+                "condition": "",
+                "override": false
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "1",
+                "critical": {
+                  "threshold": 19
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "attribute",
+                    "target": "resources.legact.value",
+                    "value": "2"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 6,
+                    "bonus": "@mod + 1",
+                    "types": [
+                      "slashing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "count": "1",
+                  "type": "creature"
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-legendary-slash",
+            "automationId": "shi-yujin-legendary-slash"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-legendary-slash",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "长期损伤 / 遍体鳞伤",
+        "type": "feat",
+        "img": "icons/svg/skull.svg",
+        "system": {
+          "description": {
+            "value": "<p>连续十天无休处理都市梦魇级委托，柳真进入战斗时生命值为 <strong>190 / 760</strong>（损失 75%）。</p><p><strong>柳真的 HP 无法通过长休或短休恢复至 190 以上，除非通过<em>医疗术</em>、<em>再生术</em>、<em>高等医疗术</em>或<em>祈愿术</em>等手段治疗柳真的长期损伤</strong>（常规低环治疗亦无法突破 190 上限）。直接沿用系统原生<strong>浴血（bloodied）</strong>状态，无需重复添加。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-long-term-injury",
+            "automationId": "shi-yujin-long-term-injury"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-long-term-injury",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "偷袭",
+        "type": "feat",
+        "img": "icons/svg/target.svg",
+        "system": {
+          "description": {
+            "value": "<p>每回合一次，当柳真以武器攻击命中目标时，若具有优势、目标 5 尺内有另一名未失能敌对生物、或自身处于原生<strong>浴血</strong>状态（且不具劣势），额外造成 <span style=\"color:#58586F\">35 (10d6) 挥砍或穿刺伤害</span>（每层手足之情额外 +2d6）。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-sneak-attack",
+            "automationId": "shi-yujin-sneak-attack"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-sneak-attack",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "现死之眼 / 身心交瘁",
+        "type": "feat",
+        "img": "icons/svg/eye.svg",
+        "system": {
+          "description": {
+            "value": "<p>全盛本应提供 +4 命中与伤害，但因极度疲惫承受 -3 减值，<strong>净效果为武器攻击与伤害额外 +1（已计入面板）</strong>，且近战重击范围扩大至 <strong>19–20</strong>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-eye-of-death",
+            "automationId": "shi-yujin-eye-of-death"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-eye-of-death",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "过度呼吸 / 疲惫不堪",
+        "type": "feat",
+        "img": "icons/svg/wind.svg",
+        "system": {
+          "description": {
+            "value": "<p>第 3 颗速度骰已碎裂，柳真每轮初始仅拥有 <strong>2 点传奇动作</strong>。每当使用<strong>《生死界限》</strong>时，立刻恢复 <strong>1 点传奇动作</strong>（未消耗时本轮可临时保留至多 3 点）。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-overbreathing",
+            "automationId": "shi-yujin-overbreathing"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-overbreathing",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "手足之情",
+        "type": "feat",
+        "img": "icons/svg/regen.svg",
+        "system": {
+          "description": {
+            "value": "<p>同场战斗每有一名四协会友军（天满/瓦伦汀）陷入昏迷或阵亡，柳真立刻获得 <span style=\"color:#00998C\">20 临时生命值</span>，并永久叠加 <strong>1 层手足之情</strong>（至多 2 层）：每层 <strong>+1 命中、+1 AC、「偷袭」额外 +7 (2d6) 伤害</strong>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-kizuna",
+            "automationId": "shi-yujin-kizuna"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-kizuna",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "反射闪避",
+        "type": "feat",
+        "img": "icons/svg/d20.svg",
+        "system": {
+          "description": {
+            "value": "<p>允许柳真通过敏捷豁免使伤害减半的效果：豁免成功不受伤害，豁免失败仅受一半伤害。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-evasion",
+            "automationId": "shi-yujin-evasion"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-evasion",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "传奇抗性",
+        "type": "feat",
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>3/日</strong>。豁免检定失败时，柳真可以选择改为成功。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmyjlres00000001": {
+              "_id": "pmyjlres00000001",
+              "type": "utility",
+              "name": "传奇抗性",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          },
+          "uses": {
+            "max": "3",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "lr",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-yujin-legendary-resistance",
+            "automationId": "shi-yujin-legendary-resistance"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-yujin-legendary-resistance",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "shi-yujin",
+        "subfolder": "四协会南部 2 科",
+        "shiSquad": "section-2",
+        "shiRole": "yujin",
+        "longTermInjuryCap": 190,
+        "longTermInjuryCured": false
+      }
+    }
+  },
+  {
+    "name": "天满",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/shi/tenma-portrait.png",
+    "prototypeToken": {
+      "name": "天满",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/shi/tenma-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 12,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 20,
+          "proficient": 1
+        },
+        "con": {
+          "value": 18,
+          "proficient": 1
+        },
+        "int": {
+          "value": 14,
+          "proficient": 1
+        },
+        "wis": {
+          "value": 16,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 12,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "ste": {
+          "value": 2
+        },
+        "acr": {
+          "value": 2
+        },
+        "prc": {
+          "value": 2
+        },
+        "ins": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 18,
+          "value": 18
+        },
+        "hp": {
+          "value": 136,
+          "max": 272,
+          "temp": 0,
+          "formula": "32d8 + 128"
+        },
+        "movement": {
+          "walk": 50,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft"
+        }
+      },
+      "details": {
+        "cr": 10,
+        "alignment": "守序中立",
+        "type": {
+          "value": "humanoid",
+          "subtype": "人类（四协会南部 2 科 4 阶）"
+        },
+        "biography": {
+          "value": "<p><strong>し协会（四协会）南部 2 科 · 4 阶收尾人（CR 10）</strong></p><p>开局处于长期损伤状态（<strong>136 / 272 HP</strong>），直接沿用 dnd5e 原生<strong>浴血</strong>状态，先攻具有优势。</p><p><em>扮演提示</em>：沉着冷静、隐忍细致，最挂念柳真的身体状况。</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ],
+          "custom": "都市通用语"
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "飞剑刺杀",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p><em>近战武器攻击</em>：命中 <strong>+9</strong>（敏捷 +5、熟练 +4），触及 5 尺，单一目标。</p><p><em>命中</em>：<span style=\"color:#58586F\">14 (2d8 + 5) 穿刺或挥砍伤害</span>；满足「偷袭」条件（含原生<strong>浴血</strong>状态且不具劣势）时额外造成 <span style=\"color:#58586F\">28 (8d6) 穿刺伤害</span>（每层手足之情额外 +2d4），单刀合计 <strong>42</strong> 均伤。</p>",
+            "chat": ""
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 3,
+            "units": "lb"
+          },
+          "price": {
+            "value": 0,
+            "denomination": "gp"
+          },
+          "equipped": true,
+          "proficient": 1,
+          "type": {
+            "value": "martialM",
+            "baseItem": "longsword"
+          },
+          "properties": [
+            "fin",
+            "mgc"
+          ],
+          "range": {
+            "value": 5,
+            "long": null,
+            "units": "ft",
+            "reach": 5
+          },
+          "damage": {
+            "base": {
+              "number": 2,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          },
+          "activities": {
+            "shitenmakatanaat": {
+              "_id": "shitenmakatanaat",
+              "type": "attack",
+              "name": "飞剑刺杀",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": []
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "count": "1",
+                  "type": "creature"
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-tenma-katana",
+            "automationId": "shi-tenma-katana"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-tenma-katana",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "闪击战术",
+        "type": "feat",
+        "img": "icons/svg/wing.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>充能 4–6（呼吸调息强化）</strong>。天满本回合须已移动至少 20 尺（或借本动作免费疾冲至多 <strong>35 尺</strong>，不触发借机攻击），对路径旁或终点 5 尺内 <strong>1 名</strong>目标发动极速瞬杀单刺。</p><p><em>命中</em>（速度 ≥ 50 尺时<strong>具有优势</strong>）：<span style=\"color:#58586F\">33 (8d6 + 5) 穿刺伤害</span>（触发「偷袭」额外 <span style=\"color:#58586F\">28 (8d6) 穿刺伤害</span>，合计 <strong>61</strong> 均伤）。目标还须通过 <strong>DC 17 敏捷豁免</strong>，否则破绽暴露——直到天满下回合开始，对其发动的下一次攻击检定具有优势。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmtmflsh00000001": {
+              "_id": "pmtmflsh00000001",
+              "type": "attack",
+              "name": "闪击战术",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": [
+                  {
+                    "number": 8,
+                    "denomination": 6,
+                    "bonus": "@mod",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "count": "1",
+                  "type": "creature"
+                }
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "recharge",
+                "formula": "4",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-tenma-flashing-strike",
+            "automationId": "shi-tenma-flashing-strike"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-tenma-flashing-strike",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "飞剑突进",
+        "type": "feat",
+        "img": "icons/svg/boots.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>附赠动作</strong>。选择以下一项：</p><ul><li><strong>高速游走</strong>：执行疾走、撤离或躲藏，且本回合移速 <strong>+20 尺</strong>、移动不触发借机攻击。</li><li><strong>拔刀牵制</strong>：免费移动至多 20 尺（不触发借机攻击），对触及 5 尺内 1 名敌人发动轻斩（命中 <strong>+9</strong>，<span style=\"color:#58586F\">12 (2d6 + 5) 挥砍伤害</span>；不重复触发本回合偷袭）。</li></ul>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmtmwalk00000001": {
+              "_id": "pmtmwalk00000001",
+              "type": "utility",
+              "name": "高速游走",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "疾走/撤离/躲藏，移速 +20 尺且不触发借机",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            },
+            "pmtmtack00000001": {
+              "_id": "pmtmtack00000001",
+              "type": "attack",
+              "name": "拔刀牵制",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 6,
+                    "bonus": "@mod",
+                    "types": [
+                      "slashing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "count": "1",
+                  "type": "creature"
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-tenma-flying-sword",
+            "automationId": "shi-tenma-flying-sword"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-tenma-flying-sword",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "残影卸力",
+        "type": "feat",
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>反应</strong>。当一名可见攻击者以攻击命中天满时，用刀鞘斜卸力道使伤害<strong>减半</strong>，并可立刻移动 <strong>10 尺</strong>（不触发借机攻击）。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmtmdefl00000001": {
+              "_id": "pmtmdefl00000001",
+              "type": "utility",
+              "name": "残影卸力",
+              "activation": {
+                "type": "reaction",
+                "value": 1,
+                "condition": "被命中时伤害减半并移动 10 尺",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-tenma-shadow-deflect",
+            "automationId": "shi-tenma-shadow-deflect"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-tenma-shadow-deflect",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "长期损伤 / 过度劳累",
+        "type": "feat",
+        "img": "icons/svg/skull.svg",
+        "system": {
+          "description": {
+            "value": "<p>天满进入战斗时生命值为 <strong>136 / 272</strong>（损失 50%）。</p><p><strong>天满的 HP 无法通过长休或短休恢复至 136 以上，除非通过<em>医疗术</em>、<em>再生术</em>、<em>高等医疗术</em>或<em>祈愿术</em>等手段治疗天满的长期损伤</strong>（常规低环治疗亦无法突破 136 上限）。因处于原生<strong>浴血</strong>状态，先攻检定具有优势。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-tenma-long-term-injury",
+            "automationId": "shi-tenma-long-term-injury"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-tenma-long-term-injury",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "偷袭",
+        "type": "feat",
+        "img": "icons/svg/target.svg",
+        "system": {
+          "description": {
+            "value": "<p>每回合一次，当天满以武器攻击命中目标时，若具有优势、目标 5 尺内有另一名未失能敌对生物、或自身处于原生<strong>浴血</strong>状态（且不具劣势），额外造成 <span style=\"color:#58586F\">28 (8d6) 穿刺伤害</span>（每层手足之情额外 +2d4）。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-tenma-sneak-attack",
+            "automationId": "shi-tenma-sneak-attack"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-tenma-sneak-attack",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "呼吸调息",
+        "type": "feat",
+        "img": "icons/svg/wind.svg",
+        "system": {
+          "description": {
+            "value": "<p>每回合开始时，若「闪击战术」未充能，其充能范围放宽为 <strong>4–6</strong>。若天满本回合未执行攻击动作，回合结束时自动获得 <span style=\"color:#00998C\">10 临时生命值</span>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-tenma-breath",
+            "automationId": "shi-tenma-breath"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-tenma-breath",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "手足之情",
+        "type": "feat",
+        "img": "icons/svg/regen.svg",
+        "system": {
+          "description": {
+            "value": "<p>同场战斗每有一名四协会友军（柳真/瓦伦汀）陷入昏迷或阵亡，永久叠加 <strong>1 层手足之情</strong>（至多 2 层）：每层 <strong>+1 命中、+1 AC、移速 +10 尺、「偷袭」额外 +5 (2d4) 穿刺伤害</strong>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-tenma-kizuna",
+            "automationId": "shi-tenma-kizuna"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-tenma-kizuna",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "反射闪避",
+        "type": "feat",
+        "img": "icons/svg/d20.svg",
+        "system": {
+          "description": {
+            "value": "<p>允许天满通过敏捷豁免使伤害减半的效果：豁免成功不受伤害，豁免失败仅受一半伤害。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-tenma-evasion",
+            "automationId": "shi-tenma-evasion"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-tenma-evasion",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "shi-tenma",
+        "subfolder": "四协会南部 2 科",
+        "shiSquad": "section-2",
+        "shiRole": "tenma",
+        "longTermInjuryCap": 136,
+        "longTermInjuryCured": false
+      }
+    }
+  },
+  {
+    "name": "瓦伦汀",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/shi/valentin-portrait.webp",
+    "prototypeToken": {
+      "name": "瓦伦汀",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/shi/valentin-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 20,
+          "proficient": 1
+        },
+        "dex": {
+          "value": 16,
+          "proficient": 0
+        },
+        "con": {
+          "value": 18,
+          "proficient": 1
+        },
+        "int": {
+          "value": 10,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 14,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 13,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "itm": {
+          "value": 2
+        },
+        "ath": {
+          "value": 1
+        },
+        "ste": {
+          "value": 1
+        },
+        "prc": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 17,
+          "value": 17
+        },
+        "hp": {
+          "value": 153,
+          "max": 306,
+          "temp": 0,
+          "formula": "36d8 + 144"
+        },
+        "movement": {
+          "walk": 35,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft"
+        }
+      },
+      "details": {
+        "cr": 10,
+        "alignment": "混乱善良",
+        "type": {
+          "value": "humanoid",
+          "subtype": "人类（四协会南部 2 科 4 阶）"
+        },
+        "biography": {
+          "value": "<p><strong>し协会（四协会）南部 2 科 · 4 阶收尾人（CR 10）</strong></p><p>开局处于长期损伤状态（<strong>153 / 306 HP</strong>），直接沿用 dnd5e 原生<strong>浴血</strong>状态，免疫恐慌与魅惑。</p><p><em>扮演提示</em>：火爆直率、极度护短，一旦同伴倒下便会开启「舍命死斗」挥出拼命一刀。</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ],
+          "custom": "都市通用语"
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "无尽鏖战",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p><em>近战武器攻击</em>：命中 <strong>+11</strong>（力量 +5、熟练 +4、一刀毙命 +2），触及 5 尺，<strong>无视挥砍伤害抗性，19–20 重击</strong>。</p><p><em>命中</em>：<span style=\"color:#58586F\">18 (2d12 + 5) 挥砍伤害</span>；满足「一刀毙命 / 偷袭」条件（含原生<strong>浴血</strong>状态且不具劣势）时额外造成 <span style=\"color:#58586F\">28 (8d6) 挥砍伤害</span>（每层手足之情额外 +2d4），单刀合计 <strong>46</strong> 均伤。</p>",
+            "chat": ""
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 3,
+            "units": "lb"
+          },
+          "price": {
+            "value": 0,
+            "denomination": "gp"
+          },
+          "equipped": true,
+          "proficient": 1,
+          "type": {
+            "value": "martialM",
+            "baseItem": "longsword"
+          },
+          "properties": [
+            "mgc"
+          ],
+          "range": {
+            "value": 5,
+            "long": null,
+            "units": "ft",
+            "reach": 5
+          },
+          "damage": {
+            "base": {
+              "number": 2,
+              "denomination": 12,
+              "bonus": "2",
+              "types": [
+                "slashing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          },
+          "activities": {
+            "shivalentinkatan": {
+              "_id": "shivalentinkatan",
+              "type": "attack",
+              "name": "无尽鏖战",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "attack": {
+                "ability": "str",
+                "bonus": "2",
+                "critical": {
+                  "threshold": 19
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": []
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "count": "1",
+                  "type": "creature"
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-valentin-katana",
+            "automationId": "shi-valentin-katana"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-valentin-katana",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "极意之剑",
+        "type": "feat",
+        "img": "icons/svg/blood.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>充能 4–6</strong>。瓦伦汀双手压榨旧伤劈出决死红刃单斩（命中 <strong>+11</strong>，<strong>无视挥砍抗性，19–20 重击</strong>）。</p><p><em>命中</em>：基础 <span style=\"color:#58586F\">31 (4d12 + 5) 挥砍伤害</span>（触发「一刀毙命 / 偷袭」额外 <span style=\"color:#58586F\">28 (8d6) 挥砍伤害</span>，合计 <strong>59</strong> 均伤），且目标须通过 <strong>DC 17 力量豁免</strong>，否则被震退 10 尺并陷入<strong>倒地</strong>。</p><p>无论命中与否，瓦伦汀立刻承受 <strong>10 点不可减免的透支伤害</strong>（最低保留 1 HP）。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmvlclv000000001": {
+              "_id": "pmvlclv000000001",
+              "type": "attack",
+              "name": "极意之剑",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "attack": {
+                "ability": "str",
+                "bonus": "2",
+                "critical": {
+                  "threshold": 19
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": [
+                  {
+                    "number": 4,
+                    "denomination": 12,
+                    "bonus": "@mod",
+                    "types": [
+                      "slashing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "count": "1",
+                  "type": "creature"
+                }
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "recharge",
+                "formula": "4",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-valentin-desperate-cleave",
+            "automationId": "shi-valentin-desperate-cleave"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-valentin-desperate-cleave",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "血怒突进",
+        "type": "feat",
+        "img": "icons/svg/boots.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>附赠动作</strong>。向一名可见敌人移动至多 <strong>20 尺</strong>（或执行<strong>撤离</strong>），并可选择开启<strong>舍命死斗</strong>：本回合自身所有近战攻击具有<strong>优势</strong>，直到下回合开始以自身为目标的攻击亦具有<strong>优势</strong>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmvlrsh000000001": {
+              "_id": "pmvlrsh000000001",
+              "type": "utility",
+              "name": "血怒突进 / 舍命死斗",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "移动 20 尺或撤离，可选舍命死斗",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-valentin-cunning-rush",
+            "automationId": "shi-valentin-cunning-rush"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-valentin-cunning-rush",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "愤怒回斩",
+        "type": "feat",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>反应</strong>。当 5 尺内一名生物对瓦伦汀造成伤害、或击倒一名四协会友军时，立刻发动一次「<strong>无尽鏖战</strong>」单发反击（命中 <strong>+11</strong>，无视挥砍抗性，<strong>不触发偷袭</strong>）。</p><p><em>命中</em>：<span style=\"color:#58586F\">18 (2d12 + 5) 挥砍伤害</span>；若该目标刚刚击倒了一名四协会友军，额外造成 <span style=\"color:#58586F\">9 (2d8) 挥砍伤害</span>（合计 <strong>27</strong>）。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmvlctr000000001": {
+              "_id": "pmvlctr000000001",
+              "type": "attack",
+              "name": "愤怒回斩",
+              "activation": {
+                "type": "reaction",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "attack": {
+                "ability": "str",
+                "bonus": "2",
+                "critical": {
+                  "threshold": 19
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 12,
+                    "bonus": "@mod",
+                    "types": [
+                      "slashing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "count": "1",
+                  "type": "creature"
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-valentin-wrathful-counter",
+            "automationId": "shi-valentin-wrathful-counter",
+            "noSneak": true
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-valentin-wrathful-counter",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "长期损伤 / 过度劳累",
+        "type": "feat",
+        "img": "icons/svg/skull.svg",
+        "system": {
+          "description": {
+            "value": "<p>瓦伦汀进入战斗时生命值为 <strong>153 / 306</strong>（损失 50%）。</p><p><strong>瓦伦汀的 HP 无法通过长休或短休恢复至 153 以上，除非通过<em>医疗术</em>、<em>再生术</em>、<em>高等医疗术</em>或<em>祈愿术</em>等手段治疗瓦伦汀的长期损伤</strong>（常规低环治疗亦无法突破 153 上限）。因处于原生<strong>浴血</strong>状态，免疫恐慌与魅惑，近战重击范围扩大至 <strong>19–20</strong>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-valentin-long-term-injury",
+            "automationId": "shi-valentin-long-term-injury"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-valentin-long-term-injury",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "一刀毙命 / 偷袭",
+        "type": "feat",
+        "img": "icons/svg/target.svg",
+        "system": {
+          "description": {
+            "value": "<p>单发威力 +2 已计入武器命中（<strong>+11</strong>）。每回合一次，当瓦伦汀以近战武器攻击命中目标时，若具有优势、目标 5 尺内有另一名未失能敌对生物、或自身处于原生<strong>浴血</strong>状态（且不具劣势），额外造成 <span style=\"color:#58586F\">28 (8d6) 挥砍伤害</span>且无视挥砍抗性（每层手足之情额外 +2d4）。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-valentin-singular-strike",
+            "automationId": "shi-valentin-singular-strike"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-valentin-singular-strike",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "手足之情",
+        "type": "feat",
+        "img": "icons/svg/regen.svg",
+        "system": {
+          "description": {
+            "value": "<p>同场战斗每有一名四协会友军（柳真/天满）陷入昏迷或阵亡，永久叠加 <strong>1 层手足之情</strong>（至多 2 层）：每层 <strong>+1 命中、+1 AC、「一刀毙命 / 偷袭」额外 +5 (2d4) 挥砍伤害</strong>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-valentin-kizuna",
+            "automationId": "shi-valentin-kizuna"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-valentin-kizuna",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "死战不屈",
+        "type": "feat",
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "<p><strong>1/日</strong>。当瓦伦汀的生命值降至 0 且未被即死效应击杀时，改为降至 <strong>1 HP</strong>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {},
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "lr",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "shi-valentin-relentless-grit",
+            "automationId": "shi-valentin-relentless-grit"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "shi-valentin-relentless-grit",
+              "version": "1.1.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "shi-valentin",
+        "subfolder": "四协会南部 2 科",
+        "shiSquad": "section-2",
+        "shiRole": "valentin",
+        "longTermInjuryCap": 153,
+        "longTermInjuryCured": false
+      }
+    }
   }
 ]

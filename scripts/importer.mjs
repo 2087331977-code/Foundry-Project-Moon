@@ -43,14 +43,42 @@ async function pack() {
   if(found.locked) await found.configure({locked:false});
   return found;
 }
+async function upsertActorItems(actor, itemsData) {
+  if (!actor || !Array.isArray(itemsData)) return;
+  const incomingKeys = new Set(itemsData.map((i) => i.flags?.[ID]?.key).filter(Boolean));
+  const stale = actor.items.filter((i) => {
+    const k = key(i);
+    return k && !incomingKeys.has(k);
+  });
+  if (stale.length) await actor.deleteEmbeddedDocuments('Item', stale.map((i) => i.id));
+  const toCreate = [];
+  for (const raw of itemsData) {
+    const itemKey = raw.flags?.[ID]?.key;
+    const payload = normalize(raw);
+    const existing = itemKey ? actor.items.find((i) => key(i) === itemKey) : actor.items.find((i) => i.name === raw.name);
+    if (existing) await existing.update(payload);
+    else toCreate.push(payload);
+  }
+  if (toCreate.length) await actor.createEmbeddedDocuments('Item', toCreate);
+}
 async function upsert(data,{collection,folderId=null,packId=null}) {
   const id=data.flags?.[ID]?.key;
   const existing=collection.find(doc=>key(doc)===id);
   const payload=foundry.utils.deepClone(data);
+  const embeddedItems = payload.type==='npc' && Array.isArray(payload.items) ? payload.items : null;
   if(folderId) payload.folder=folderId;
-  if(existing) { await existing.update(payload); return existing; }
+  if(existing) {
+    if (embeddedItems) delete payload.items;
+    await existing.update(payload);
+    if (embeddedItems) await upsertActorItems(existing, embeddedItems);
+    return existing;
+  }
   if(packId) return Item.create(payload,{pack:packId});
-  return (data.type==='npc' ? Actor : Item).create(payload);
+  if (data.type==='npc') {
+    if (embeddedItems) payload.items = embeddedItems.map(normalize);
+    return Actor.create(payload);
+  }
+  return Item.create(payload);
 }
 function normalize(item) {
   const result=foundry.utils.deepClone(item);
@@ -112,8 +140,12 @@ export async function importAll(mode=game.settings.get(ID,'importMode')) {
   }
   for(const data of equipment) await upsert(normalize(data),opts(equipmentFolder.id));
   for(const data of subclasses) await upsert(resolve(data,refs),opts(subclassFolder.id));
-  for(const data of actors) await upsert(data,{collection:game.actors.contents,folderId:actorFolder.id});
-  await game.settings.set(ID,'importedVersion','1.0.0');
+  for(const data of actors) {
+    const sub = data.flags?.[ID]?.subfolder;
+    const targetFolder = sub ? await folder(sub,'Actor',actorFolder) : actorFolder;
+    await upsert(data,{collection:game.actors.contents,folderId:targetFolder.id});
+  }
+  await game.settings.set(ID,'importedVersion','1.1.0');
   ui.notifications.info(tr('complete',{items:features.length+equipment.length+subclasses.length,actors:actors.length}));
   if(missingSpells.length)ui.notifications.warn(`PM：${missingSpells.length} 个法术未在 dnd5e 合集中找到：${missingSpells.join('、')}`);
   return {items:features.length+equipment.length+subclasses.length,actors:actors.length,mode};

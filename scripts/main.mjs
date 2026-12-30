@@ -52,7 +52,7 @@ Hooks.once('init',()=>{
   game.settings.register(ID,'importMode',{name:tr('importMode'),hint:tr('importHint'),scope:'world',config:true,type:String,choices:{world:tr('world'),compendium:tr('compendium')},default:'world'});
   game.settings.register(ID,'importedVersion',{name:'Imported version',scope:'world',config:false,type:String,default:''});
   game.settings.registerMenu(ID,'importMenu',{name:tr('import'),label:tr('import'),hint:tr('importHint'),icon:'fas fa-file-import',type:ImportMenu,restricted:true});
-  game.pmHomebrew={importAll,openImporter:openImportDialog,version:'1.0.0'};
+  game.pmHomebrew={importAll,openImporter:openImportDialog,version:'1.1.0'};
 });
 Hooks.once('ready',async()=>{
   registerAutomations();

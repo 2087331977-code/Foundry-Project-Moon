@@ -134,14 +134,41 @@ def validate():
     check(any(x['flags'][ID]['key']=='hardblood-template' for x in items),'hardblood template')
     check(any(x['flags'][ID]['key']=='flame-fist-gauntlets' for x in items),'flame fist gauntlets')
     check(any(x['flags'][ID]['key']=='flame-fist-fuel' for x in items),'flame fist fuel')
-    check(len(actors)==1 and actors[0]['type']=='npc','installation actor')
-    actor=actors[0]['system']
+    check(len(actors)==4,'four actors required (installation + 3 Shi NPCs)')
+    inst=next(a for a in actors if a['flags'][ID]['key']=='ring-installation')
+    actor=inst['system']
     check(actor['attributes']['hp']['formula']=='20d8+60','installation HP')
     check(actor['attributes']['movement']['walk']==0,'installation movement')
     check(actor['attributes']['ac']['formula']=='10 + @prof','installation AC')
     check(len(actor['traits']['dr']['value'])==13,'installation all damage resistance')
+    shi_specs={
+        'shi-yujin':('柳真',15,19,190,760,{'披荆斩棘','疾风飞剑','生死界限','灵巧步伐','直觉闪避','暗杀步伐','绝命急斩','长期损伤 / 遍体鳞伤','偷袭','现死之眼 / 身心交瘁','过度呼吸 / 疲惫不堪','手足之情','反射闪避','传奇抗性'}),
+        'shi-tenma':('天满',10,18,136,272,{'飞剑刺杀','闪击战术','飞剑突进','残影卸力','长期损伤 / 过度劳累','偷袭','呼吸调息','手足之情','反射闪避'}),
+        'shi-valentin':('瓦伦汀',10,17,153,306,{'无尽鏖战','极意之剑','血怒突进','愤怒回斩','长期损伤 / 过度劳累','一刀毙命 / 偷袭','手足之情','死战不屈'}),
+    }
+    for key,(name,cr,ac,hp_val,hp_max,item_names) in shi_specs.items():
+        npc=next((a for a in actors if a['flags'][ID]['key']==key),None)
+        check(npc is not None,f'missing npc {key}')
+        check(npc['name']==name and npc['type']=='npc',f'npc name/type {key}')
+        s=npc['system']
+        check(s['details']['cr']==cr,f'npc cr {key}')
+        check(s['attributes']['ac']['flat']==ac,f'npc ac {key}')
+        check(s['attributes']['hp']['value']==hp_val and s['attributes']['hp']['max']==hp_max,f'npc hp {key}')
+        check(npc['flags'][ID]['longTermInjuryCap']==hp_val,f'npc injury cap {key}')
+        check(npc.get('effects',[])==[],f'npc should not ship custom bloodied effect {key}')
+        for asset_url in (npc['img'], npc['prototypeToken']['texture']['src']):
+            rel=asset_url.removeprefix(f'modules/{ID}/')
+            check((ROOT/rel).is_file(),f'missing asset {rel}')
+        embedded={i['name'] for i in npc.get('items',[])}
+        check(embedded==item_names,f'npc items mismatch {key}: {embedded ^ item_names}')
+        blob=json.dumps(npc,ensure_ascii=False)
+        for bad in ('正面迎敌','克服危机','多重攻击'):
+            check(bad not in blob,f'forbidden term {bad} in {key}')
+        for it in npc['items']:
+            if it['type']=='weapon' or it['name'] in {'疾风飞剑','生死界限','灵巧步伐','直觉闪避','暗杀步伐','绝命急斩','传奇抗性','闪击战术','飞剑突进','残影卸力','极意之剑','血怒突进','愤怒回斩'}:
+                check(it['system'].get('activities'),f"missing activities on {key}/{it['name']}")
     modules=list((ROOT/'scripts').rglob('*.mjs'))
-    check(len(modules)==15,'expected module count')
+    check(len(modules)==16,'expected module count')
     for path in modules:
         text=path.read_text(encoding='utf-8')
         for relative in re.findall(r"(?:import|export)\s+(?:[^;]*?\s+from\s+)?['\"](\.[^'\"]+)['\"]",text):
