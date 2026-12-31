@@ -1,9 +1,17 @@
 import assert from 'node:assert/strict';
-import { playBoundaryOfDeathSfx, stopBoundaryOfDeathSfx } from '../scripts/vfx/shi-bod-sfx.mjs';
+import { DEFAULT_COIN_HEADS_SFX, DEFAULT_COIN_TAILS_SFX, playBoundaryOfDeathSfx, stopBoundaryOfDeathSfx } from '../scripts/vfx/shi-bod-sfx.mjs';
 import { save, damage } from '../scripts/utils.mjs';
 import { registerShi, rollBoundaryOfDeath } from '../scripts/automations/npc-shi.mjs';
-import { bodBinaryBits, playBoundaryOfDeathVfx, stopBoundaryOfDeathVfx } from '../scripts/vfx/shi-bod-vfx.mjs';
-import { computeBodGeometry, computeBodTimeline, sanitizeBodConfig, getBodConfig, extractBodWorldConfig } from '../scripts/vfx/shi-bod-config.mjs';
+import { COIN_HEADS_SHEET_PATH, COIN_TAILS_SHEET_PATH, bodBinaryBits, playBoundaryOfDeathVfx, stopBoundaryOfDeathVfx } from '../scripts/vfx/shi-bod-vfx.mjs';
+import { computeBodCoinAnim, computeBodGeometry, computeBodTimeline, sanitizeBodConfig, getBodConfig, extractBodWorldConfig } from '../scripts/vfx/shi-bod-config.mjs';
+
+assert.deepEqual(computeBodCoinAnim(650), { delayMs: 17, durationMs: 766 });
+assert.deepEqual(computeBodCoinAnim(1050), { delayMs: 417, durationMs: 766 });
+assert.deepEqual(computeBodCoinAnim(300), { delayMs: 0, durationMs: 363 });
+assert.equal(COIN_HEADS_SHEET_PATH, 'modules/pm-homebrew-5e/assets/vfx/coin-heads-sheet.webp');
+assert.equal(COIN_TAILS_SHEET_PATH, 'modules/pm-homebrew-5e/assets/vfx/coin-tails-sheet.webp');
+assert.equal(DEFAULT_COIN_HEADS_SFX, 'modules/pm-homebrew-5e/assets/sfx/coin-heads.ogg');
+assert.equal(DEFAULT_COIN_TAILS_SFX, 'modules/pm-homebrew-5e/assets/sfx/coin-tails.ogg');
 
 assert.deepEqual([1, 2, 3, 4].map(bodBinaryBits), [[0,0], [0,1], [1,0], [1,1]]);
 assert.throws(() => bodBinaryBits(0), RangeError);
@@ -126,12 +134,25 @@ assert.deepEqual(update, { 'system.attributes.hp.value': 15 });
 const overlays = new Set();
 globalThis.document = {
   body: { append: el => overlays.add(el) },
-  createElement: () => ({ style: { setProperty() {} }, setAttribute() {}, append() {}, remove() { overlays.delete(this); } }),
+  createElement: () => ({
+    style: { setProperty(key, value) { this[key] = value; } },
+    children: [], setAttribute() {}, append(child) { this.children.push(child); }, remove() { overlays.delete(this); },
+  }),
 };
 const first = playBoundaryOfDeathVfx(4);
-const second = playBoundaryOfDeathVfx(1);
+const second = playBoundaryOfDeathVfx(2);
 await first;
 assert.equal(overlays.size, 1);
+const [overlay] = overlays;
+assert.equal(overlay.style['--pm-bod-coin1-anim-ms'], '766ms');
+assert.equal(overlay.style['--pm-bod-coin2-delay-ms'], '417ms');
+const halves = overlay.children[0].children;
+assert.equal(halves.length, 2);
+for (const half of halves) {
+  const [, high, low] = half.children;
+  assert.match(high.className, /pm5e-bod-coin--tails/);
+  assert.match(low.className, /pm5e-bod-coin--heads/);
+}
 stopBoundaryOfDeathVfx();
 await second;
 assert.equal(overlays.size, 0);
@@ -193,6 +214,18 @@ try {
     return { stop() {} };
   };
   const pair = computeBodTimeline(2);
+  for (const [roll, overrides, expected] of [
+    [2, undefined, [DEFAULT_COIN_TAILS_SFX, DEFAULT_COIN_HEADS_SFX]],
+    [3, undefined, [DEFAULT_COIN_HEADS_SFX, DEFAULT_COIN_TAILS_SFX]],
+    [2, { customCoinLandLitSfx: 'lit.ogg' }, [DEFAULT_COIN_TAILS_SFX, 'lit.ogg']],
+  ]) {
+    played.length = 0;
+    playBoundaryOfDeathSfx(roll, pair, getBodConfig(overrides));
+    timers.get(pair.coin1At)();
+    timers.get(pair.coin2At)();
+    await Promise.resolve();
+    assert.deepEqual(played, expected);
+  }
   for (const lit of ['', 'lit.ogg']) {
     played.length = 0;
     playBoundaryOfDeathSfx(2, pair, getBodConfig({
@@ -235,7 +268,15 @@ try {
   resolveSound({ stop() { stopped++; } });
   await Promise.resolve();
   assert.equal(stopped, 2);
-  assert.equal(started, 20);
+  frequencies.length = 0;
+  helper.play = async () => { throw new Error('missing built-in coin audio'); };
+  playBoundaryOfDeathSfx(2, pair, getBodConfig());
+  timers.get(pair.coin1At)();
+  timers.get(pair.coin2At)();
+  await Promise.resolve();
+  assert.deepEqual(frequencies, [310, 1320, 1980]);
+  stopBoundaryOfDeathSfx();
+  assert.equal(timers.size, 0);
   assert.equal(timers.size, 0);
 } finally {
   Object.assign(globalThis, originalTimers);

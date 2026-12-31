@@ -1,4 +1,5 @@
 """Static validation for the PM Foundry content module. Run from any directory."""
+import hashlib
 import html
 import json
 import re
@@ -188,6 +189,21 @@ def validate():
     check('audioFields' in studio,'missing Shi audio fields')
     check('export function computeBodGeometry(' in config,'missing Shi geometry export')
     css=(ROOT/'styles/pm-homebrew.css').read_text(encoding='utf-8')
+    coin_assets = {
+        'assets/vfx/coin-heads-sheet.webp': (245254, '910ce9f8dfa8c81eca68a9b826820297573bf30488e20d5c2752b2b6139e26bf'),
+        'assets/vfx/coin-tails-sheet.webp': (228430, 'e74e9d70957b325cfbf9fd46f156822e8b94fcae5be30838009518ac4b2193eb'),
+        'assets/sfx/coin-heads.ogg': (10928, 'f062e2cda67cc8a6363aaef69fd67c83e7752600ecf7ff161faa5d40fa1f3ee3'),
+        'assets/sfx/coin-tails.ogg': (12077, '8ceed863254c513cca0df46b38d78cc5719629db7fcf5c3cf0464d1a69d63dbb'),
+    }
+    for file, (size, digest) in coin_assets.items():
+        path = ROOT / file
+        check(path.is_file() and path.stat().st_size == size, f'missing or invalid size: {file}')
+        check(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f'invalid SHA-256: {file}')
+    sfx = (ROOT / 'scripts/vfx/shi-bod-sfx.mjs').read_text(encoding='utf-8')
+    for face in ('heads', 'tails'):
+        check(f'COIN_{face.upper()}_SHEET_PATH' in vfx, f'missing {face} sheet')
+        check(f'DEFAULT_COIN_{face.upper()}_SFX' in sfx, f'missing {face} sound')
+        check(f'.pm5e-bod-coin--{face}' in css, f'missing {face} style')
     for prop in ('--pm-bod-angle','--pm-bod-icon-scale','--pm-bod-coin-scale','--pm-bod-slash-px'):
         check(prop in css,f'missing Shi style {prop}')
     for part in ('overlay','half--top','half--bottom','slash','tension','flash','studio'):

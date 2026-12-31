@@ -105,6 +105,15 @@ export function computeBodGeometry(rawCfg = {}) {
   };
 }
 
+export function computeBodCoinAnim(lockAt) {
+  const lock = Math.max(1, Number(lockAt) || BOD_VFX_DEFAULTS.coin1LockMs);
+  const preLockMs = Math.min(lock, 633);
+  return {
+    delayMs: Math.max(0, Math.round(lock - preLockMs)),
+    durationMs: Math.max(1, Math.round(preLockMs * 23 / 19)),
+  };
+}
+
 export function computeBodTimeline(rollValue, rawCfg = {}, reduced = false) {
   const cfg = sanitizeBodConfig(rawCfg);
   const cut = Number(rollValue) === 4;

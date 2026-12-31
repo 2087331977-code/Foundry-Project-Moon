@@ -1,3 +1,6 @@
+export const DEFAULT_COIN_HEADS_SFX = 'modules/pm-homebrew-5e/assets/sfx/coin-heads.ogg';
+export const DEFAULT_COIN_TAILS_SFX = 'modules/pm-homebrew-5e/assets/sfx/coin-tails.ogg';
+
 let audioCtx = null;
 const activeTimers = new Set();
 const activeNodes = new Set();
@@ -25,8 +28,11 @@ export function playBoundaryOfDeathSfx(rollValue, timeline, rawCfg = {}) {
   const landSrc = rawCfg.customCoinLandSfx?.trim();
   const landLitSrc = rawCfg.customCoinLandLitSfx?.trim();
   const slashSrc = rawCfg.customSlashSfx?.trim();
-  const hasCustom = Boolean(helper?.play && (tossSrc || landSrc || landLitSrc || slashSrc));
-  if (!Context && !hasCustom) return;
+  const canPlayAudio = Boolean(helper?.play);
+  if (!Context && !canPlayAudio) return;
+  const resolveCoinLandSrc = bit => bit
+    ? (landLitSrc || landSrc || DEFAULT_COIN_HEADS_SFX)
+    : (landSrc || DEFAULT_COIN_TAILS_SFX);
   const session = generation;
   const n = Number(rollValue) - 1;
   const bits = [n >> 1, n & 1];
@@ -106,13 +112,13 @@ export function playBoundaryOfDeathSfx(rollValue, timeline, rawCfg = {}) {
     voice(78, 42, 0.44, 0.18);
   }));
   at(coin1At, () => {
-    const src1 = bits[0] ? (landLitSrc || landSrc) : landSrc;
+    const src1 = resolveCoinLandSrc(bits[0]);
     return playCustomOrFallback(src1, () =>
       bits[0] ? chime([1180, 1770, 2950], Math.min(0.42, (coin2At - coin1At) / 1000))
         : voice(310, 165, 0.19, 0.24));
   });
   at(coin2At, () => {
-    const src2 = bits[1] ? (landLitSrc || landSrc) : landSrc;
+    const src2 = resolveCoinLandSrc(bits[1]);
     if (!cut) {
       return playCustomOrFallback(src2, () =>
         bits[1] ? chime([1320, 1980]) : voice(270, 140, 0.2, 0.24));
