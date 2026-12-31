@@ -1,3 +1,6 @@
+import { getBodConfig, extractBodWorldConfig, computeBodTimeline } from './shi-bod-config.mjs';
+import { playBoundaryOfDeathSfx, stopBoundaryOfDeathSfx } from './shi-bod-sfx.mjs';
+
 export const SHI_ICON_PATH = 'modules/pm-homebrew-5e/assets/actors/shi/shi-icon.webp';
 
 export function bodBinaryBits(rollValue) {
@@ -7,18 +10,35 @@ export function bodBinaryBits(rollValue) {
 }
 
 let dismiss;
+export function stopBoundaryOfDeathVfx() {
+  dismiss?.();
+}
+
 export function playBoundaryOfDeathVfx(rollValue, opts = {}) {
-  if (typeof document === 'undefined' || !document.body) return Promise.resolve();
   const bits = bodBinaryBits(rollValue);
-  const cut = Number(rollValue) === 4;
-  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-  const duration = reduced ? (cut ? 1400 : 1100) : (cut ? 2800 : 2050);
+  if (typeof document === 'undefined' || !document.body) return Promise.resolve();
+  const cfg = getBodConfig(opts.config ?? {});
+  const reduced = Boolean(globalThis.window?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  const timeline = computeBodTimeline(rollValue, cfg, reduced);
+  const { cut } = timeline;
   dismiss?.();
   const overlay = document.createElement('div');
   overlay.id = 'pm5e-bod-overlay';
   overlay.className = 'pm5e-bod-overlay' + (cut ? ' pm5e-bod-cut' : '');
   overlay.setAttribute('role', 'status');
-  overlay.style.setProperty('--pm-bod-duration', duration + 'ms');
+  const vars = {
+    duration: timeline.totalDuration + 'ms',
+    'coin1-ms': timeline.coin1At + 'ms',
+    'coin2-ms': timeline.coin2At + 'ms',
+    'pause-ms': timeline.pauseMs + 'ms',
+    'slash-start-ms': timeline.slashStart + 'ms',
+    'slash-ms': timeline.slashMs + 'ms',
+    'impact-ms': timeline.impactAt + 'ms',
+    scale: String(cfg.stageScale / 100),
+    'split-x': Math.round(cfg.splitDistancePx * 0.71) + 'px',
+    'split-y': Math.round(cfg.splitDistancePx * 0.92) + 'px',
+  };
+  for (const [key, value] of Object.entries(vars)) overlay.style.setProperty('--pm-bod-' + key, value);
   function add(parent, name, tag = 'div') {
     const el = document.createElement(tag);
     el.className = 'pm5e-bod-' + name;
@@ -36,26 +56,30 @@ export function playBoundaryOfDeathVfx(rollValue, opts = {}) {
     });
   }
   if (cut) {
+    add(overlay, 'tension');
+    add(overlay, 'flash');
+    add(overlay, 'tension-caption').textContent = '11';
     const blade = add(stage, 'blade');
     add(blade, 'seam');
     add(blade, 'slash');
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 16; i++) {
       const spark = add(blade, 'spark');
-      spark.style.left = (22 + i * 5) + '%';
+      spark.style.left = (12 + i * 5) + '%';
       spark.style.setProperty('--drift', (i % 2 ? 1 : -1) * (18 + i % 5 * 9) + 'px');
     }
   }
-  add(overlay, 'caption').textContent = bits.join('') + ' · ' +
-    (opts.resultLabel || (cut ? '斩断生死' : '界限未破'));
+  add(overlay, 'caption').textContent = opts.resultLabel || bits.join('') + ' · ' + (cut ? '斩断生死' : '界限未破');
   document.body.append(overlay);
+  playBoundaryOfDeathSfx(rollValue, timeline, cfg);
   return new Promise(resolve => {
     const finish = () => {
-      window.clearTimeout(timer);
+      globalThis.clearTimeout(timer);
+      stopBoundaryOfDeathSfx();
       overlay.remove();
       if (dismiss === finish) dismiss = undefined;
       resolve();
     };
-    const timer = window.setTimeout(finish, duration);
+    const timer = globalThis.setTimeout(finish, timeline.totalDuration);
     dismiss = finish;
   });
 }
@@ -65,7 +89,8 @@ export async function broadcastBoundaryOfDeathVfx(rollValue, opts = {}) {
   const bits = bodBinaryBits(roll).join('');
   try {
     globalThis.game?.socket?.emit?.('module.pm-homebrew-5e', {
-      type: 'shiBodVfx', roll, bits, actorName: opts.actorName ?? '', resultLabel: opts.resultLabel ?? ''
+      type: 'shiBodVfx', roll, bits, actorName: opts.actorName ?? '', resultLabel: opts.resultLabel ?? '',
+      config: extractBodWorldConfig(getBodConfig(opts.config ?? {}))
     });
   } catch (err) {
     console.warn('[pm-homebrew-5e] shiBodVfx', err);

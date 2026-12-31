@@ -1,0 +1,48 @@
+<div class="pm5e-bod-studio">
+  <header>
+    <h2>{{labels.Title}}</h2>
+    <p>{{labels.Subtitle}}</p>
+  </header>
+  <div class="pm5e-bod-studio-bar">
+    <button type="button" data-preview-roll="1">1 (00)</button>
+    <button type="button" data-preview-roll="2">2 (01)</button>
+    <button type="button" data-preview-roll="3">3 (10)</button>
+    <button type="button" data-preview-roll="4">4 (11 · {{labels.Cut}})</button>
+    <button type="button" data-action="preview-random">{{labels.Random}}</button>
+    <button type="button" data-action="stop">{{labels.Stop}}</button>
+  </div>
+  {{#if isGM}}
+    <label><input type="checkbox" data-broadcast> {{labels.Broadcast}}</label>
+  {{/if}}
+  <section>
+    <h3>{{labels.World}}</h3>
+    {{#unless isGM}}<p>{{labels.ReadOnly}}</p>{{/unless}}
+    {{#each sliders}}
+      <div class="pm5e-bod-studio-row {{#if pause}}pm5e-bod-studio-pause{{/if}}">
+        <label for="bod-{{key}}">{{label}}</label>
+        <input id="bod-{{key}}" type="range" data-setting="{{key}}" min="{{min}}" max="{{max}}"
+          step="{{step}}" value="{{value}}" data-original="{{value}}" {{#unless ../isGM}}disabled{{/unless}}>
+        <output><span data-value-for="{{key}}">{{value}}</span> {{unit}}</output>
+      </div>
+    {{/each}}
+    <label for="bod-custom">{{labels.Custom}}</label>
+    <div class="pm5e-bod-studio-bar">
+      <input id="bod-custom" type="text" data-setting="customSlashSfx" value="{{customSlashSfx}}" {{#unless isGM}}disabled{{/unless}}>
+      {{#if isGM}}<button type="button" data-action="pick-sfx"><i class="fas fa-folder-open"></i> {{labels.Pick}}</button>{{/if}}
+    </div>
+  </section>
+  <section>
+    <h3>{{labels.Client}}</h3>
+    <label><input type="checkbox" data-setting="sfxEnabled" {{#if sfxEnabled}}checked{{/if}}> {{labels.Enabled}}</label>
+    <div class="pm5e-bod-studio-row">
+      <label for="bod-volume">{{labels.Volume}}</label>
+      <input id="bod-volume" type="range" data-setting="sfxVolume" min="{{limits.sfxVolume.min}}"
+        max="{{limits.sfxVolume.max}}" step="{{limits.sfxVolume.step}}" value="{{sfxVolume}}">
+      <output><span data-value-for="sfxVolume">{{percent}}</span>%</output>
+    </div>
+  </section>
+  <footer>
+    <button type="button" data-action="save">{{labels.Save}}</button>
+    <button type="button" data-action="reset">{{labels.Defaults}}</button>
+  </footer>
+</div>

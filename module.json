@@ -2,7 +2,7 @@
   "id": "pm-homebrew-5e",
   "title": "D&D 5E 私设不全书（PM都市主题）",
   "description": "Project Moon 都市主题 D&D 5E 扩展包：包含十个子职业、特殊装备及四协会南部 2 科 NPC（柳真、天满、瓦伦汀）立绘/Token 与自动化。",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "socket": true,
   "compatibility": { "minimum": "11", "verified": "14", "maximum": "14" },
   "esmodules": ["scripts/main.mjs"],

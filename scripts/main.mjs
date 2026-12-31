@@ -1,4 +1,7 @@
-import {ID,authority,tr} from './utils.mjs';
+import { ID, authority, tr } from './utils.mjs';
+import { BOD_VFX_DEFAULTS, extractBodWorldConfig } from './vfx/shi-bod-config.mjs';
+import { stopBoundaryOfDeathVfx } from './vfx/shi-bod-vfx.mjs';
+import { BodStudioMenu, openBodStudio } from './ui/shi-bod-studio.mjs';
 import {importAll} from './importer.mjs';
 import {registerAutomations} from './automations/index.mjs';
 
@@ -52,7 +55,21 @@ Hooks.once('init',()=>{
   game.settings.register(ID,'importMode',{name:tr('importMode'),hint:tr('importHint'),scope:'world',config:true,type:String,choices:{world:tr('world'),compendium:tr('compendium')},default:'world'});
   game.settings.register(ID,'importedVersion',{name:'Imported version',scope:'world',config:false,type:String,default:''});
   game.settings.registerMenu(ID,'importMenu',{name:tr('import'),label:tr('import'),hint:tr('importHint'),icon:'fas fa-file-import',type:ImportMenu,restricted:true});
-  game.pmHomebrew={importAll,openImporter:openImportDialog,version:'1.1.1',
+  game.settings.register(ID, 'bodVfxConfig', {
+    scope: 'world', config: false, type: Object, default: extractBodWorldConfig(BOD_VFX_DEFAULTS),
+  });
+  game.settings.register(ID, 'bodSfxEnabled', {
+    scope: 'client', config: false, type: Boolean, default: BOD_VFX_DEFAULTS.sfxEnabled,
+  });
+  game.settings.register(ID, 'bodSfxVolume', {
+    scope: 'client', config: false, type: Number, default: BOD_VFX_DEFAULTS.sfxVolume,
+  });
+  game.settings.registerMenu(ID, 'bodStudioMenu', {
+    name: tr('bodStudioName'), label: tr('bodStudioLabel'), hint: tr('bodStudioHint'),
+    icon: 'fas fa-sliders', type: BodStudioMenu, restricted: false,
+  });
+  game.pmHomebrew = {
+    importAll, openImporter: openImportDialog, version: '1.2.0', openBodStudio, stopBoundaryOfDeathVfx,
     rollBoundaryOfDeath: (...args) => game.pmHomebrew.automations?.get('shi-bod-roll')?.(...args),
     playBoundaryOfDeathVfx: (...args) => game.pmHomebrew.automations?.get('shi-bod-vfx')?.(...args)
   };

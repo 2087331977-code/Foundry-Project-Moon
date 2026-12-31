@@ -1,0 +1,149 @@
+import assert from 'node:assert/strict';
+import { playBoundaryOfDeathSfx, stopBoundaryOfDeathSfx } from '../scripts/vfx/shi-bod-sfx.mjs';
+import { save, damage } from '../scripts/utils.mjs';
+import { registerShi, rollBoundaryOfDeath } from '../scripts/automations/npc-shi.mjs';
+import { bodBinaryBits, playBoundaryOfDeathVfx, stopBoundaryOfDeathVfx } from '../scripts/vfx/shi-bod-vfx.mjs';
+import { computeBodTimeline, sanitizeBodConfig, getBodConfig, extractBodWorldConfig } from '../scripts/vfx/shi-bod-config.mjs';
+
+assert.deepEqual([1, 2, 3, 4].map(bodBinaryBits), [[0,0], [0,1], [1,0], [1,1]]);
+assert.throws(() => bodBinaryBits(0), RangeError);
+assert.equal(getBodConfig().slashPauseMs, 820);
+const cfg = sanitizeBodConfig({ coin1LockMs: 9999, coin2LockMs: 0, sfxVolume: -1 });
+assert.equal(cfg.coin2LockMs, 1680);
+assert.equal(cfg.sfxVolume, 0);
+assert.equal('sfxVolume' in extractBodWorldConfig(cfg), false);
+assert.deepEqual(computeBodTimeline(4), {
+  cut: true, coin1At: 650, coin2At: 1050, pauseMs: 820,
+  slashStart: 1870, slashMs: 320, impactAt: 2004, totalDuration: 3340,
+});
+assert.equal(computeBodTimeline(4, {}, true).impactAt, 1012);
+assert.equal(computeBodTimeline(3).totalDuration, 2200);
+for (const total of [18, 19]) {
+  const actor = { rollSavingThrow: async (...args) => {
+    assert.deepEqual(args, [{ ability: 'con', target: 19, rolls: [{ options: { disadvantage: true } }] },
+      { configure: false }, { create: true }]);
+    return [{ total }];
+  } };
+  assert.equal(await save(actor, 'con', 19, { disadvantage: true }), total === 19);
+}
+assert.equal(await save({ rollAbilitySave: async () => ({ total: 19 }) }, 'con', 19), true);
+assert.equal(await save({ rollSavingThrow: async () => null }, 'con', 19), false);
+
+const user = { isGM: true, active: true, id: 'gm' };
+const hooks = new Map();
+const cards = [];
+globalThis.game = { user, users: [user], modules: new Map([['midi-qol', { active: true }]]),
+  pmHomebrew: { automations: new Map() } };
+globalThis.Hooks = { on: (name, fn) => hooks.set(name, fn) };
+globalThis.ChatMessage = { getSpeaker: () => ({}), create: card => cards.push(card) };
+registerShi();
+const flags = { shiRole: 'yujin', shiSquad: 'section-2' };
+const legact = { max: 2, spent: 1 };
+const yujin = {
+  system: { resources: { legact } },
+  getFlag: (_, key) => flags[key],
+  setFlag: (_, key, value) => { flags[key] = value; },
+  update: changes => {
+    for (const [key, value] of Object.entries(changes)) legact[key.split('.').at(-1)] = value;
+  },
+};
+const cast = () => rollBoundaryOfDeath(yujin, { forcedRoll: 1 });
+await cast();
+assert.deepEqual(legact, { max: 2, spent: 0 });
+for (const event of ['pm5e.turnStart', 'dnd5e.restCompleted']) {
+  await cast();
+  assert.equal(legact.max, 3);
+  const before = cards.length;
+  await cast();
+  assert.equal(cards.length, before + 1);
+  await hooks.get(event)(yujin);
+  assert.equal(legact.max, 2);
+  assert.equal(flags.shiLegactBaseMax, null);
+}
+
+const hits = [], stuns = [];
+const tokens = [18, 19].map(total => ({
+  document: { uuid: 'Token.' + total },
+  actor: {
+    id: 'same-base-actor',
+    rollSavingThrow: async () => [{ total }],
+    toggleStatusEffect: async status => ({ update: ({ duration }) => stuns.push([total, status, duration.rounds]) }),
+  },
+}));
+globalThis.MidiQOL = { applyTokenDamage: async (parts, amount, targets) => {
+  assert.deepEqual(parts, [{ damage: 45, type: 'force' }]);
+  assert.equal(amount, 45);
+  hits.push(...targets);
+} };
+const result = await rollBoundaryOfDeath(yujin, { forcedRoll: 4, targets: [...tokens, tokens[0]] });
+assert.deepEqual(hits, tokens);
+assert.deepEqual(stuns, [[18, 'stunned', 1]]);
+assert.deepEqual(result.targets, tokens.map(t => t.actor));
+let update;
+MidiQOL.applyTokenDamage = async () => { throw new Error('mock failure'); };
+const warn = console.warn;
+try {
+  console.warn = message => assert.match(message, /falling back to hp/);
+  await damage({ document: {}, actor: { system: { attributes: { hp: { value: 60, max: 80 } } },
+    update: changes => { update = changes; } } }, 45);
+} finally { console.warn = warn; }
+assert.deepEqual(update, { 'system.attributes.hp.value': 15 });
+
+const overlays = new Set();
+globalThis.document = {
+  body: { append: el => overlays.add(el) },
+  createElement: () => ({ style: { setProperty() {} }, setAttribute() {}, append() {}, remove() { overlays.delete(this); } }),
+};
+const first = playBoundaryOfDeathVfx(4);
+const second = playBoundaryOfDeathVfx(1);
+await first;
+assert.equal(overlays.size, 1);
+stopBoundaryOfDeathVfx();
+await second;
+assert.equal(overlays.size, 0);
+console.log('PASS: bits, config, timeline, saves, legendary actions, token damage, stun, HP fallback, preview cancellation');
+
+const timers = new Map();
+const originalTimers = { setTimeout, clearTimeout };
+let stopped = 0;
+let started = 0;
+const param = { setValueAtTime() {}, exponentialRampToValueAtTime() {}, linearRampToValueAtTime() {} };
+const audioNode = () => ({
+  frequency: param, gain: param, Q: {}, connect() {}, disconnect() {},
+  start() { started++; }, stop() {},
+});
+globalThis.AudioContext = class {
+  currentTime = 0;
+  sampleRate = 8000;
+  createBuffer() { return { getChannelData: () => new Float32Array(8) }; }
+  createBufferSource = audioNode;
+  createOscillator = audioNode;
+  createGain = audioNode;
+  createBiquadFilter = audioNode;
+};
+const timeline = computeBodTimeline(4);
+const audioConfig = getBodConfig({ customSlashSfx: 'slash.ogg' });
+const helper = {};
+globalThis.foundry = { audio: { AudioHelper: helper } };
+try {
+  globalThis.setTimeout = (fn, ms) => { timers.set(ms, () => { timers.delete(ms); fn(); }); return ms; };
+  globalThis.clearTimeout = ms => timers.delete(ms);
+  helper.play = async () => { throw new Error('missing file'); };
+  playBoundaryOfDeathSfx(4, timeline, audioConfig);
+  timers.get(timeline.slashStart)();
+  await Promise.resolve();
+  timers.get(timeline.impactAt)();
+  assert.equal(started, 6);
+  let resolveSound;
+  helper.play = () => new Promise(resolve => { resolveSound = resolve; });
+  playBoundaryOfDeathSfx(4, timeline, audioConfig);
+  timers.get(timeline.slashStart)();
+  stopBoundaryOfDeathSfx();
+  resolveSound({ stop() { stopped++; } });
+  await Promise.resolve();
+  assert.equal(stopped, 1);
+  assert.equal(timers.size, 0);
+} finally {
+  Object.assign(globalThis, originalTimers);
+}
+console.log('PASS: procedural slash fallback, late custom audio cancellation, timer cleanup');

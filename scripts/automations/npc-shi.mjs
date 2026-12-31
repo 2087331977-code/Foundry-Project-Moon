@@ -101,9 +101,10 @@ async function applyNativeStatus(actor, statusId, rounds = 1) {
   if (!authority() || !actor) return;
   if (typeof actor.toggleStatusEffect === 'function') {
     try {
-      await actor.toggleStatusEffect(statusId, { active: true });
+      const created = await actor.toggleStatusEffect(statusId, { active: true });
       if (rounds > 0) {
-        const eff = actor.effects?.find((e) => e.statuses?.has?.(statusId) && !e.duration?.rounds);
+        const eff = typeof created?.update === 'function' ? created :
+          actor.effects?.find(e => e.statuses?.has?.(statusId));
         if (eff) await eff.update({ duration: { rounds, startRound: game.combat?.round, startTurn: game.combat?.turn } });
       }
       return;
@@ -223,11 +224,38 @@ async function handleCureSpellCheck(sourceItem, targetList) {
 
 async function restoreYujinLegAct(actor, reason = '过度呼吸') {
   if (!authority() || !actor) return;
-  const cur = Number(actor.system?.resources?.legact?.value ?? 0);
-  const maxTemp = Math.min(3, cur + 1);
-  if (maxTemp === cur) return;
-  await actor.update({ 'system.resources.legact.value': maxTemp });
-  await chat(actor, `<strong>${reason}</strong>：柳真强行压榨肺活量，恢复 <strong>1 点传奇动作</strong>（当前 <strong>${maxTemp}</strong> 点）。`);
+  const leg = actor.system?.resources?.legact;
+  const max = Number(leg?.max ?? 2);
+  const hasSpent = Boolean(leg && Object.prototype.hasOwnProperty.call(leg, 'spent'));
+  const spent = hasSpent ? Number(leg.spent ?? 0) : Math.max(0, max - Number(leg?.value ?? max));
+  const cur = Number(leg?.value ?? Math.max(0, max - spent));
+  if (cur >= 3) return;
+  const nextValue = Math.min(3, cur + 1);
+  if (!hasSpent) {
+    await actor.update({ 'system.resources.legact.value': nextValue });
+  } else if (spent > 0) {
+    await actor.update({ 'system.resources.legact.spent': Math.max(0, spent - 1) });
+  } else if (max < 3) {
+    if (flag(actor, 'shiLegactBaseMax') == null) await setFlag(actor, 'shiLegactBaseMax', max);
+    await actor.update({ 'system.resources.legact.max': Math.min(3, max + 1) });
+  } else return;
+  await chat(actor, `<strong>${reason}</strong>：柳真强行压榨肺活量，恢复 <strong>1 点传奇动作</strong>（当前 <strong>${nextValue}</strong> 点）。`);
+}
+
+async function restoreYujinLegActBaseMax(actor) {
+  if (!authority() || shiRole(actor) !== 'yujin') return;
+  const saved = flag(actor, 'shiLegactBaseMax');
+  if (saved == null) return;
+  const baseMax = Number(saved);
+  const leg = actor.system?.resources?.legact;
+  if (Number.isFinite(baseMax) && Number(leg?.max ?? baseMax) > baseMax) {
+    const changes = { 'system.resources.legact.max': baseMax };
+    if (leg.spent < 0 || leg.spent > baseMax) {
+      changes['system.resources.legact.spent'] = Math.max(0, Math.min(baseMax, leg.spent));
+    }
+    await actor.update(changes);
+  }
+  await setFlag(actor, 'shiLegactBaseMax', null);
 }
 
 function findYujin() {
@@ -238,16 +266,25 @@ function findYujin() {
 }
 
 function resolveBodTargets(explicitTargets) {
-  const actors = new Set();
+  const entries = new Map();
   for (const t of explicitTargets ?? game.user?.targets ?? []) {
-    const doc = t?.document ?? t;
-    const actor = t?.actor ?? doc?.actor ?? (doc?.documentName === 'Actor' ? doc : null);
-    if (actor) actors.add(actor);
+    const actor = tokenActor(t) ?? (t?.documentName === 'Actor' || t?.system ? t : null);
+    if (!actor) continue;
+    let token = null;
+    if (t !== actor) {
+      token = Object.hasOwn(t, 'token') && !t.document ? t.token : t.object ?? t;
+    }
+    const key = token?.document?.uuid ?? token?.uuid ?? actor.uuid ?? actor.id;
+    entries.set(key, { actor, token });
   }
-  return [...actors];
+  return [...entries.values()];
 }
 
 async function settleBod(actor, die, victims, settleDamage) {
+  if (!Number.isInteger(Number(die)) || Number(die) < 1 || Number(die) > 4) {
+    return { roll: die, bits: '', triggered: false, targets: [] };
+  }
+  die = Number(die);
   const bits = bodBinaryBits(die).join('');
   const triggered = die === 4;
   const outcome = triggered ? '斩断生死！额外 45 点力场伤害，DC 19 体质豁免失败则震慑 1 轮。'
@@ -257,10 +294,11 @@ async function settleBod(actor, die, victims, settleDamage) {
   if (authority()) {
     await chat(actor, content);
     if (triggered && settleDamage) {
-      for (const target of victims) {
-        await damage(target, 45, 'force', actor);
-        if (!await save(target, 'con', 19)) await applyNativeStatus(target, 'stunned', 1);
-        settled.push(target);
+      for (const entry of resolveBodTargets(victims)) {
+        await damage(entry.token ?? entry.actor, 45, 'force', actor);
+        const saved = await save(entry.actor, 'con', 19);
+        if (!saved) await applyNativeStatus(entry.actor, 'stunned', 1);
+        settled.push(entry.actor);
       }
     }
   } else {
@@ -273,10 +311,14 @@ export async function rollBoundaryOfDeath(actor = null, {
   forcedRoll = null, targets: explicitTargets = null, settleDamage = true, consumeOverbreathing = true
 } = {}) {
   const activeActor = actor ?? findYujin();
-  const victims = resolveBodTargets(explicitTargets);
+  const victims = [...(explicitTargets ?? game.user?.targets ?? [])];
   const die = game.user?.isGM && Number.isInteger(forcedRoll) && forcedRoll >= 1 && forcedRoll <= 4
     ? forcedRoll : await roll('1d4');
-  await broadcastBoundaryOfDeathVfx(die, { actorName: activeActor?.name ?? '柳真' });
+  try {
+    await broadcastBoundaryOfDeathVfx(die, { actorName: activeActor?.name ?? '柳真' });
+  } catch (err) {
+    console.warn('[pm-homebrew-5e] 生死界限演出', err);
+  }
   if (consumeOverbreathing && activeActor && shiRole(activeActor) === 'yujin') {
     await restoreYujinLegAct(activeActor, '过度呼吸');
   }
@@ -289,7 +331,11 @@ function revealBod(workflow, actor) {
     if (workflow.pmBodResult !== undefined) return;
     const die = await roll('1d4');
     workflow.pmBodResult = die;
-    await broadcastBoundaryOfDeathVfx(die, { actorName: actor.name });
+    try {
+      await broadcastBoundaryOfDeathVfx(die, { actorName: actor.name });
+    } catch (err) {
+      console.warn('[pm-homebrew-5e] 生死界限演出', err);
+    }
   })();
 }
 
@@ -349,7 +395,7 @@ export function registerShi() {
     }
   }, '四协会·浴血状态同步');
 
-  on('preUpdateActor', async (actor, changes) => {
+  Hooks.on('preUpdateActor', (actor, changes) => {
     // Capture transition from >0 HP to <=0 HP for Kizuna before update commits
     if (!isShi(actor)) return;
     const prevHp = Number(actor.system?.attributes?.hp?.value ?? 0);
@@ -357,20 +403,25 @@ export function registerShi() {
     if (nextHp === undefined || prevHp <= 0 || Number(nextHp) > 0) return;
     if (shiRole(actor) === 'valentin' && !flag(actor, 'shiRelentlessUsed')) return;
     queueMicrotask(async () => {
-      if (Number(actor.system?.attributes?.hp?.value ?? 0) > 0) return;
-      const squadTokens = (canvas?.tokens?.placeables ?? []).filter((t) => {
-        const a = t.actor;
-        return a && a.id !== actor.id && isShi(a) && Number(a.system?.attributes?.hp?.value ?? 0) > 0;
-      });
-      for (const t of squadTokens) {
-        await setFlag(t.actor, 'shiAllyDownRound', roundId());
-        await addKizunaStack(t.actor, actor.name);
+      if (!authority()) return;
+      try {
+        const squadTokens = (canvas?.tokens?.placeables ?? []).filter((t) => {
+          const a = t.actor;
+          return a && a.id !== actor.id && isShi(a) && Number(a.system?.attributes?.hp?.value ?? 0) > 0;
+        });
+        for (const t of squadTokens) {
+          await setFlag(t.actor, 'shiAllyDownRound', roundId());
+          await addKizunaStack(t.actor, actor.name);
+        }
+      } catch (err) {
+        console.error('[pm-homebrew-5e] 四协会·手足之情触发', err);
       }
     });
-  }, '四协会·手足之情触发');
+  });
 
   on('dnd5e.restCompleted', async (actor) => {
     if (!isShi(actor)) return;
+    await restoreYujinLegActBaseMax(actor);
     if (!flag(actor, 'longTermInjuryCured')) {
       const cap = Number(flag(actor, 'longTermInjuryCap') ?? 0);
       if (cap > 0 && Number(actor.system?.attributes?.hp?.value ?? 0) > cap) {
@@ -383,6 +434,7 @@ export function registerShi() {
   // 2. Turn tracking for Tenma's 呼吸调息
   on('pm5e.turnStart', async (actor) => {
     if (!isShi(actor)) return;
+    await restoreYujinLegActBaseMax(actor);
     await syncBloodiedPassives(actor);
     if (shiRole(actor) === 'tenma') {
       await setFlag(actor, 'tenmaAttackedThisTurn', false);
@@ -483,7 +535,7 @@ export function registerShi() {
       workflow.pmBodSettled = true;
       if (hit.length) await revealBod(workflow, actor);
       await restoreYujinLegAct(actor, '过度呼吸');
-      if (hit.length) await settleBod(actor, workflow.pmBodResult, resolveBodTargets(hit), true);
+      if (hit.length) await settleBod(actor, workflow.pmBodResult, hit, true);
     }
 
     // 天满：闪击战术 -> DC 17 DEX save -> 破绽暴露 (advantage on next attack against target)

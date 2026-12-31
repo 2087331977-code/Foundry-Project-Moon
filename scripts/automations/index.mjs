@@ -31,7 +31,7 @@ export function registerAutomations() {
   }
   game.socket.on('module.pm-homebrew-5e', async payload => {
     if (payload?.type !== 'shiBodVfx') return;
-    try { await playBoundaryOfDeathVfx(payload.roll, payload); }
+    try { await playBoundaryOfDeathVfx(payload.roll, { ...payload, config: payload.config }); }
     catch (err) { console.error('[pm-homebrew-5e] shiBodVfx', err); }
   });
   game.socket.on(`module.${'pm-homebrew-5e'}`,safe(async(payload)=>{

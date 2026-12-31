@@ -168,16 +168,26 @@ def validate():
             if it['type']=='weapon' or it['name'] in {'疾风飞剑','生死界限','灵巧步伐','直觉闪避','暗杀步伐','绝命急斩','传奇抗性','闪击战术','飞剑突进','残影卸力','极意之剑','血怒突进','愤怒回斩'}:
                 check(it['system'].get('activities'),f"missing activities on {key}/{it['name']}")
     modules=list((ROOT/'scripts').rglob('*.mjs'))
-    check(len(modules)==17,'expected module count')
+    check(len(modules)==20,'expected module count')
+    for file in ('templates/shi-bod-studio.hbs', 'scripts/vfx/shi-bod-config.mjs',
+                 'scripts/vfx/shi-bod-sfx.mjs', 'scripts/ui/shi-bod-studio.mjs'):
+        check((ROOT/file).is_file(),f'missing {file}')
+    utils=(ROOT/'scripts/utils.mjs').read_text(encoding='utf-8')
+    main=(ROOT/'scripts/main.mjs').read_text(encoding='utf-8')
+    check('actor.rollSavingThrow(' in utils,'modern saving throws')
+    check("registerMenu(ID, 'bodStudioMenu'" in main,'Studio settings menu')
     vfx_path=ROOT/'scripts/vfx/shi-bod-vfx.mjs'
     check(vfx_path.is_file(),'missing Shi VFX')
     vfx=vfx_path.read_text(encoding='utf-8')
-    for name in ('playBoundaryOfDeathVfx','broadcastBoundaryOfDeathVfx','bodBinaryBits'):
+    for name in ('playBoundaryOfDeathVfx','broadcastBoundaryOfDeathVfx','stopBoundaryOfDeathVfx','bodBinaryBits'):
         check(re.search(r'export (?:async )?function '+name+r'\(',vfx),f'missing export {name}')
     css=(ROOT/'styles/pm-homebrew.css').read_text(encoding='utf-8')
-    for part in ('overlay','half--top','half--bottom','slash'):
+    for part in ('overlay','half--top','half--bottom','slash','tension','flash','studio'):
         check('.pm5e-bod-'+part in css,f'missing Shi style {part}')
     shi=(ROOT/'scripts/automations/npc-shi.mjs').read_text(encoding='utf-8')
+    check(not re.search(r"(?<!Hooks\.)\bon\(['\"]preUpdateActor",shi),'async preUpdateActor wrapper')
+    check("Hooks.on('preUpdateActor', async" not in shi,'async preUpdateActor hook')
+    check('resources.legact.spent' in shi,'legendary action spending')
     check("Hooks.on('chatMessage'" in shi and r'\/(?:bod|生死界限)' in shi,'Shi commands')
     pre=shi.split("on('midi-qol.preDamageRoll'",1)[1].split('},',1)[0]
     check('await revealBod(workflow, actor)' in pre and 'hitTargets(workflow)' in pre,'Shi pre-damage reveal')

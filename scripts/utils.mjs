@@ -19,7 +19,7 @@ export function bloodied(actor) { const hp=actor?.system?.attributes?.hp; return
 export function initiative(actor) { return Number(actor?.combatant?.initiative ?? game.combat?.combatants?.find(c => c.actor?.id === actor?.id)?.initiative ?? -999); }
 export function turnId() { return `${game.combat?.id ?? 'none'}:${game.combat?.round ?? 0}:${game.combat?.turn ?? 0}`; }
 export function roundId() { return `${game.combat?.id ?? 'none'}:${game.combat?.round ?? 0}`; }
-export function tokenOf(actor) { return actor?.getActiveTokens?.()[0] ?? canvas?.tokens?.placeables?.find(t=>t.actor?.id===actor?.id); }
+export function tokenOf(actor) { return actor?.getActiveTokens?.()[0] ?? globalThis.canvas?.tokens?.placeables?.find(t=>t.actor?.id===actor?.id); }
 export function distance(a,b) {
   const x=tokenOf(a),y=tokenOf(b); if (!x||!y) return Infinity;
   if (typeof canvas.grid?.measurePath === 'function') return canvas.grid.measurePath([x.center,y.center]).distance;
@@ -100,16 +100,23 @@ export async function effect(actor,label,changes,{seconds=0,rounds=0,transfer=fa
   return actor.createEmbeddedDocuments('ActiveEffect',[data]);
 }
 export async function clearEffect(actor,label) { if(!authority()||!actor)return; const effects=actor.effects.filter(e=>e.name===label); if(effects.length) await actor.deleteEmbeddedDocuments('ActiveEffect',effects.map(e=>e.id)); }
-export async function damage(actor,amount,type='none',sourceActor=null) {
-  if(!authority()||!actor) return;
-  const target=tokenOf(actor), origin=tokenOf(sourceActor);
-  if(active('midi-qol') && globalThis.MidiQOL?.applyTokenDamage && target) {
-    await MidiQOL.applyTokenDamage([{damage:amount,type}],amount,new Set([target]),null,new Set(),{forceApply:true});
-  } else await hp(actor,-amount);
+export async function damage(targetOrActor, amount, type = 'none', sourceActor = null) {
+  const targetActor = targetOrActor?.actor ?? targetOrActor?.document?.actor ?? targetOrActor;
+  if (!authority() || !targetActor) return;
+  const targetToken = targetOrActor?.object ?? (targetOrActor?.document ? targetOrActor : tokenOf(targetActor));
+  if (active('midi-qol') && globalThis.MidiQOL?.applyTokenDamage && targetToken) {
+    try {
+      await MidiQOL.applyTokenDamage([{ damage: amount, type }], amount, new Set([targetToken]), null, new Set(), { forceApply: true });
+      return;
+    } catch (err) {
+      console.warn('[pm-homebrew-5e] applyTokenDamage failed, falling back to hp()', err);
+    }
+  }
+  await hp(targetActor, -amount);
 }
 export async function extraDamage(workflow,target,formula,type,flavor) {
   if(!authority()||!target?.actor) return;
-  const amount=await roll(formula); await damage(target.actor,amount,type,source(workflow));
+  const amount=await roll(formula); await damage(target,amount,type,source(workflow));
   await chat(source(workflow),`${flavor}：${amount} ${type}`);
 }
 export async function augmentRoll(workflow,kind,formula) {
@@ -121,10 +128,19 @@ export async function augmentRoll(workflow,kind,formula) {
   else workflow[property]=next;
   return true;
 }
-export async function save(actor,ability,dc,{disadvantage=false}={}) {
-  if(!actor) return false;
-  const result=await actor.rollAbilitySave(ability,{chatMessage:true,fastForward:true,disadvantage});
-  return Number(result?.total ?? -Infinity)>=Number(dc);
+export async function save(actor, ability, dc, { disadvantage = false } = {}) {
+  if (!actor) return false;
+  let res;
+  if (typeof actor.rollSavingThrow === 'function') {
+    const config = { ability };
+    if (Number.isFinite(Number(dc))) config.target = Number(dc);
+    if (disadvantage) config.rolls = [{ options: { disadvantage: true } }];
+    res = await actor.rollSavingThrow(config, { configure: false }, { create: true });
+  } else if (typeof actor.rollAbilitySave === 'function') {
+    res = await actor.rollAbilitySave(ability, { chatMessage: true, fastForward: true, disadvantage });
+  } else return false;
+  const rollObj = Array.isArray(res) ? res[0] : res;
+  return Number(rollObj?.total ?? -Infinity) >= Number(dc);
 }
 export function dc(actor,ability) { return 8+prof(actor)+mod(actor,ability); }
 export function conditionCount(actor) { const values=['blinded','charmed','deafened','frightened','poisoned','incapacitated','prone','paralyzed','petrified','exhaustion','restrained']; return values.filter(s=>actor?.statuses?.has(s) || actor?.effects?.some(e=>!e.disabled && e.statuses?.has(s))).length; }
