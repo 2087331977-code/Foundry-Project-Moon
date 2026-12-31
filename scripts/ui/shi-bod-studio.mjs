@@ -1,6 +1,6 @@
 import { ID, tr } from '../utils.mjs';
 import {
-  BOD_VFX_DEFAULTS, BOD_VFX_LIMITS, BOD_WORLD_KEYS, getBodConfig, extractBodWorldConfig, sanitizeBodConfig,
+  BOD_VFX_DEFAULTS, BOD_VFX_LIMITS, BOD_WORLD_KEYS, BOD_SFX_KEYS, getBodConfig, extractBodWorldConfig, sanitizeBodConfig,
 } from '../vfx/shi-bod-config.mjs';
 import { playBoundaryOfDeathVfx, broadcastBoundaryOfDeathVfx, stopBoundaryOfDeathVfx } from '../vfx/shi-bod-vfx.mjs';
 
@@ -15,9 +15,12 @@ let instance;
 
 function context() {
   const config = getBodConfig();
+  const audioFields = BOD_SFX_KEYS.map(key => ({
+    key, label: tr('bodSetting' + key[0].toUpperCase() + key.slice(1)), value: config[key],
+  }));
   const labels = {};
   for (const key of ['Title', 'Subtitle', 'Cut', 'Random', 'Stop', 'Broadcast', 'World', 'ReadOnly',
-    'Pick', 'Client', 'Save', 'Defaults', 'Custom', 'Enabled', 'Volume']) {
+    'Pick', 'Clear', 'Client', 'Save', 'Defaults', 'Custom', 'Enabled', 'Volume']) {
     labels[key] = tr('bodStudio' + key);
   }
   const sliders = BOD_WORLD_KEYS.filter(key => BOD_VFX_LIMITS[key]).map(key => ({
@@ -26,7 +29,7 @@ function context() {
     unit: key.endsWith('Deg') ? '°' : key.endsWith('Ms') ? 'ms' : (key.endsWith('Px') || key === 'slashThickness') ? 'px' : '%',
   }));
   const { sfxEnabled, sfxVolume, customSlashSfx } = config;
-  return { isGM: game.user.isGM, config, limits: BOD_VFX_LIMITS, sliders, labels,
+  return { isGM: game.user.isGM, config, limits: BOD_VFX_LIMITS, sliders, labels, audioFields,
     sfxEnabled, sfxVolume, customSlashSfx, percent: Math.round(sfxVolume * 100) };
 }
 
@@ -67,10 +70,16 @@ function bind(root, readConfig, refresh) {
     stop: stopBoundaryOfDeathVfx,
     save: () => persist(false),
     reset: () => persist(true),
-    'pick-sfx': () => {
+    'clear-sfx': (button) => {
       if (!game.user.isGM) return;
+      const field = root.querySelector('[data-setting="' + button.dataset.target + '"]');
+      if (field) field.value = '';
+    },
+    'pick-sfx': (button) => {
+      const target = button.dataset.target;
+      const field = root.querySelector('[data-setting="' + target + '"]');
+      if (!game.user.isGM || !field) return;
       const Picker = foundry.applications?.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
-      const field = root.querySelector('[data-setting="customSlashSfx"]');
       new Picker({ type: 'audio', current: field.value, callback: path => { field.value = path; } }).render(true);
     },
   };
@@ -78,7 +87,7 @@ function bind(root, readConfig, refresh) {
     button.addEventListener('click', async () => {
       try {
         if (button.dataset.previewRoll) await preview(Number(button.dataset.previewRoll));
-        else await actions[button.dataset.action]?.();
+        else await actions[button.dataset.action]?.(button);
       } catch (err) {
         console.error('[pm-homebrew-5e] BodStudio', err);
         ui.notifications.error(tr('error', { name: tr('bodStudioTitle') }));

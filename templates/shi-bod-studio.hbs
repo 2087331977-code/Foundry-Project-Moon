@@ -25,11 +25,16 @@
         <output><span data-value-for="{{key}}">{{value}}</span> {{unit}}</output>
       </div>
     {{/each}}
-    <label for="bod-custom">{{labels.Custom}}</label>
-    <div class="pm5e-bod-studio-bar">
-      <input id="bod-custom" type="text" data-setting="customSlashSfx" value="{{customSlashSfx}}" {{#unless isGM}}disabled{{/unless}}>
-      {{#if isGM}}<button type="button" data-action="pick-sfx"><i class="fas fa-folder-open"></i> {{labels.Pick}}</button>{{/if}}
-    </div>
+    {{#each audioFields}}
+      <label for="bod-{{key}}">{{label}}</label>
+      <div class="pm5e-bod-studio-bar pm5e-bod-studio-audio">
+        <input id="bod-{{key}}" type="text" data-setting="{{key}}" value="{{value}}" {{#unless ../isGM}}disabled{{/unless}}>
+        {{#if ../isGM}}
+          <button type="button" data-action="pick-sfx" data-target="{{key}}"><i class="fas fa-folder-open"></i> {{../labels.Pick}}</button>
+          <button type="button" data-action="clear-sfx" data-target="{{key}}" title="{{../labels.Clear}}"><i class="fas fa-times"></i></button>
+        {{/if}}
+      </div>
+    {{/each}}
   </section>
   <section>
     <h3>{{labels.Client}}</h3>

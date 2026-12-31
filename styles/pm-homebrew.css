@@ -133,6 +133,9 @@
 .pm5e-bod-studio-bar, .pm5e-bod-studio footer { display: flex; flex-wrap: wrap; gap: 6px; }
 .pm5e-bod-studio-bar > *, .pm5e-bod-studio footer button { flex: 1 1 auto; width: auto; }
 .pm5e-bod-studio-bar input[type=text] { flex: 1 1 65%; }
+.pm5e-bod-studio-audio { flex-wrap: nowrap; }
+.pm5e-bod-studio-audio input[type=text] { flex: 1 1 auto; min-width: 0; }
+.pm5e-bod-studio-audio button { flex: 0 0 auto; }
 .pm5e-bod-studio-row { display: grid; grid-template-columns: 34% 1fr 75px; align-items: center; gap: 8px; }
 .pm5e-bod-studio-row output { text-align: right; color: #ffc6aa; font-variant-numeric: tabular-nums; }
 .pm5e-bod-studio-pause { background: #89152d4d; box-shadow: -4px 0 #dd3650; }

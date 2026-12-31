@@ -182,6 +182,10 @@ def validate():
     for name in ('playBoundaryOfDeathVfx','broadcastBoundaryOfDeathVfx','stopBoundaryOfDeathVfx','bodBinaryBits'):
         check(re.search(r'export (?:async )?function '+name+r'\(',vfx),f'missing export {name}')
     config=(ROOT/'scripts/vfx/shi-bod-config.mjs').read_text(encoding='utf-8')
+    for key in ('customCoinTossSfx', 'customCoinLandSfx', 'customCoinLandLitSfx'):
+        check(key in config, f'missing Shi audio setting {key}')
+    studio=(ROOT/'templates/shi-bod-studio.hbs').read_text(encoding='utf-8')
+    check('audioFields' in studio,'missing Shi audio fields')
     check('export function computeBodGeometry(' in config,'missing Shi geometry export')
     css=(ROOT/'styles/pm-homebrew.css').read_text(encoding='utf-8')
     for prop in ('--pm-bod-angle','--pm-bod-icon-scale','--pm-bod-coin-scale','--pm-bod-slash-px'):

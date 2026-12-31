@@ -21,8 +21,12 @@ export function playBoundaryOfDeathSfx(rollValue, timeline, rawCfg = {}) {
   if (!rawCfg?.sfxEnabled || Number(rawCfg?.sfxVolume ?? 0) <= 0) return;
   const Context = globalThis.AudioContext ?? globalThis.webkitAudioContext;
   const helper = globalThis.foundry?.audio?.AudioHelper;
-  const src = rawCfg.customSlashSfx?.trim();
-  if (!Context && !(src && helper?.play)) return;
+  const tossSrc = rawCfg.customCoinTossSfx?.trim();
+  const landSrc = rawCfg.customCoinLandSfx?.trim();
+  const landLitSrc = rawCfg.customCoinLandLitSfx?.trim();
+  const slashSrc = rawCfg.customSlashSfx?.trim();
+  const hasCustom = Boolean(helper?.play && (tossSrc || landSrc || landLitSrc || slashSrc));
+  if (!Context && !hasCustom) return;
   const session = generation;
   const n = Number(rollValue) - 1;
   const bits = [n >> 1, n & 1];
@@ -79,20 +83,47 @@ export function playBoundaryOfDeathSfx(rollValue, timeline, rawCfg = {}) {
   function chime(notes, length = 0.42) {
     notes.forEach((hz, i) => voice(hz, hz, length, 0.14 / (i + 1)));
   }
-  at(0, () => {
+  async function playCustomOrFallback(src, fallback) {
+    if (src && helper?.play) {
+      try {
+        const sound = await helper.play({ src, volume: vol, autoplay: true, loop: false }, false);
+        if (generation !== session) {
+          release(sound);
+          return true;
+        }
+        if (sound) {
+          activeNodes.add(sound);
+          return true;
+        }
+      } catch {}
+    }
+    if (generation !== session) return true;
+    fallback?.();
+    return false;
+  }
+  at(0, () => playCustomOrFallback(tossSrc, () => {
     voice(1100, 240, 0.48, 0.46, 0.8, 0.08);
     voice(78, 42, 0.44, 0.18);
+  }));
+  at(coin1At, () => {
+    const src1 = bits[0] ? (landLitSrc || landSrc) : landSrc;
+    return playCustomOrFallback(src1, () =>
+      bits[0] ? chime([1180, 1770, 2950], Math.min(0.42, (coin2At - coin1At) / 1000))
+        : voice(310, 165, 0.19, 0.24));
   });
-  at(coin1At, () => bits[0] ? chime([1180, 1770, 2950], Math.min(0.42, (coin2At - coin1At) / 1000))
-    : voice(310, 165, 0.19, 0.24));
   at(coin2At, () => {
-    if (!cut) return bits[1] ? chime([1320, 1980]) : voice(270, 140, 0.2, 0.24);
+    const src2 = bits[1] ? (landLitSrc || landSrc) : landSrc;
+    if (!cut) {
+      return playCustomOrFallback(src2, () =>
+        bits[1] ? chime([1320, 1980]) : voice(270, 140, 0.2, 0.24));
+    }
     const duration = (pauseMs - Math.min(40, Math.floor(pauseMs * 0.12))) / 1000;
-    chime([1568, 2350, 4700], pauseMs >= 100 ? Math.min(0.56, duration) : 0.16);
     if (pauseMs >= 100) {
       voice(58, 94, duration, 0.27, 0, duration * 0.93);
       voice(1800, 3400, duration, 0.16, 5, duration * 0.9);
     }
+    return playCustomOrFallback(src2, () =>
+      chime([1568, 2350, 4700], pauseMs >= 100 ? Math.min(0.56, duration) : 0.16));
   });
   if (!cut) {
     at(coin2At + 140, () => voice(1350, 310, 0.32, 0.32, 1, 0.06));
@@ -105,23 +136,12 @@ export function playBoundaryOfDeathSfx(rollValue, timeline, rawCfg = {}) {
   }
   let procedural = false;
   let impactDue = false;
-  at(slashStart, async () => {
-    if (src && helper?.play) {
-      try {
-        const sound = await helper.play({ src, volume: vol, autoplay: true, loop: false }, false);
-        if (generation !== session) return release(sound);
-        if (sound) {
-          activeNodes.add(sound);
-          return;
-        }
-      } catch {}
-    }
-    if (generation !== session) return;
+  at(slashStart, () => playCustomOrFallback(slashSrc, () => {
     procedural = true;
     voice(4800, 650, 0.26, 0.85, 1.2, 0.04);
     voice(2400, 720, 0.23, 0.14);
     if (impactDue) impact();
-  });
+  }));
   at(impactAt, () => {
     impactDue = true;
     if (procedural) impact();

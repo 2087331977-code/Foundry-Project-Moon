@@ -14,6 +14,9 @@ export const BOD_VFX_DEFAULTS = Object.freeze({
   slashThickness: 3,
   sfxEnabled: true,
   sfxVolume: 0.75,
+  customCoinTossSfx: '',
+  customCoinLandSfx: '',
+  customCoinLandLitSfx: '',
   customSlashSfx: '',
 });
 
@@ -31,9 +34,10 @@ export const BOD_VFX_LIMITS = {
   slashThickness: { min: 1, max: 16, step: 1 },
   sfxVolume: { min: 0, max: 1, step: 0.05 },
 };
+export const BOD_SFX_KEYS = ['customCoinTossSfx', 'customCoinLandSfx', 'customCoinLandLitSfx', 'customSlashSfx'];
 export const BOD_WORLD_KEYS = ['coin1LockMs', 'coin2LockMs', 'slashPauseMs', 'slashDurationMs',
   'splitDistancePx', 'holdAfterMs', 'slashAngleDeg', 'stageScale', 'iconScale', 'coinScale',
-  'slashThickness', 'customSlashSfx'];
+  'slashThickness', ...BOD_SFX_KEYS];
 export const BOD_CLIENT_KEYS = ['sfxEnabled', 'sfxVolume'];
 
 export function sanitizeBodConfig(raw = {}) {
@@ -43,7 +47,7 @@ export function sanitizeBodConfig(raw = {}) {
     cfg[key] = Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : BOD_VFX_DEFAULTS[key];
   }
   cfg.sfxEnabled = Boolean(cfg.sfxEnabled);
-  cfg.customSlashSfx = String(cfg.customSlashSfx ?? '').trim();
+  for (const key of BOD_SFX_KEYS) cfg[key] = String(cfg[key] ?? '').trim();
   cfg.coin2LockMs = Math.max(cfg.coin2LockMs, Math.min(BOD_VFX_LIMITS.coin2LockMs.max, cfg.coin1LockMs + 180));
   return cfg;
 }

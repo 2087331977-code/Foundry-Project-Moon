@@ -43,6 +43,9 @@ const cfg = sanitizeBodConfig({ coin1LockMs: 9999, coin2LockMs: 0, sfxVolume: -1
 assert.equal(cfg.coin2LockMs, 1680);
 assert.equal(cfg.sfxVolume, 0);
 assert.equal('sfxVolume' in extractBodWorldConfig(cfg), false);
+for (const key of ['customCoinTossSfx', 'customCoinLandSfx', 'customCoinLandLitSfx', 'customSlashSfx']) {
+  assert.equal(extractBodWorldConfig({ [key]: '  cue.ogg  ' })[key], 'cue.ogg');
+}
 assert.deepEqual(computeBodTimeline(4), {
   cut: true, coin1At: 650, coin2At: 1050, pauseMs: 820,
   slashStart: 1870, slashMs: 320, impactAt: 2004, totalDuration: 3340,
@@ -138,7 +141,8 @@ const timers = new Map();
 const originalTimers = { setTimeout, clearTimeout };
 let stopped = 0;
 let started = 0;
-const param = { setValueAtTime() {}, exponentialRampToValueAtTime() {}, linearRampToValueAtTime() {} };
+const frequencies = [];
+const param = { setValueAtTime(value) { if (value) frequencies.push(value); }, exponentialRampToValueAtTime() {}, linearRampToValueAtTime() {} };
 const audioNode = () => ({
   frequency: param, gain: param, Q: {}, connect() {}, disconnect() {},
   start() { started++; }, stop() {},
@@ -174,7 +178,66 @@ try {
   await Promise.resolve();
   assert.equal(stopped, 1);
   assert.equal(timers.size, 0);
+
+  playBoundaryOfDeathSfx(4, timeline, audioConfig);
+  timers.get(timeline.slashStart)();
+  timers.get(timeline.impactAt)();
+  assert.equal(started, 6);
+  resolveSound(null);
+  await Promise.resolve();
+  assert.equal(started, 12);
+
+  const played = [];
+  helper.play = async ({ src }) => {
+    played.push(src);
+    return { stop() {} };
+  };
+  const pair = computeBodTimeline(2);
+  for (const lit of ['', 'lit.ogg']) {
+    played.length = 0;
+    playBoundaryOfDeathSfx(2, pair, getBodConfig({
+      customCoinLandSfx: 'land.ogg', customCoinLandLitSfx: lit,
+    }));
+    timers.get(pair.coin1At)();
+    await Promise.resolve();
+    timers.get(pair.coin2At)();
+    await Promise.resolve();
+    assert.deepEqual(played, ['land.ogg', lit || 'land.ogg']);
+    assert.equal(started, 12);
+  }
+
+  played.length = frequencies.length = 0;
+  helper.play = async ({ src }) => {
+    played.push(src);
+    if (src === 'lit.ogg') throw new Error('missing landing');
+    return { stop() {} };
+  };
+  const coins = getBodConfig({ customCoinTossSfx: 'toss.ogg', customCoinLandLitSfx: 'lit.ogg' });
+  playBoundaryOfDeathSfx(4, timeline, coins);
+  timers.get(0)();
+  await Promise.resolve();
+  assert.deepEqual(played, ['toss.ogg']);
+  assert.deepEqual(frequencies, []);
+  timers.get(timeline.coin1At)();
+  await Promise.resolve();
+  assert.deepEqual(frequencies, [1180, 1770, 2950]);
+  frequencies.length = 0;
+  timers.get(timeline.coin2At)();
+  assert.deepEqual(frequencies, [58, 1800]);
+  await Promise.resolve();
+  assert.deepEqual(frequencies, [58, 1800, 1568, 2350, 4700]);
+  assert.deepEqual(played, ['toss.ogg', 'lit.ogg', 'lit.ogg']);
+
+  helper.play = () => new Promise(resolve => { resolveSound = resolve; });
+  playBoundaryOfDeathSfx(4, timeline, coins);
+  timers.get(timeline.coin1At)();
+  stopBoundaryOfDeathSfx();
+  resolveSound({ stop() { stopped++; } });
+  await Promise.resolve();
+  assert.equal(stopped, 2);
+  assert.equal(started, 20);
+  assert.equal(timers.size, 0);
 } finally {
   Object.assign(globalThis, originalTimers);
 }
-console.log('PASS: procedural slash fallback, late custom audio cancellation, timer cleanup');
+console.log('PASS: coin audio selection, tension and chime fallback, procedural slash fallback, late custom audio cancellation, timer cleanup');
