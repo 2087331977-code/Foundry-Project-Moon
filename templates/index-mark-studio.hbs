@@ -1,0 +1,30 @@
+<section class="pm5e-mark-studio">
+  <div class="pm5e-mark-studio-preview">
+    <div class="pm5e-mark-silhouette"></div>
+    <img class="pm5e-mark-studio-img" src="{{config.imagePath}}" alt="">
+  </div>
+  <div class="pm5e-mark-buttons">
+    <button type="button" data-action="preview-selected">{{localize "PM5E.markStudioPreview"}}</button>
+    {{#if gm}}
+    <button type="button" data-action="roll-target">{{localize "PM5E.markStudioRoll"}}</button>
+    <button type="button" data-action="mark-selected">{{localize "PM5E.markStudioMark"}}</button>
+    <button type="button" data-action="clear-targets">{{localize "PM5E.markStudioClear"}}</button>
+    {{/if}}
+  </div>
+  <fieldset {{#unless gm}}disabled{{/unless}}>
+    <label>{{localize "PM5E.markSettingImagePath"}} <input type="text" name="imagePath" value="{{config.imagePath}}"></label>
+    <div class="pm5e-mark-buttons">
+      <button type="button" data-action="pick-image">{{localize "PM5E.markStudioPick"}}</button>
+      <button type="button" data-action="clear-image">{{localize "PM5E.markStudioDefaultImage"}}</button>
+    </div>
+    {{#each fields}}
+    <label>{{label}} <input name="{{key}}" type="range" min="{{min}}" max="{{max}}" step="{{step}}" value="{{value}}">
+      <span><output data-value="{{key}}">{{value}}</output> {{unit}}</span>
+    </label>
+    {{/each}}
+  </fieldset>
+  {{#if gm}}<footer class="pm5e-mark-buttons">
+    <button type="button" data-action="save">{{localize "PM5E.markStudioSave"}}</button>
+    <button type="button" data-action="reset">{{localize "PM5E.markStudioReset"}}</button>
+  </footer>{{/if}}
+</section>

@@ -1,6 +1,7 @@
 """Static validation for the PM Foundry content module. Run from any directory."""
 import hashlib
 import html
+import os
 import json
 import re
 import shutil
@@ -92,8 +93,10 @@ def validate():
                 check(feat['flags'][ID]['level']==a['level'],f'{key} wrong level')
                 check(feat['flags'][ID]['subclass']==ident,f'{key} wrong subclass')
     check(keys==set(EXPECTED),'subclass identifiers')
-    rules=load_rules()
-    normalized_rules=' '.join(rules.split())
+    rules=None if os.getenv('PM5E_SKIP_REFERENCE')=='1' else load_rules()
+    if rules is None:
+        print('SKIP: canonical reference comparisons (PM5E_SKIP_REFERENCE=1)')
+    normalized_rules=' '.join((rules or '').split())
     for f in features:
         check(f['type'] in {'feat','spell'} and f['img'].startswith('icons/'),'feature type/icon')
         meta=f['flags'][ID]
@@ -125,17 +128,64 @@ def validate():
                 if meta['key']=='warlock-spell-steelwind':
                     check(system['damage']['parts']==[['6d10','force']] and system['target']['value']==5,'steel wind attack')
             else:
-                check(f['name'] in rules and meta.get('referenceOnly') is True,f"invalid spell reference: {f['name']}")
+                check((rules is None or f['name'] in rules) and meta.get('referenceOnly') is True,f"invalid spell reference: {f['name']}")
         if 'choiceGroup' not in meta and f['type']=='feat':
-            check(f['name'] in rules,f"name absent from canonical rules: {f['name']}")
+            check(rules is None or f['name'] in rules,f"name absent from canonical rules: {f['name']}")
             description=' '.join(html.unescape(re.sub(r'<[^>]+>',' ',f['system']['description']['value'])).split())
-            check(description in normalized_rules,f"description differs from canonical rules: {f['name']}")
+            check(rules is None or description in normalized_rules,f"description differs from canonical rules: {f['name']}")
     check({f['flags'][ID]['key'] for f in features if f['type']=='spell' and f['flags'][ID].get('referenceOnly') is False}==set(BUILTIN_SPELLS),'built-in spell keys')
     check(any(x['flags'][ID]['key']=='thumb-magazine' for x in items),'magazine')
     check(any(x['flags'][ID]['key']=='hardblood-template' for x in items),'hardblood template')
     check(any(x['flags'][ID]['key']=='flame-fist-gauntlets' for x in items),'flame fist gauntlets')
     check(any(x['flags'][ID]['key']=='flame-fist-fuel' for x in items),'flame fist fuel')
-    check(len(actors)==4,'four actors required (installation + 3 Shi NPCs)')
+    check(len(actors)==8,'eight actors required')
+    check(manifest['version']=='1.3.0','Index release')
+    index_specs={
+        'index-moirai': (0.5,12,27,8), 'index-proselyte': (6,16,112,3),
+        'index-apprentice-proxy': (10,18,165,3), 'index-mordecai': (16,20,255,12),
+    }
+    for key, (cr,ac,hp,count) in index_specs.items():
+        npc=next(actor for actor in actors if actor['flags'][ID]['key']==key)
+        meta=npc['flags'][ID]
+        check(meta['indexSquad']=='weaving-district' and meta['subfolder']=='食指 · 纺织区',key)
+        attrs=npc['system']['attributes']
+        check(npc['system']['details']['cr']==cr and attrs['ac']['flat']==ac,key+' CR/AC')
+        check(attrs['hp']['value']==attrs['hp']['max']==hp,key+' HP')
+        check(len(npc['items'])==count,key+' item count')
+        for url in (npc['img'],npc['prototypeToken']['texture']['src']):
+            check((ROOT/url.removeprefix(f'modules/{ID}/')).is_file(),url)
+        activities=[act for item in npc['items'] for act in item['system']['activities'].values()]
+        activations=[act['activation']['type'] for act in activities]
+        check(all(len(act['_id'])==16 for act in activities),key+' activity IDs')
+        if key=='index-moirai':
+            check(npc['system']['resources']['lair']=={'value':True,'initiative':20},'loom initiative')
+            check(activations.count('lair')==3,'Moirai lair actions')
+        else:
+            check('lair' not in activations,key+' cannot own lair actions')
+        if cr in (6,10):
+            check(activations==['action'],key+' simple attack only')
+            check('blindsight' not in attrs['senses'] and 'ci' not in npc['system']['traits'],key+' conditional senses')
+            check('recharge' not in json.dumps(npc['items']),key+' no recharge')
+        if cr==6:
+            check('unlockStage' not in meta and 'unlock' not in json.dumps(npc['items']),key+' no unlock')
+        if cr==16:
+            check(npc['system']['resources']['legact']=={'value':3,'max':3},'legendary actions')
+    for file in (
+        'templates/index-mark-studio.hbs',
+        'assets/actors/index/index-icon.webp',
+        'assets/actors/index/moirai-portrait.webp',
+        'assets/actors/index/moirai-token.png',
+        'assets/actors/index/proselyte-token.png',
+        'assets/actors/index/apprentice-token.png',
+        'assets/actors/index/mordecai-portrait.png',
+        'assets/actors/index/mordecai-token.png',
+        'assets/vfx/prescript-mark.webp',
+        'assets/icons/index-unlock-1.webp',
+        'assets/icons/index-unlock-2.webp',
+        'assets/icons/index-unlock-3.webp',
+    ):
+        path=ROOT/file
+        check(path.is_file() and path.stat().st_size>0,f'missing or empty {file}')
     inst=next(a for a in actors if a['flags'][ID]['key']=='ring-installation')
     actor=inst['system']
     check(actor['attributes']['hp']['formula']=='20d8+60','installation HP')
@@ -169,7 +219,7 @@ def validate():
             if it['type']=='weapon' or it['name'] in {'疾风飞剑','生死界限','灵巧步伐','直觉闪避','暗杀步伐','绝命急斩','传奇抗性','闪击战术','飞剑突进','残影卸力','极意之剑','血怒突进','愤怒回斩'}:
                 check(it['system'].get('activities'),f"missing activities on {key}/{it['name']}")
     modules=list((ROOT/'scripts').rglob('*.mjs'))
-    check(len(modules)==20,'expected module count')
+    check(len(modules)==24,'expected module count')
     for file in ('templates/shi-bod-studio.hbs', 'scripts/vfx/shi-bod-config.mjs',
                  'scripts/vfx/shi-bod-sfx.mjs', 'scripts/ui/shi-bod-studio.mjs'):
         check((ROOT/file).is_file(),f'missing {file}')

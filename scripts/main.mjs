@@ -1,4 +1,8 @@
 import { ID, authority, tr } from './utils.mjs';
+import { PRESCRIPT_MARK_DEFAULTS } from './vfx/index-mark-config.mjs';
+import { refreshPrescriptMarkOverlay } from './vfx/index-mark-overlay.mjs';
+import { PrescriptMarkStudioMenu, openPrescriptMarkStudio } from './ui/index-mark-studio.mjs';
+import { issueRandomPrescriptTarget, setPrescriptTargetToken, clearPrescriptTargets } from './automations/npc-index.mjs';
 import { BOD_VFX_DEFAULTS, extractBodWorldConfig } from './vfx/shi-bod-config.mjs';
 import { stopBoundaryOfDeathVfx } from './vfx/shi-bod-vfx.mjs';
 import { BodStudioMenu, openBodStudio } from './ui/shi-bod-studio.mjs';
@@ -68,8 +72,16 @@ Hooks.once('init',()=>{
     name: tr('bodStudioName'), label: tr('bodStudioLabel'), hint: tr('bodStudioHint'),
     icon: 'fas fa-sliders', type: BodStudioMenu, restricted: false,
   });
+  game.settings.register(ID, 'prescriptMarkConfig', {
+    scope:'world', config:false, type:Object, default:PRESCRIPT_MARK_DEFAULTS, onChange:refreshPrescriptMarkOverlay
+  });
+  game.settings.registerMenu(ID, 'prescriptMarkStudioMenu', {
+    name:tr('markStudioName'), label:tr('markStudioLabel'), hint:tr('markStudioHint'),
+    icon:'fas fa-compass', type:PrescriptMarkStudioMenu, restricted:false
+  });
   game.pmHomebrew = {
-    importAll, openImporter: openImportDialog, version: '1.2.3', openBodStudio, stopBoundaryOfDeathVfx,
+    openPrescriptMarkStudio, issueRandomPrescriptTarget, setPrescriptTargetToken, clearPrescriptTargets,
+    importAll, openImporter: openImportDialog, version: '1.3.0', openBodStudio, stopBoundaryOfDeathVfx,
     rollBoundaryOfDeath: (...args) => game.pmHomebrew.automations?.get('shi-bod-roll')?.(...args),
     playBoundaryOfDeathVfx: (...args) => game.pmHomebrew.automations?.get('shi-bod-vfx')?.(...args)
   };

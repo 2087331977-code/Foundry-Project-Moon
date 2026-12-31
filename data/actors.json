@@ -2884,5 +2884,2843 @@
         "longTermInjuryCured": false
       }
     }
+  },
+  {
+    "name": "莫伊莱",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/index/moirai-portrait.webp",
+    "prototypeToken": {
+      "name": "莫伊莱",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/index/moirai-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 8,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 14,
+          "proficient": 0
+        },
+        "con": {
+          "value": 10,
+          "proficient": 0
+        },
+        "int": {
+          "value": 16,
+          "proficient": 1
+        },
+        "wis": {
+          "value": 18,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 14,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "ins": {
+          "value": 2
+        },
+        "prc": {
+          "value": 2
+        },
+        "slt": {
+          "value": 2
+        },
+        "rel": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 12,
+          "value": 12
+        },
+        "hp": {
+          "value": 27,
+          "max": 27,
+          "temp": 0,
+          "formula": "6d8"
+        },
+        "movement": {
+          "walk": 25,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft"
+        }
+      },
+      "details": {
+        "cr": 0.5,
+        "alignment": "守序中立",
+        "type": {
+          "value": "humanoid",
+          "subtype": "人类（食指）"
+        },
+        "biography": {
+          "value": "<p><strong>食指 · 纺织区</strong> · 莫伊莱（CR 0.5）</p>"
+        }
+      },
+      "resources": {
+        "lair": {
+          "value": true,
+          "initiative": 20
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ],
+          "custom": "都市通用语"
+        },
+        "ci": {
+          "value": [
+            "frightened"
+          ]
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "操作指令纺织机",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>切换运转状态，或重新随机派发指令，选定至多两名食指友军，下一次攻击检定 +1d4。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmoireroll00001": {
+              "_id": "pmmoireroll00001",
+              "type": "utility",
+              "name": "加急重织：随机重选指令目标并赐福 +1d4",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            },
+            "pmmoireloom00001": {
+              "_id": "pmmoireloom00001",
+              "type": "utility",
+              "name": "切换织机状态（运转 / 中断）",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-moirai-operate-loom",
+            "automationId": "index-moirai-operate-loom"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-moirai-operate-loom",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "裁纸银梭",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>触及 5 尺或投掷 20/60 尺，命中 +4，造成 <span style=\"color:#8B6761\">1d4 + 2 穿刺伤害</span>及 <span style=\"color:#9956BB\">1d6 心灵伤害</span>。</p>",
+            "chat": ""
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 3,
+            "units": "lb"
+          },
+          "price": {
+            "value": 0,
+            "denomination": "gp"
+          },
+          "equipped": true,
+          "proficient": 1,
+          "type": {
+            "value": "simpleM",
+            "baseItem": "dagger"
+          },
+          "properties": [
+            "fin",
+            "thr"
+          ],
+          "range": {
+            "value": 20,
+            "long": 60,
+            "units": "ft",
+            "reach": 5
+          },
+          "damage": {
+            "base": {
+              "number": 1,
+              "denomination": 4,
+              "bonus": "",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          },
+          "activities": {
+            "pmmoireshut00001": {
+              "_id": "pmmoireshut00001",
+              "type": "attack",
+              "name": "裁纸银梭",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 6,
+                    "bonus": "",
+                    "types": [
+                      "psychic"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-moirai-shuttle",
+            "automationId": "index-moirai-shuttle"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-moirai-shuttle",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "丝幕退避",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>成为可见攻击的目标时拨动纸幕，使该次攻击具有劣势。离开织机 5 尺须中断操作。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmoireveil00001": {
+              "_id": "pmmoireveil00001",
+              "type": "utility",
+              "name": "丝幕退避",
+              "activation": {
+                "type": "reaction",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-moirai-thread-retreat",
+            "automationId": "index-moirai-thread-retreat"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-moirai-thread-retreat",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "巢穴动作：派发指令与加急追猎",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/vfx/prescript-mark.webp",
+        "system": {
+          "description": {
+            "value": "<p>先攻 20（平局滞后），织机运转时随机选定一名 PC 方单位为【指令目标】，覆盖显示「指令的印记」。不可连续两轮选择同一项。解除食指友军的恐慌和魅惑，至多 3 名成员可向目标移动 15 尺，不触发借机攻击。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmoirelair00001": {
+              "_id": "pmmoirelair00001",
+              "type": "utility",
+              "name": "加急追猎",
+              "activation": {
+                "type": "lair",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-moirai-lair-convergence",
+            "automationId": "index-moirai-lair-convergence"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-moirai-lair-convergence",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "巢穴动作：派发指令与宿命丝线绞缠",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/vfx/prescript-mark.webp",
+        "system": {
+          "description": {
+            "value": "<p>先攻 20（平局滞后），织机运转时随机选定一名 PC 方单位为【指令目标】，覆盖显示「指令的印记」。不可连续两轮选择同一项。半径 15 尺内敌人进行 DC 16 敏捷豁免，失败受到 <span style=\"color:#58586F\">4d6 挥砍伤害</span>并束缚 1 轮，成功伤害减半。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmoirelair00002": {
+              "_id": "pmmoirelair00002",
+              "type": "save",
+              "name": "宿命丝线绞缠",
+              "activation": {
+                "type": "lair",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "spec",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "type": "radius",
+                  "size": "15",
+                  "units": "ft",
+                  "contiguous": false
+                },
+                "affects": {
+                  "type": "enemy",
+                  "count": "",
+                  "choice": false
+                }
+              },
+              "save": {
+                "ability": [
+                  "dex"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "16"
+                }
+              },
+              "damage": {
+                "parts": [
+                  {
+                    "number": 4,
+                    "denomination": 6,
+                    "bonus": "",
+                    "types": [
+                      "slashing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ],
+                "onSave": "half"
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-moirai-lair-snare",
+            "automationId": "index-moirai-lair-snare"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-moirai-lair-snare",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "巢穴动作：派发指令与织机震波回响",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/vfx/prescript-mark.webp",
+        "system": {
+          "description": {
+            "value": "<p>先攻 20（平局滞后），织机运转时随机选定一名 PC 方单位为【指令目标】，覆盖显示「指令的印记」。不可连续两轮选择同一项。苦行者与见习代行者获得 10 临时生命值，末底改获得 15。全场敌人 DC 16 感知豁免失败则专注豁免与借机攻击具有劣势，持续 1 轮。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmoirelair00003": {
+              "_id": "pmmoirelair00003",
+              "type": "save",
+              "name": "织机震波回响",
+              "activation": {
+                "type": "lair",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "type": "enemy",
+                  "count": "",
+                  "choice": false
+                }
+              },
+              "save": {
+                "ability": [
+                  "wis"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "16"
+                }
+              },
+              "damage": {
+                "parts": [],
+                "onSave": "none"
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-moirai-lair-echo",
+            "automationId": "index-moirai-lair-echo"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-moirai-lair-echo",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "织机机枢 · 指令源头",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>在织机 5 尺内操作且未失能时维持指令。织机 AC 16、90 HP、伤害阈值 10。停机立即清除印记并冻结解放。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-moirai-loom-heart",
+            "automationId": "index-moirai-loom-heart"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-moirai-loom-heart",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "丝幕遮护与顺受天命",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>织机 5 尺内享有半身掩蔽（AC 和敏捷豁免 +2），非食指生物视为困难地形。她不追击离室者，交谈时仍不停织。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-moirai-passive",
+            "automationId": "index-moirai-passive"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-moirai-passive",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "index-moirai",
+        "subfolder": "食指 · 纺织区",
+        "indexSquad": "weaving-district",
+        "indexRole": "moirai"
+      }
+    }
+  },
+  {
+    "name": "食指苦行者",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/index/proselyte-token.png",
+    "prototypeToken": {
+      "name": "食指苦行者",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/index/proselyte-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 14,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 18,
+          "proficient": 1
+        },
+        "con": {
+          "value": 16,
+          "proficient": 1
+        },
+        "int": {
+          "value": 10,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 14,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 9,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "prc": {
+          "value": 1
+        },
+        "acr": {
+          "value": 1
+        },
+        "ste": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 16,
+          "value": 16
+        },
+        "hp": {
+          "value": 112,
+          "max": 112,
+          "temp": 0,
+          "formula": "15d8 + 45"
+        },
+        "movement": {
+          "walk": 35,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft"
+        }
+      },
+      "details": {
+        "cr": 6,
+        "alignment": "守序中立",
+        "type": {
+          "value": "humanoid",
+          "subtype": "人类（食指）"
+        },
+        "biography": {
+          "value": "<p><strong>食指 · 纺织区</strong> · 食指苦行者（CR 6）</p>"
+        }
+      },
+      "resources": {},
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ],
+          "custom": "都市通用语"
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "多重攻击",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>使用苦行者刺剑发动 2 次攻击。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-proselyte-multiattack",
+            "automationId": "index-proselyte-multiattack"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-proselyte-multiattack",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "苦行者刺剑",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>触及 5 尺，命中 +7，造成 <span style=\"color:#8B6761\">2d10 + 4 穿刺伤害</span>。</p>",
+            "chat": ""
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 3,
+            "units": "lb"
+          },
+          "price": {
+            "value": 0,
+            "denomination": "gp"
+          },
+          "equipped": true,
+          "proficient": 1,
+          "type": {
+            "value": "martialM",
+            "baseItem": "rapier"
+          },
+          "properties": [
+            "fin",
+            "mgc"
+          ],
+          "range": {
+            "value": 5,
+            "long": null,
+            "units": "ft",
+            "reach": 5
+          },
+          "damage": {
+            "base": {
+              "number": 2,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          },
+          "activities": {
+            "pmidxprapier0001": {
+              "_id": "pmidxprapier0001",
+              "type": "attack",
+              "name": "苦行者刺剑",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": []
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-proselyte-rapier",
+            "automationId": "index-proselyte-rapier"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-proselyte-rapier",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "履行指令",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/vfx/prescript-mark.webp",
+        "system": {
+          "description": {
+            "value": "<p>织机运转时获得盲视 30 尺、免疫恐慌，向【指令目标】移动 +10 尺、命中 +2。每轮首次命中该目标额外造成 <span style=\"color:#8B6761\">3d8 穿刺伤害</span>，获得 10 临时生命值。断机恢复正常视力，感知豁免劣势。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-proselyte-prescript",
+            "automationId": "index-proselyte-prescript"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-proselyte-prescript",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "index-proselyte",
+        "subfolder": "食指 · 纺织区",
+        "indexSquad": "weaving-district",
+        "indexRole": "proselyte"
+      }
+    }
+  },
+  {
+    "name": "食指见习代行者",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/index/apprentice-token.png",
+    "prototypeToken": {
+      "name": "食指见习代行者",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/index/apprentice-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 18,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 20,
+          "proficient": 1
+        },
+        "con": {
+          "value": 16,
+          "proficient": 1
+        },
+        "int": {
+          "value": 13,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 16,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 14,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "prc": {
+          "value": 2
+        },
+        "acr": {
+          "value": 1
+        },
+        "ins": {
+          "value": 1
+        },
+        "itm": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 18,
+          "value": 18
+        },
+        "hp": {
+          "value": 165,
+          "max": 165,
+          "temp": 0,
+          "formula": "22d8 + 66"
+        },
+        "movement": {
+          "walk": 40,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft"
+        }
+      },
+      "details": {
+        "cr": 10,
+        "alignment": "守序中立",
+        "type": {
+          "value": "humanoid",
+          "subtype": "人类（食指）"
+        },
+        "biography": {
+          "value": "<p><strong>食指 · 纺织区</strong> · 食指见习代行者（CR 10）</p>"
+        }
+      },
+      "resources": {},
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ],
+          "custom": "都市通用语"
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "多重攻击",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>使用食指制式长剑发动 3 次攻击。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-apprentice-multiattack",
+            "automationId": "index-apprentice-multiattack"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-apprentice-multiattack",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "食指制式长剑",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>触及 5 尺，命中 +9，造成 <span style=\"color:#58586F\">2d8 + 5 挥砍伤害</span>。</p>",
+            "chat": ""
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 3,
+            "units": "lb"
+          },
+          "price": {
+            "value": 0,
+            "denomination": "gp"
+          },
+          "equipped": true,
+          "proficient": 1,
+          "type": {
+            "value": "martialM",
+            "baseItem": "longsword"
+          },
+          "properties": [
+            "fin",
+            "mgc"
+          ],
+          "range": {
+            "value": 5,
+            "long": null,
+            "units": "ft",
+            "reach": 5
+          },
+          "damage": {
+            "base": {
+              "number": 2,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "slashing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          },
+          "activities": {
+            "pmidxalongsw0001": {
+              "_id": "pmidxalongsw0001",
+              "type": "attack",
+              "name": "食指制式长剑",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 5,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": []
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-apprentice-longsword",
+            "automationId": "index-apprentice-longsword"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-apprentice-longsword",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "指令追猎与解放",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/icons/index-unlock-1.webp",
+        "system": {
+          "description": {
+            "value": "<p>织机运转时盲视 10 尺、免疫恐慌与魅惑，向【指令目标】移动 +10 尺，对其攻击具优势。每轮首次命中该目标额外造成 <span style=\"color:#58586F\">2d10 挥砍伤害</span>，解放从 0 阶提升 1 阶，至多 3 阶。每阶长剑额外 <span style=\"color:#58586F\">1d8 挥砍伤害</span>；一阶命中 +1，二阶速度 +10 尺，三阶命中改为 +2 且 19–20 重击。断机恢复正常视力，保留已获阶数但无法继续提升。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-apprentice-unlock",
+            "automationId": "index-apprentice-unlock"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-apprentice-unlock",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "index-apprentice-proxy",
+        "subfolder": "食指 · 纺织区",
+        "indexSquad": "weaving-district",
+        "indexRole": "apprentice",
+        "unlockStage": 0
+      }
+    }
+  },
+  {
+    "name": "末底改",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/index/mordecai-portrait.png",
+    "prototypeToken": {
+      "name": "末底改",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/index/mordecai-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 16,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 20,
+          "proficient": 1
+        },
+        "con": {
+          "value": 18,
+          "proficient": 1
+        },
+        "int": {
+          "value": 18,
+          "proficient": 1
+        },
+        "wis": {
+          "value": 18,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 17,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "ins": {
+          "value": 2
+        },
+        "prc": {
+          "value": 2
+        },
+        "inv": {
+          "value": 1
+        },
+        "his": {
+          "value": 1
+        },
+        "itm": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 20,
+          "value": 20
+        },
+        "hp": {
+          "value": 255,
+          "max": 255,
+          "temp": 0,
+          "formula": "30d8 + 120"
+        },
+        "movement": {
+          "walk": 40,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft",
+          "truesight": 30
+        }
+      },
+      "details": {
+        "cr": 16,
+        "alignment": "守序中立",
+        "type": {
+          "value": "humanoid",
+          "subtype": "人类（食指）"
+        },
+        "biography": {
+          "value": "<p><strong>食指 · 纺织区</strong> · 末底改（CR 16）</p>"
+        }
+      },
+      "resources": {
+        "legact": {
+          "value": 3,
+          "max": 3
+        },
+        "legres": {
+          "value": 3,
+          "max": 3
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ],
+          "custom": "都市通用语"
+        },
+        "dr": {
+          "value": [
+            "psychic"
+          ]
+        },
+        "ci": {
+          "value": [
+            "frightened"
+          ]
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "多重攻击",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>使用审裁长手杖攻击 2 次。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-multiattack",
+            "automationId": "index-mordecai-multiattack"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-multiattack",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "审裁长手杖",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>触及 10 尺，命中 +10。铜首横击造成 <span style=\"color:#916D49\">2d12 + 5 钝击伤害</span>，DC 18 体质豁免失败则 1 轮无法反应。杖尖贯刺改为 <span style=\"color:#8B6761\">2d12 + 5 穿刺伤害</span>。</p>",
+            "chat": ""
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 3,
+            "units": "lb"
+          },
+          "price": {
+            "value": 0,
+            "denomination": "gp"
+          },
+          "equipped": true,
+          "proficient": 1,
+          "type": {
+            "value": "simpleM",
+            "baseItem": "quarterstaff"
+          },
+          "properties": [
+            "fin",
+            "mgc",
+            "rch"
+          ],
+          "range": {
+            "value": 10,
+            "long": null,
+            "units": "ft",
+            "reach": 10
+          },
+          "damage": {
+            "base": {
+              "number": 2,
+              "denomination": 12,
+              "bonus": "",
+              "types": [
+                "bludgeoning"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          },
+          "activities": {
+            "pmmordcane000001": {
+              "_id": "pmmordcane000001",
+              "type": "attack",
+              "name": "铜首横击",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 10,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": []
+              }
+            },
+            "pmmordcane000002": {
+              "_id": "pmmordcane000002",
+              "type": "attack",
+              "name": "杖尖贯刺",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 10,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 12,
+                    "bonus": "@mod",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-cane",
+            "automationId": "index-mordecai-cane"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-cane",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "审裁",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>充能 5–6。横扫 10 尺内至多 3 名生物，DC 18 敏捷豁免，<span style=\"color:#916D49\">8d8 钝击伤害</span>，成功减半，失败每阶追加 <span style=\"color:#C04779\">2d6 力场伤害</span>并可完成指令。二阶起可定点审裁：<span style=\"color:#8B6761\">6d12 + 5 穿刺伤害</span>与 <span style=\"color:#C04779\">4d12 力场伤害</span>，三阶再加 <span style=\"color:#C04779\">2d12 力场伤害</span>。DC 18 体质豁免失败则震慑 1 轮，断机改为失能。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmordcast000001": {
+              "_id": "pmmordcast000001",
+              "type": "save",
+              "name": "横扫清场",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 10,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "3"
+                }
+              },
+              "save": {
+                "ability": [
+                  "dex"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "18"
+                }
+              },
+              "damage": {
+                "parts": [
+                  {
+                    "number": 8,
+                    "denomination": 8,
+                    "bonus": "",
+                    "types": [
+                      "bludgeoning"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ],
+                "onSave": "half"
+              }
+            },
+            "pmmordcast000002": {
+              "_id": "pmmordcast000002",
+              "type": "attack",
+              "name": "定点审裁（需解放 2 阶+）",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 10,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 6,
+                    "denomination": 12,
+                    "bonus": "@mod",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  },
+                  {
+                    "number": 4,
+                    "denomination": 12,
+                    "bonus": "",
+                    "types": [
+                      "force"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "recharge",
+                "formula": "5",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-castigation",
+            "automationId": "index-mordecai-castigation"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-castigation",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "审度步法",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>撤离或移动 15 尺；也可审视 60 尺内一名敌人的 AC、豁免与抗性，本回合对其下一次攻击具优势。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmordstep000001": {
+              "_id": "pmmordstep000001",
+              "type": "utility",
+              "name": "绅士踱步",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            },
+            "pmmordlock000001": {
+              "_id": "pmmordlock000001",
+              "type": "utility",
+              "name": "镜光锁定",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 60,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-step",
+            "automationId": "index-mordecai-step"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-step",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "长杖拨挡",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>针对一次攻击 AC +5。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmorddefl000001": {
+              "_id": "pmmorddefl000001",
+              "type": "utility",
+              "name": "长杖拨挡",
+              "activation": {
+                "type": "reaction",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-deflect",
+            "automationId": "index-mordecai-deflect"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-deflect",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "从容移步",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>移动至多 20 尺，不触发借机攻击。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmordlmov000001": {
+              "_id": "pmmordlmov000001",
+              "type": "utility",
+              "name": "从容移步",
+              "activation": {
+                "type": "legendary",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "attribute",
+                    "target": "resources.legact.value",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-leg-move",
+            "automationId": "index-mordecai-leg-move"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-leg-move",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "杖尖点刺",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>触及 10 尺，命中 +10，造成 <span style=\"color:#8B6761\">2d12 + 5 穿刺伤害</span>，可完成指令。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmordlpok000001": {
+              "_id": "pmmordlpok000001",
+              "type": "attack",
+              "name": "杖尖点刺",
+              "activation": {
+                "type": "legendary",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "attribute",
+                    "target": "resources.legact.value",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 10,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 12,
+                    "bonus": "@mod",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-leg-poke",
+            "automationId": "index-mordecai-leg-poke"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-leg-poke",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "指令号令",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>仅织机运转时，令 60 尺内至多两名苦行者或一名见习代行者向【指令目标】移动 15 尺并攻击一次，不消耗反应。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmordlcmd000001": {
+              "_id": "pmmordlcmd000001",
+              "type": "utility",
+              "name": "指令号令",
+              "activation": {
+                "type": "legendary",
+                "value": 2,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "attribute",
+                    "target": "resources.legact.value",
+                    "value": "2"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-leg-command",
+            "automationId": "index-mordecai-leg-command"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-leg-command",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "震地回旋杖",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>需解放二阶。10 尺内敌人 DC 18 力量豁免，失败受到 <span style=\"color:#916D49\">4d8 + 4 钝击伤害</span>与 <span style=\"color:#C04779\">2d12 力场伤害</span>并倒地，成功伤害减半且不倒地。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmordlswp000001": {
+              "_id": "pmmordlswp000001",
+              "type": "save",
+              "name": "震地回旋杖",
+              "activation": {
+                "type": "legendary",
+                "value": 2,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "attribute",
+                    "target": "resources.legact.value",
+                    "value": "2"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 10,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft",
+                  "type": "radius",
+                  "size": "10"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": ""
+                }
+              },
+              "save": {
+                "ability": [
+                  "str"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "18"
+                }
+              },
+              "damage": {
+                "parts": [
+                  {
+                    "number": 4,
+                    "denomination": 8,
+                    "bonus": "4",
+                    "types": [
+                      "bludgeoning"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  },
+                  {
+                    "number": 2,
+                    "denomination": 12,
+                    "bonus": "",
+                    "types": [
+                      "force"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ],
+                "onSave": "half"
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-leg-sweep",
+            "automationId": "index-mordecai-leg-sweep"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-leg-sweep",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "传奇抗性",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>每长休 3 次，将失败的豁免改为成功。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmmordlres000001": {
+              "_id": "pmmordlres000001",
+              "type": "utility",
+              "name": "传奇抗性",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          },
+          "uses": {
+            "max": "3",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "lr",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-legres",
+            "automationId": "index-mordecai-legres"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-legres",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "审视单片眼镜",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/index/index-icon.webp",
+        "system": {
+          "description": {
+            "value": "<p>真实视觉 30 尺，无法被突袭，针对他的借机攻击具有劣势。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-monocle",
+            "automationId": "index-mordecai-monocle"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-monocle",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "代行指令与解放",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/icons/index-unlock-3.webp",
+        "system": {
+          "description": {
+            "value": "<p>织机运转时抗性：力场，免疫魅惑。每轮对【指令目标】失手可重投一次；首次命中额外造成 <span style=\"color:#C04779\">4d8 力场伤害</span>，解放从 0 阶提升一阶，至多三阶。每阶杖击追加 <span style=\"color:#C04779\">1d12 力场伤害</span>。一阶速度 +10 尺、命中 +1；二阶开放定点审裁与震地回旋杖；三阶命中改为 +2，19–20 重击。断机保留已获阶数，无法继续提升。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "index-mordecai-unlock",
+            "automationId": "index-mordecai-unlock"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "index-mordecai-unlock",
+              "version": "1.3.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "index-mordecai",
+        "subfolder": "食指 · 纺织区",
+        "indexSquad": "weaving-district",
+        "indexRole": "mordecai",
+        "unlockStage": 0
+      }
+    }
   }
 ]

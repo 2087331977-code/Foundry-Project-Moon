@@ -13,8 +13,10 @@ import {registerTCorp} from './wizard-tcorp.mjs';
 
 import {registerFlameFist} from './item-flame-fist.mjs';
 import {registerShi} from './npc-shi.mjs';
+import {registerIndex,setUnlockStage} from './npc-index.mjs';
+import {refreshPrescriptMarkOverlay} from '../vfx/index-mark-overlay.mjs';
 
-const registrations=[registerYou,registerWuma,registerThumb,registerMiddle,registerPaladin,registerRing,registerBloodfiend,registerMao,registerSea,registerTCorp,registerFlameFist,registerShi];
+const registrations=[registerYou,registerWuma,registerThumb,registerMiddle,registerPaladin,registerRing,registerBloodfiend,registerMao,registerSea,registerTCorp,registerFlameFist,registerShi,registerIndex];
 const lastTurnActors=new Map();
 export function registerAutomations() {
   if(game.system.id!=='dnd5e') return;
@@ -30,6 +32,7 @@ export function registerAutomations() {
     }
   }
   game.socket.on('module.pm-homebrew-5e', async payload => {
+    if (payload?.type === 'indexPrescriptMark') return refreshPrescriptMarkOverlay();
     if (payload?.type !== 'shiBodVfx') return;
     try { await playBoundaryOfDeathVfx(payload.roll, { ...payload, config: payload.config }); }
     catch (err) { console.error('[pm-homebrew-5e] shiBodVfx', err); }
@@ -54,6 +57,7 @@ export function registerAutomations() {
     if(has(actor,'sea-pact')) { await setFlag(actor,'seaPactUsed',false); await setFlag(actor,'seaLinkedTarget',null); }
     if(has(actor,'sea-gaze')) await setFlag(actor,'seaLegendUsed',false);
     if(long) {
+      if(flag(actor,'indexSquad') === 'weaving-district') await setUnlockStage(actor,0);
       for(const name of ['youUndyingUsed','youDanceUsed','middleElderUsed','paladinEgoUsed','tcorpCollectionUsed','ringMasterUsed','seaEternalUsed','shiRelentlessUsed']) await setFlag(actor,name,false);
       await clearEffect(actor,'永远·等级暂降1级');
     }

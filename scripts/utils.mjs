@@ -72,13 +72,14 @@ function modeToType(mode) {
   return MODE_MAP[Number(mode)] ?? 'add';
 }
 
-export async function effect(actor,label,changes,{seconds=0,rounds=0,transfer=false,origin,specialDuration=[]}={}) {
+export async function effect(actor,label,changes,{seconds=0,rounds=0,transfer=false,origin,specialDuration=[],img='icons/svg/aura.svg',statuses=[],flags={}}={}) {
   if(!authority()||!actor) return;
   const existing=actor.effects.find(e=>e.name===label && (!origin || e.origin===origin));
   if(existing) await existing.delete();
   const data={
     name:label,
-    img:'icons/svg/aura.svg',
+    img,
+    ...(statuses?.length ? {statuses} : {}),
     type:'base',
     origin,
     transfer,
@@ -94,7 +95,7 @@ export async function effect(actor,label,changes,{seconds=0,rounds=0,transfer=fa
     },
     flags:{
       dae:{specialDuration,stackable:'noneName'},
-      [ID]:{created:Date.now()}
+      [ID]:{created:Date.now(),...flags}
     }
   };
   return actor.createEmbeddedDocuments('ActiveEffect',[data]);
@@ -123,7 +124,14 @@ export async function augmentRoll(workflow,kind,formula) {
   const property=kind==='attack'?'attackRoll':'damageRoll';
   const setter=kind==='attack'?'setAttackRoll':'setDamageRoll';
   const old=workflow?.[property]; if(!old)return false;
-  const next=await new Roll(`(${old.formula}) + (${formula})`,old.data??{}).evaluate();
+  let next;
+  if(kind==='attack' && /^\d+$/.test(formula) && old.terms && typeof Roll.fromTerms==='function') {
+    const bonus=await new Roll('0 + '+formula).evaluate();
+    next=Roll.fromTerms([...old.terms,...bonus.terms.slice(1)],old.options);
+    if(next.total==null) await next.evaluate();
+  } else {
+    next=await new Roll(`(${old.formula}) + (${formula})`,old.data??{}).evaluate();
+  }
   if(typeof workflow[setter]==='function') await workflow[setter](next);
   else workflow[property]=next;
   return true;
