@@ -1,3 +1,4 @@
+import { playBoundaryOfDeathVfx } from '../vfx/shi-bod-vfx.mjs';
 import {active,on,safe,authority,has,flag,setFlag,hp,mod,prof,tempHp,chat,roundId,turnId,roll,bloodied,clearEffect} from '../utils.mjs';
 import {registerYou} from './barbarian-you.mjs';
 import {registerWuma} from './barbarian-wuma.mjs';
@@ -28,6 +29,11 @@ export function registerAutomations() {
       catch(error) { console.warn('[pm-homebrew-5e] CPR macro registry rejected registration',error); }
     }
   }
+  game.socket.on('module.pm-homebrew-5e', async payload => {
+    if (payload?.type !== 'shiBodVfx') return;
+    try { await playBoundaryOfDeathVfx(payload.roll, payload); }
+    catch (err) { console.error('[pm-homebrew-5e] shiBodVfx', err); }
+  });
   game.socket.on(`module.${'pm-homebrew-5e'}`,safe(async(payload)=>{
     if(payload?.type!=='egoZero')return;
     const actor=game.actors.get(payload.actorId);

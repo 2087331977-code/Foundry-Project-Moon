@@ -168,7 +168,24 @@ def validate():
             if it['type']=='weapon' or it['name'] in {'疾风飞剑','生死界限','灵巧步伐','直觉闪避','暗杀步伐','绝命急斩','传奇抗性','闪击战术','飞剑突进','残影卸力','极意之剑','血怒突进','愤怒回斩'}:
                 check(it['system'].get('activities'),f"missing activities on {key}/{it['name']}")
     modules=list((ROOT/'scripts').rglob('*.mjs'))
-    check(len(modules)==16,'expected module count')
+    check(len(modules)==17,'expected module count')
+    vfx_path=ROOT/'scripts/vfx/shi-bod-vfx.mjs'
+    check(vfx_path.is_file(),'missing Shi VFX')
+    vfx=vfx_path.read_text(encoding='utf-8')
+    for name in ('playBoundaryOfDeathVfx','broadcastBoundaryOfDeathVfx','bodBinaryBits'):
+        check(re.search(r'export (?:async )?function '+name+r'\(',vfx),f'missing export {name}')
+    css=(ROOT/'styles/pm-homebrew.css').read_text(encoding='utf-8')
+    for part in ('overlay','half--top','half--bottom','slash'):
+        check('.pm5e-bod-'+part in css,f'missing Shi style {part}')
+    shi=(ROOT/'scripts/automations/npc-shi.mjs').read_text(encoding='utf-8')
+    check("Hooks.on('chatMessage'" in shi and r'\/(?:bod|生死界限)' in shi,'Shi commands')
+    pre=shi.split("on('midi-qol.preDamageRoll'",1)[1].split('},',1)[0]
+    check('await revealBod(workflow, actor)' in pre and 'hitTargets(workflow)' in pre,'Shi pre-damage reveal')
+    reveal=shi.split('function revealBod(',1)[1].split('export function registerShi',1)[0]
+    check('await broadcastBoundaryOfDeathVfx(' in reveal,'Shi must await VFX')
+    complete=shi.split("on('midi-qol.RollComplete'",1)[1]
+    check(0 <= complete.find('await revealBod(') < complete.find('await settleBod('),'Shi settlement order')
+    check(not re.search(r"""(?:effect\([^,]+,\s*|(?:name|statuses):\s*\[?)['"](?:bloodied|浴血)['"]""",shi,re.I),'custom bloodied effect')
     for path in modules:
         text=path.read_text(encoding='utf-8')
         for relative in re.findall(r"(?:import|export)\s+(?:[^;]*?\s+from\s+)?['\"](\.[^'\"]+)['\"]",text):

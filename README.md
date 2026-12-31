@@ -38,3 +38,7 @@ https://raw.githubusercontent.com/2087331977-code/Foundry-Project-Moon/main/modu
 ## 开发验证
 
 在模块根目录运行 `python tests/validate_module.py`。静态验证检查数据和晋升引用；本地没有 Foundry 战斗环境，安装后应由 GM 实测攻击、反应、额外回合和施法时机。不同 dnd5e/Midi-QOL 版本的 Hook 签名和 ActiveEffect 键可能需要针对所用版本调整。
+
+### 柳真 · 生死界限
+
+输入 `/bod` 或 `/生死界限` 掷原生 1d4。GM 可用 `/bod 1` 至 `/bod 4` 指定结果，中文命令同样有效。主 GM 有目标时会实际结算伤害，柳真也会恢复传奇动作。无副作用预览请用 `await game.pmHomebrew.rollBoundaryOfDeath(null, { forcedRoll: 4, settleDamage: false, consumeOverbreathing: false })`。

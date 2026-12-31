@@ -1,3 +1,4 @@
+import { bodBinaryBits, playBoundaryOfDeathVfx, broadcastBoundaryOfDeathVfx } from '../vfx/shi-bod-vfx.mjs';
 import {
   ID,
   active,
@@ -229,7 +230,96 @@ async function restoreYujinLegAct(actor, reason = '过度呼吸') {
   await chat(actor, `<strong>${reason}</strong>：柳真强行压榨肺活量，恢复 <strong>1 点传奇动作</strong>（当前 <strong>${maxTemp}</strong> 点）。`);
 }
 
+function findYujin() {
+  const tokens = globalThis.canvas?.tokens;
+  const yujin = actor => actor && shiRole(actor) === 'yujin';
+  return tokens?.controlled?.find(t => yujin(t.actor))?.actor ??
+    tokens?.placeables?.find(t => yujin(t.actor))?.actor ?? game.actors?.find(yujin) ?? null;
+}
+
+function resolveBodTargets(explicitTargets) {
+  const actors = new Set();
+  for (const t of explicitTargets ?? game.user?.targets ?? []) {
+    const doc = t?.document ?? t;
+    const actor = t?.actor ?? doc?.actor ?? (doc?.documentName === 'Actor' ? doc : null);
+    if (actor) actors.add(actor);
+  }
+  return [...actors];
+}
+
+async function settleBod(actor, die, victims, settleDamage) {
+  const bits = bodBinaryBits(die).join('');
+  const triggered = die === 4;
+  const outcome = triggered ? '斩断生死！额外 45 点力场伤害，DC 19 体质豁免失败则震慑 1 轮。'
+    : '界限未破。柳真可立即免费移动 15 尺，不触发借机攻击。';
+  const content = `<strong>生死界限 · ${bits}（原生 1d4 = ${die}）</strong><br>${outcome}`;
+  const settled = [];
+  if (authority()) {
+    await chat(actor, content);
+    if (triggered && settleDamage) {
+      for (const target of victims) {
+        await damage(target, 45, 'force', actor);
+        if (!await save(target, 'con', 19)) await applyNativeStatus(target, 'stunned', 1);
+        settled.push(target);
+      }
+    }
+  } else {
+    await ChatMessage.create({ content: `<div class="pm5e-card">${content}</div>` });
+  }
+  return { roll: die, bits, triggered, targets: settled };
+}
+
+export async function rollBoundaryOfDeath(actor = null, {
+  forcedRoll = null, targets: explicitTargets = null, settleDamage = true, consumeOverbreathing = true
+} = {}) {
+  const activeActor = actor ?? findYujin();
+  const victims = resolveBodTargets(explicitTargets);
+  const die = game.user?.isGM && Number.isInteger(forcedRoll) && forcedRoll >= 1 && forcedRoll <= 4
+    ? forcedRoll : await roll('1d4');
+  await broadcastBoundaryOfDeathVfx(die, { actorName: activeActor?.name ?? '柳真' });
+  if (consumeOverbreathing && activeActor && shiRole(activeActor) === 'yujin') {
+    await restoreYujinLegAct(activeActor, '过度呼吸');
+  }
+  return settleBod(activeActor, die, victims, settleDamage);
+}
+
+// Share the in-flight roll as well as the result across repeated or overlapping hooks.
+function revealBod(workflow, actor) {
+  return workflow.pmBodReveal ??= (async () => {
+    if (workflow.pmBodResult !== undefined) return;
+    const die = await roll('1d4');
+    workflow.pmBodResult = die;
+    await broadcastBoundaryOfDeathVfx(die, { actorName: actor.name });
+  })();
+}
+
 export function registerShi() {
+  game.pmHomebrew.automations.set('shi-bod-roll', rollBoundaryOfDeath);
+  game.pmHomebrew.automations.set('shi-bod-vfx', playBoundaryOfDeathVfx);
+
+  Hooks.on('chatMessage', (_log, text) => {
+    const match = /^\/(?:bod|生死界限)(?:\s+([1-4]))?$/i.exec(text.trim());
+    if (!match) return;
+    Promise.resolve().then(() => {
+      const actor = globalThis.canvas?.tokens?.controlled?.[0]?.actor ?? findYujin();
+      return rollBoundaryOfDeath(actor, {
+        forcedRoll: match[1] ? Number(match[1]) : null,
+        settleDamage: Boolean(game.user?.isGM && game.user?.targets?.size),
+        consumeOverbreathing: Boolean(game.user?.isGM && actor && shiRole(actor) === 'yujin')
+      });
+    }).catch(err => {
+      console.error(`[${ID}] 生死界限`, err);
+      ui.notifications.error('生死界限执行失败，请检查控制台。');
+    });
+    return false;
+  });
+
+  on('midi-qol.preDamageRoll', async workflow => {
+    const actor = source(workflow);
+    if (!actor || !isShi(actor) || keyOf(workflow?.item) !== 'shi-yujin-boundary-of-death') return;
+    if (hitTargets(workflow).length) await revealBod(workflow, actor);
+  }, '柳真·生死界限演出');
+
   game.pmHomebrew.automations.set('shi-cure-injury', cureLongTermInjury);
   game.pmHomebrew.automations.set('shi-kizuna-add', addKizunaStack);
   game.pmHomebrew.automations.set('shi-kizuna-reset', resetKizuna);
@@ -388,22 +478,12 @@ export function registerShi() {
       });
     }
 
-    // 柳真：生死界限 + 过度呼吸
     if (itemKey === 'shi-yujin-boundary-of-death') {
+      if (workflow.pmBodSettled) return;
+      workflow.pmBodSettled = true;
+      if (hit.length) await revealBod(workflow, actor);
       await restoreYujinLegAct(actor, '过度呼吸');
-      for (const t of hit) {
-        const tActor = tokenActor(t);
-        if (!tActor) continue;
-        const die = await roll('1d4');
-        if (die === 4) {
-          await chat(actor, `<strong>★ 生死界限 · 斩断生死！（原生 1d4 = ${die}）</strong>：额外造成 <span style="color:#C42B45">45 点力场与挥砍混合伤害</span>（无视抗性），目标须通过 <strong>DC 19 体质豁免</strong>否则陷入<strong>震慑</strong>！`);
-          await damage(tActor, 45, 'force', actor);
-          const ok = await save(tActor, 'con', 19);
-          if (!ok) await applyNativeStatus(tActor, 'stunned', 1);
-        } else {
-          await chat(actor, `<strong>生死界限 · 界限未破（原生 1d4 = ${die}）</strong>：仅造成基础伤害，柳真可立刻免费移动 <strong>15 尺</strong>（不触发借机攻击）。`);
-        }
-      }
+      if (hit.length) await settleBod(actor, workflow.pmBodResult, resolveBodTargets(hit), true);
     }
 
     // 天满：闪击战术 -> DC 17 DEX save -> 破绽暴露 (advantage on next attack against target)
@@ -480,7 +560,7 @@ export function registerShi() {
     }
     if (!active('midi-qol')) {
       if (itemKey === 'shi-yujin-boundary-of-death') {
-        await restoreYujinLegAct(actor, '过度呼吸');
+        await rollBoundaryOfDeath(actor, { targets: Array.from(game.user?.targets ?? []) });
       }
       if (itemKey === 'shi-yujin-cunning-action' && (actId === ACT_STEADY_AIM || /稳定瞄准/.test(actName))) {
         await effect(actor, '稳定瞄准', [['system.attributes.movement.walk', '0', 'override']], { rounds: 1 });
