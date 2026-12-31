@@ -69,7 +69,7 @@ Hooks.once('init',()=>{
     icon: 'fas fa-sliders', type: BodStudioMenu, restricted: false,
   });
   game.pmHomebrew = {
-    importAll, openImporter: openImportDialog, version: '1.2.0', openBodStudio, stopBoundaryOfDeathVfx,
+    importAll, openImporter: openImportDialog, version: '1.2.1', openBodStudio, stopBoundaryOfDeathVfx,
     rollBoundaryOfDeath: (...args) => game.pmHomebrew.automations?.get('shi-bod-roll')?.(...args),
     playBoundaryOfDeathVfx: (...args) => game.pmHomebrew.automations?.get('shi-bod-vfx')?.(...args)
   };

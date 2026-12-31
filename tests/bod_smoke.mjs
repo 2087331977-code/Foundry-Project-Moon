@@ -3,11 +3,42 @@ import { playBoundaryOfDeathSfx, stopBoundaryOfDeathSfx } from '../scripts/vfx/s
 import { save, damage } from '../scripts/utils.mjs';
 import { registerShi, rollBoundaryOfDeath } from '../scripts/automations/npc-shi.mjs';
 import { bodBinaryBits, playBoundaryOfDeathVfx, stopBoundaryOfDeathVfx } from '../scripts/vfx/shi-bod-vfx.mjs';
-import { computeBodTimeline, sanitizeBodConfig, getBodConfig, extractBodWorldConfig } from '../scripts/vfx/shi-bod-config.mjs';
+import { computeBodGeometry, computeBodTimeline, sanitizeBodConfig, getBodConfig, extractBodWorldConfig } from '../scripts/vfx/shi-bod-config.mjs';
 
 assert.deepEqual([1, 2, 3, 4].map(bodBinaryBits), [[0,0], [0,1], [1,0], [1,1]]);
 assert.throws(() => bodBinaryBits(0), RangeError);
 assert.equal(getBodConfig().slashPauseMs, 820);
+
+function vertices(clip) {
+  assert.match(clip, /^polygon\([\d.% ,]+\)$/);
+  return clip.slice(8, -1).split(', ');
+}
+const original = computeBodGeometry();
+assert.equal(original.angleDeg, -30);
+assert.deepEqual([original.coin1X, original.coin1Y, original.coin2X, original.coin2Y], [22.2872, 66, 77.7128, 34]);
+assert.deepEqual(new Set(vertices(original.clipTop)), new Set(['0% 0%', '100% 0%', '100% 21.13%', '0% 78.87%']));
+assert.deepEqual(new Set(vertices(original.clipBottom)), new Set(['0% 78.87%', '100% 21.13%', '100% 100%', '0% 100%']));
+for (let slashAngleDeg = -90; slashAngleDeg <= 90; slashAngleDeg++) {
+  const geo = computeBodGeometry({ slashAngleDeg });
+  const rad = slashAngleDeg * Math.PI / 180;
+  assert.ok(geo.splitX * Math.sin(rad) - geo.splitY * Math.cos(rad) > 0);
+  for (const clip of [geo.clipTop, geo.clipBottom]) {
+    const points = vertices(clip).map(pair => pair.split(' ').map(parseFloat));
+    assert.ok(points.length >= 3);
+    points.forEach(([px, py], index) => {
+      assert.ok(px >= 0 && px <= 100 && py >= 0 && py <= 100);
+      const [qx, qy] = points[(index + 1) % points.length];
+      const [rx, ry] = points[(index + 2) % points.length];
+      assert.ok((qx - px) * (ry - py) - (qy - py) * (rx - px) > 0, clip);
+    });
+  }
+}
+for (const [key, min, max] of [['slashAngleDeg', -90, 90], ['stageScale', 40, 200],
+  ['iconScale', 40, 180], ['coinScale', 50, 180], ['slashThickness', 1, 16]]) {
+  assert.equal(extractBodWorldConfig({ [key]: -999 })[key], min);
+  assert.equal(extractBodWorldConfig({ [key]: 999 })[key], max);
+}
+
 const cfg = sanitizeBodConfig({ coin1LockMs: 9999, coin2LockMs: 0, sfxVolume: -1 });
 assert.equal(cfg.coin2LockMs, 1680);
 assert.equal(cfg.sfxVolume, 0);

@@ -43,6 +43,10 @@
     "bodSettingSlashDurationMs": "Slash duration",
     "bodSettingSplitDistancePx": "Split distance",
     "bodSettingHoldAfterMs": "Result hold",
-    "bodSettingStageScale": "Stage scale"
+    "bodSettingSlashAngleDeg": "Slash angle",
+    "bodSettingStageScale": "Overall stage size",
+    "bodSettingIconScale": "Shi icon size",
+    "bodSettingCoinScale": "Coin size",
+    "bodSettingSlashThickness": "Slash thickness"
   }
 }

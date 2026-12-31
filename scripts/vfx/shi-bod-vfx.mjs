@@ -1,4 +1,4 @@
-import { getBodConfig, extractBodWorldConfig, computeBodTimeline } from './shi-bod-config.mjs';
+import { getBodConfig, extractBodWorldConfig, computeBodTimeline, computeBodGeometry } from './shi-bod-config.mjs';
 import { playBoundaryOfDeathSfx, stopBoundaryOfDeathSfx } from './shi-bod-sfx.mjs';
 
 export const SHI_ICON_PATH = 'modules/pm-homebrew-5e/assets/actors/shi/shi-icon.webp';
@@ -19,6 +19,7 @@ export function playBoundaryOfDeathVfx(rollValue, opts = {}) {
   if (typeof document === 'undefined' || !document.body) return Promise.resolve();
   const cfg = getBodConfig(opts.config ?? {});
   const reduced = Boolean(globalThis.window?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  const geo = computeBodGeometry(cfg);
   const timeline = computeBodTimeline(rollValue, cfg, reduced);
   const { cut } = timeline;
   dismiss?.();
@@ -35,8 +36,14 @@ export function playBoundaryOfDeathVfx(rollValue, opts = {}) {
     'slash-ms': timeline.slashMs + 'ms',
     'impact-ms': timeline.impactAt + 'ms',
     scale: String(cfg.stageScale / 100),
-    'split-x': Math.round(cfg.splitDistancePx * 0.71) + 'px',
-    'split-y': Math.round(cfg.splitDistancePx * 0.92) + 'px',
+    angle: geo.angleDeg + 'deg',
+    'coin1-x': geo.coin1X + '%', 'coin1-y': geo.coin1Y + '%',
+    'coin2-x': geo.coin2X + '%', 'coin2-y': geo.coin2Y + '%',
+    'clip-top': geo.clipTop, 'clip-bottom': geo.clipBottom,
+    'icon-scale': String(geo.iconScale), 'coin-scale': String(geo.coinScale),
+    'slash-px': geo.slashPx + 'px',
+    'split-x': geo.splitX + 'px',
+    'split-y': geo.splitY + 'px',
   };
   for (const [key, value] of Object.entries(vars)) overlay.style.setProperty('--pm-bod-' + key, value);
   function add(parent, name, tag = 'div') {

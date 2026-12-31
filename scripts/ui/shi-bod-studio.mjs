@@ -23,7 +23,7 @@ function context() {
   const sliders = BOD_WORLD_KEYS.filter(key => BOD_VFX_LIMITS[key]).map(key => ({
     key, label: tr('bodSetting' + key[0].toUpperCase() + key.slice(1)),
     ...BOD_VFX_LIMITS[key], value: config[key], pause: key === 'slashPauseMs',
-    unit: key.endsWith('Ms') ? 'ms' : key.endsWith('Px') ? 'px' : '%',
+    unit: key.endsWith('Deg') ? '°' : key.endsWith('Ms') ? 'ms' : (key.endsWith('Px') || key === 'slashThickness') ? 'px' : '%',
   }));
   const { sfxEnabled, sfxVolume, customSlashSfx } = config;
   return { isGM: game.user.isGM, config, limits: BOD_VFX_LIMITS, sliders, labels,

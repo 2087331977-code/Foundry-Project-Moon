@@ -43,6 +43,10 @@
     "bodSettingSlashDurationMs": "斩击时长",
     "bodSettingSplitDistancePx": "切面间距",
     "bodSettingHoldAfterMs": "结果停留",
-    "bodSettingStageScale": "舞台缩放"
+    "bodSettingSlashAngleDeg": "斩击角度",
+    "bodSettingStageScale": "画幅整体大小",
+    "bodSettingIconScale": "4 协会图标大小",
+    "bodSettingCoinScale": "硬币大小",
+    "bodSettingSlashThickness": "刀光粗细"
   }
 }

@@ -181,7 +181,11 @@ def validate():
     vfx=vfx_path.read_text(encoding='utf-8')
     for name in ('playBoundaryOfDeathVfx','broadcastBoundaryOfDeathVfx','stopBoundaryOfDeathVfx','bodBinaryBits'):
         check(re.search(r'export (?:async )?function '+name+r'\(',vfx),f'missing export {name}')
+    config=(ROOT/'scripts/vfx/shi-bod-config.mjs').read_text(encoding='utf-8')
+    check('export function computeBodGeometry(' in config,'missing Shi geometry export')
     css=(ROOT/'styles/pm-homebrew.css').read_text(encoding='utf-8')
+    for prop in ('--pm-bod-angle','--pm-bod-icon-scale','--pm-bod-coin-scale','--pm-bod-slash-px'):
+        check(prop in css,f'missing Shi style {prop}')
     for part in ('overlay','half--top','half--bottom','slash','tension','flash','studio'):
         check('.pm5e-bod-'+part in css,f'missing Shi style {part}')
     shi=(ROOT/'scripts/automations/npc-shi.mjs').read_text(encoding='utf-8')
