@@ -139,7 +139,7 @@ def validate():
     check(any(x['flags'][ID]['key']=='flame-fist-gauntlets' for x in items),'flame fist gauntlets')
     check(any(x['flags'][ID]['key']=='flame-fist-fuel' for x in items),'flame fist fuel')
     check(len(actors)==8,'eight actors required')
-    check(manifest['version']=='1.3.0','Index release')
+    check(manifest['version']=='1.3.1','Index release')
     index_specs={
         'index-moirai': (0.5,12,27,8), 'index-proselyte': (6,16,112,3),
         'index-apprentice-proxy': (10,18,165,3), 'index-mordecai': (16,20,255,12),

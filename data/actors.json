@@ -3104,7 +3104,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-moirai-operate-loom",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -3258,7 +3258,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-moirai-shuttle",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -3335,7 +3335,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-moirai-thread-retreat",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -3412,7 +3412,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-moirai-lair-convergence",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -3464,7 +3464,8 @@
               },
               "effects": [],
               "range": {
-                "units": "spec",
+                "value": 60,
+                "units": "ft",
                 "override": true
               },
               "target": {
@@ -3523,7 +3524,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-moirai-lair-snare",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -3614,7 +3615,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-moirai-lair-echo",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -3648,7 +3649,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-moirai-loom-heart",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -3682,7 +3683,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-moirai-passive",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -3822,7 +3823,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-proselyte-multiattack",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -3958,7 +3959,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-proselyte-rapier",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -3992,7 +3993,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-proselyte-prescript",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -4135,7 +4136,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-apprentice-multiattack",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -4271,7 +4272,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-apprentice-longsword",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -4305,7 +4306,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-apprentice-unlock",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -4472,7 +4473,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-multiattack",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -4690,7 +4691,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-cane",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -4921,7 +4922,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-castigation",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -5042,7 +5043,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-step",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -5119,7 +5120,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-deflect",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -5202,7 +5203,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-leg-move",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -5324,7 +5325,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-leg-poke",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -5407,7 +5408,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-leg-command",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -5542,7 +5543,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-leg-sweep",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -5635,7 +5636,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-legres",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -5669,7 +5670,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-monocle",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {
@@ -5703,7 +5704,7 @@
           "chris-premades": {
             "info": {
               "identifier": "index-mordecai-unlock",
-              "version": "1.3.0"
+              "version": "1.3.1"
             }
           },
           "midi-qol": {

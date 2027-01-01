@@ -1,4 +1,4 @@
-import { ID, active, authority, on, flag, setFlag, keyOf, once, roundId, chat, effect, clearEffect,
+import { ID, active, authority, on, flag, setFlag, keyOf, once, roundId, chat, effect, clearEffect, safeDeleteEffects,
   save, tempHp, extraDamage, augmentRoll, hitTargets, source } from '../utils.mjs';
 import { INDEX_ICON_PATH, UNLOCK_STAGE_ICONS, DEFAULT_PRESCRIPT_MARK_IMAGE, getPrescriptMarkConfig } from '../vfx/index-mark-config.mjs';
 import { registerPrescriptMarkOverlay, broadcastPrescriptMarkRefresh, isTokenPrescriptTarget } from '../vfx/index-mark-overlay.mjs';
@@ -17,53 +17,80 @@ const disabled = ['incapacitated','stunned','paralyzed','petrified','unconscious
 const hasStatus = (actor, status) => actor.statuses?.has(status) || actor.effects?.some(entry => !entry.disabled && entry.statuses?.has?.(status));
 const warn = message => globalThis.ui?.notifications?.warn(message);
 let lastIssuedRound;
+const docOf = token => token?.document ?? token;
+let opQueue = Promise.resolve();
+function enqueue(task) {
+  const run = opQueue.then(task,task);
+  opQueue = run.catch(() => {});
+  return run;
+}
+
+async function clearStatus(actor,status) {
+  if (!actor?.statuses?.has?.(status)) return;
+  try {
+    await actor.toggleStatusEffect?.(status,{active:false});
+  } catch (err) {
+    if (!/does not exist/i.test(String(err?.message ?? err))) throw err;
+  }
+}
+
+export const clearPrescriptTargets = (...args) => enqueue(() => _clearPrescriptTargets(...args));
+export const setPrescriptTargetToken = (...args) => enqueue(() => _setPrescriptTargetToken(...args));
+export const issueRandomPrescriptTarget = (...args) => enqueue(() => _issueRandomPrescriptTarget(...args));
+export const syncIndexLoomState = (...args) => enqueue(() => _syncIndexLoomState(...args));
+export const setLoomOnline = (...args) => enqueue(() => _setLoomOnline(...args));
+export const setUnlockStage = (...args) => enqueue(() => _setUnlockStage(...args));
+export const advanceUnlockStage = (...args) => enqueue(() => _advanceUnlockStage(...args));
 
 export function isLoomOnline(sceneTokens = tokens()) {
   return sceneTokens.some(({actor}) => role(actor) === 'moirai' && living({actor}) &&
     flag(actor,'loomOffline') !== true && !disabled.some(status => hasStatus(actor,status)));
 }
 
-export async function clearPrescriptTargets({announce = true} = {}) {
+async function _clearPrescriptTargets({announce = true} = {}) {
   if (!authority()) return;
   lastIssuedRound = null;
   for (const token of tokens()) {
-    if (!isTokenPrescriptTarget(token) && !token.actor?.effects?.some(entry => entry.name === markName)) continue;
-    await token.document?.setFlag?.(ID,'prescriptTarget',false);
-    await clearEffect(token.actor,markName);
-    if (token.actor?.statuses?.has('pm5e-prescript-target')) await token.actor.toggleStatusEffect?.('pm5e-prescript-target',{active:false});
+    const status = 'pm5e-prescript-target';
+    const ids = token.actor?.effects?.filter(entry => entry.name === markName ||
+      entry.statuses?.has?.(status) || entry.flags?.[ID]?.prescriptTarget).map(entry => entry.id) ?? [];
+    if (!ids.length && !isTokenPrescriptTarget(token)) continue;
+    await docOf(token)?.setFlag?.(ID,'prescriptTarget',false);
+    await safeDeleteEffects(token.actor,ids);
+    if (!ids.length) await clearStatus(token.actor,status);
   }
   if (announce) broadcastPrescriptMarkRefresh();
 }
 
-export async function setPrescriptTargetToken(token) {
+async function _setPrescriptTargetToken(token) {
   if (!authority() || !token?.actor) return null;
-  await clearPrescriptTargets({announce:false});
-  await token.document?.setFlag?.(ID,'prescriptTarget',true);
-  await effect(token.actor,markName,[],{img:getPrescriptMarkConfig().imagePath, statuses:['pm5e-prescript-target'], flags:{prescriptTarget:true}, rounds:1});
+  await _clearPrescriptTargets({announce:false});
+  await docOf(token)?.setFlag?.(ID,'prescriptTarget',true);
+  await effect(token.actor,markName,[],{img:getPrescriptMarkConfig().imagePath, statuses:['pm5e-prescript-target'], flags:{prescriptTarget:true}});
   lastIssuedRound = roundId();
   broadcastPrescriptMarkRefresh();
   return token;
 }
 
-export async function issueRandomPrescriptTarget({moirai = null, force = false, rng = Math.random} = {}) {
+async function _issueRandomPrescriptTarget({moirai = null, force = false, rng = Math.random} = {}) {
   if (!authority()) return null;
   if (!force && !isLoomOnline()) {
     warn('莫伊莱的织机已中断。');
     return null;
   }
-  const pool = tokens().filter(token => living(token) && !token.document?.hidden && !role(token.actor));
+  const pool = tokens().filter(token => living(token) && !docOf(token)?.hidden && !role(token.actor));
   if (!force && lastIssuedRound === roundId()) {
     const existing = pool.find(isTokenPrescriptTarget);
     if (existing) return existing;
   }
-  const party = pool.filter(token => token.document?.disposition === 1 || token.actor.hasPlayerOwner);
+  const party = pool.filter(token => docOf(token)?.disposition === 1 || token.actor.hasPlayerOwner);
   const candidates = party.length ? party : pool;
   if (!candidates.length) {
-    await clearPrescriptTargets();
+    await _clearPrescriptTargets();
     return null;
   }
   const chosen = candidates[Math.floor(rng() * candidates.length)];
-  await setPrescriptTargetToken(chosen);
+  await _setPrescriptTargetToken(chosen);
   const name = String(chosen.name ?? chosen.actor.name).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   await chat(moirai ?? squad().find(token => role(token.actor) === 'moirai')?.actor ?? chosen.actor,
     '<strong>指令纺织机 · 派发指令</strong>：本轮随机选定 <strong>'+name+'</strong> 为<strong>【指令目标】</strong>！');
@@ -80,11 +107,11 @@ async function maintain(actor, label, enabled, changes) {
   if (!enabled) return clearEffect(actor,label);
   if (!actor.effects.some(entry => entry.name === label && !entry.disabled)) await effect(actor,label,changes,{img:INDEX_ICON_PATH});
 }
-export async function syncIndexLoomState() {
+async function _syncIndexLoomState() {
   if (!authority()) return;
   const online = isLoomOnline();
   if (!online) {
-    await clearPrescriptTargets({announce:false});
+    await _clearPrescriptTargets({announce:false});
     broadcastPrescriptMarkRefresh();
   }
   for (const token of tokens()) {
@@ -96,12 +123,12 @@ export async function syncIndexLoomState() {
   }
   return online;
 }
-export async function setLoomOnline(online, moirai = null) {
+async function _setLoomOnline(online, moirai = null) {
   if (!authority()) return;
-  const operators = moirai ? [moirai] : tokens().map(token => token.actor).filter(actor => role(actor) === 'moirai');
+  const operators = [...new Set([moirai,...tokens().map(t => t.actor)].filter(a => a && role(a) === 'moirai'))];
   for (const actor of operators) await setFlag(actor,'loomOffline',!online);
-  const running = await syncIndexLoomState();
-  if (running) await issueRandomPrescriptTarget({force:true});
+  const running = await _syncIndexLoomState();
+  if (running) await _issueRandomPrescriptTarget({force:true});
   if (operators.length) await chat(operators[0],running ? '织机运转已恢复' : '织机运转已中断');
   return running;
 }
@@ -110,7 +137,7 @@ const clampStage = value => Math.max(0, Math.min(3, Math.trunc(Number(value) || 
 export function getUnlockStage(actor) {
   return proxy(actor) ? clampStage(flag(actor,'unlockStage')) : 0;
 }
-export async function setUnlockStage(actor, stage) {
+async function _setUnlockStage(actor, stage) {
   if (!proxy(actor) || !authority()) return 0;
   const next = clampStage(stage);
   await setFlag(actor,'unlockStage',next);
@@ -122,8 +149,8 @@ export async function setUnlockStage(actor, stage) {
   }
   return next;
 }
-export async function advanceUnlockStage(actor) {
-  return isLoomOnline() ? setUnlockStage(actor,getUnlockStage(actor)+1) : getUnlockStage(actor);
+async function _advanceUnlockStage(actor) {
+  return isLoomOnline() ? _setUnlockStage(actor,getUnlockStage(actor)+1) : getUnlockStage(actor);
 }
 const pending = new WeakSet();
 export async function executePrescriptComplete(actor, targetToken, workflow = {actor}) {
@@ -144,6 +171,7 @@ export async function executePrescriptComplete(actor, targetToken, workflow = {a
 const activityId = workflow => workflow.activity?.id ?? workflow.activity?._id ?? workflow.activityId;
 function blocked(workflow) {
   const key = keyOf(workflow.item);
+  if (activityId(workflow) === 'pmmoireroll00001' && !isLoomOnline()) return '莫伊莱当前未处于【织机运转】状态，无法执行加急重织！';
   if (key?.startsWith('index-moirai-lair-') && !isLoomOnline()) return '莫伊莱当前未处于【织机运转】状态，无法激活纺织区巢穴动作！';
   if (key === 'index-mordecai-leg-command' && !isLoomOnline()) return '织机已中断，无法使用「指令号令」！';
   if ((key === 'index-mordecai-leg-sweep' || activityId(workflow) === 'pmmordcast000002') && getUnlockStage(source(workflow)) < 2)
@@ -157,10 +185,11 @@ function gate(workflow) {
     return false;
   }
 }
-async function failed(workflow, ability, dc) {
-  if (workflow.failedSaves != null) return [...workflow.failedSaves];
+async function failed(workflow, ability, dc, fallbackTokens = []) {
+  if (workflow.targets?.size && workflow.failedSaves != null) return [...workflow.failedSaves];
+  const pool = workflow.targets?.size ? [...workflow.targets] : fallbackTokens;
   const result = [];
-  for (const token of workflow.targets ?? []) if (token.actor && !await save(token.actor,ability,dc)) result.push(token);
+  for (const token of pool) if (token.actor && !await save(token.actor,ability,dc)) result.push(token);
   return result;
 }
 function condition(actor,status) {
@@ -168,29 +197,44 @@ function condition(actor,status) {
   return effect(actor,'食指 · '+status,[],{statuses:[status],img:def?.img,rounds:1});
 }
 async function moiraiAction(workflow,key,code,actor) {
-  if (code === 'pmmoireloom00001') return setLoomOnline(Boolean(flag(actor,'loomOffline')),actor);
+  if (code === 'pmmoireloom00001') {
+    const sceneMoirais = tokens().map(t => t.actor).filter(a => a && role(a) === 'moirai');
+    const currentlyOffline = sceneMoirais.length
+      ? sceneMoirais.every(a => flag(a, 'loomOffline') === true)
+      : Boolean(flag(actor, 'loomOffline'));
+    return setLoomOnline(currentlyOffline, actor);
+  }
+  if (code === 'pmmoireveil00001' || key === 'index-moirai-thread-retreat') {
+    return effect(actor,'丝幕退避',[['flags.midi-qol.grants.disadvantage.attack.all','1','override']],
+      {img:INDEX_ICON_PATH,rounds:1,specialDuration:['isAttacked','turnStart']});
+  }
   if (!isLoomOnline()) return;
   if (code === 'pmmoireroll00001') {
     await issueRandomPrescriptTarget({moirai:actor,force:true});
-    const allies = [...(workflow.targets ?? [])].filter(token => living(token) && passives[role(token.actor)]);
-    for (const ally of allies.slice(0,2)) await effect(ally.actor,'加急重织',[['system.bonuses.mwak.attack','+1d4']],{specialDuration:['1Attack'],rounds:1});
+    const eligible = token => living(token) && passives[role(token.actor)];
+    let allies = [...(workflow.targets ?? [])].filter(eligible);
+    if (!allies.length) allies = [...(globalThis.game?.user?.targets ?? [])].filter(eligible);
+    if (!allies.length) allies = squad().filter(eligible);
+    for (const ally of allies.slice(0,2)) await effect(ally.actor,'加急重织',[['system.bonuses.mwak.attack','+1d4','add']],
+      {img:INDEX_ICON_PATH,specialDuration:['1Attack'],rounds:1});
     return;
   }
   if (!key?.startsWith('index-moirai-lair-')) return;
   await issueRandomPrescriptTarget({moirai:actor});
   if (key.endsWith('convergence')) {
     for (const {actor:ally} of squad()) {
-      for (const status of ['frightened','charmed']) {
-        for (const entry of ally.effects.filter(entry => entry.statuses?.has?.(status))) await entry.delete();
-        if (ally.statuses?.has(status)) await ally.toggleStatusEffect?.(status,{active:false});
-      }
+      const statuses = ['frightened','charmed'];
+      const ids = ally.effects.filter(entry => statuses.some(s => entry.statuses?.has?.(s))).map(entry => entry.id);
+      await safeDeleteEffects(ally,ids);
+      if (!ids.length) for (const status of statuses) await clearStatus(ally,status);
     }
     await chat(actor,'至多 3 名食指成员可免费向【指令目标】无借机移动 15 尺。');
   } else if (key.endsWith('snare')) {
     for (const token of await failed(workflow,'dex',16)) await condition(token.actor,'restrained');
   } else if (key.endsWith('echo')) {
     for (const {actor:ally} of squad()) if (passives[role(ally)]) await tempHp(ally,role(ally) === 'mordecai' ? 15 : 10);
-    for (const token of await failed(workflow,'wis',16)) await effect(token.actor,'织机低语干扰',[
+    const enemies = tokens().filter(t => living(t) && !docOf(t)?.hidden && !role(t.actor));
+    for (const token of await failed(workflow,'wis',16,enemies)) await effect(token.actor,'织机低语干扰',[
       ['flags.midi-qol.disadvantage.concentration','1','override'],
       ['flags.midi-qol.disadvantage.attack.opportunity','1','override']
     ],{rounds:1});
@@ -282,12 +326,10 @@ function command(_log,text) {
   return false;
 }
 
-let syncing = Promise.resolve();
 function scheduleSync(dispatch = false) {
-  syncing = syncing.catch(() => {}).then(async () => {
-    if (await syncIndexLoomState() && dispatch && lastIssuedRound !== roundId()) await issueRandomPrescriptTarget({force:true});
+  return enqueue(async () => {
+    if (await _syncIndexLoomState() && dispatch && lastIssuedRound !== roundId()) await _issueRandomPrescriptTarget({force:true});
   });
-  return syncing;
 }
 export function registerIndex() {
   const statuses = globalThis.CONFIG?.statusEffects;
@@ -300,13 +342,16 @@ export function registerIndex() {
   registerPrescriptMarkOverlay();
   Hooks.on('chatMessage',command);
   on('combatStart',() => scheduleSync(true));
+  on('deleteCombat',() => clearPrescriptTargets());
   on('updateCombat',(_combat,changes) => { if (changes.round !== undefined) return scheduleSync(true); });
   on('canvasReady',() => scheduleSync());
   for (const hook of ['createToken','deleteToken']) on(hook,doc => { if (role(doc.actor)) return scheduleSync(); });
   on('updateActor',(actor,changes) => {
-    const hp = changes.system?.attributes?.hp;
-    if (role(actor) && (hp?.value !== undefined || changes['system.attributes.hp.value'] !== undefined ||
-        changes.statuses || changes.effects || changes.flags?.[ID]?.loomOffline !== undefined)) return scheduleSync();
+    const kind = role(actor);
+    if (!kind) return;
+    const hpChanged = changes.system?.attributes?.hp?.value !== undefined || changes['system.attributes.hp.value'] !== undefined;
+    if (hpChanged || (kind === 'moirai' && (changes.statuses || changes.effects ||
+        changes.flags?.[ID]?.loomOffline !== undefined))) return scheduleSync();
   });
   for (const hook of ['createActiveEffect','deleteActiveEffect','updateActiveEffect']) on(hook,entry => {
     if (role(entry.parent) === 'moirai') return scheduleSync();

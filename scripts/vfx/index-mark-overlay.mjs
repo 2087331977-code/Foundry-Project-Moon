@@ -7,7 +7,7 @@ let overlayContainer, ticker, previewTokenId, liveOverrideConfig;
 
 export function isTokenPrescriptTarget(token) {
   const status = 'pm5e-prescript-target';
-  return Boolean(token?.document?.getFlag?.(ID, 'prescriptTarget') || token?.actor?.statuses?.has?.(status) ||
+  return Boolean((token?.document ?? token)?.getFlag?.(ID, 'prescriptTarget') || token?.actor?.statuses?.has?.(status) ||
     token?.actor?.effects?.some?.(entry => !entry.disabled && (entry.statuses?.has?.(status) || entry.flags?.[ID]?.prescriptTarget)));
 }
 

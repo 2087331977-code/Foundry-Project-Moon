@@ -24,8 +24,9 @@ async function fire(name,...args) {
 const gm = {id:'gm',active:true,isGM:true,targets:new Set()};
 globalThis.game = {user:gm, users:[gm],combat:{id:'test',round:1,turn:0},time:{worldTime:0},modules:new Map(),settings:{get:()=>({})}};
 globalThis.CONFIG = {statusEffects:[]};
-globalThis.ChatMessage = {getSpeaker:()=>({}),create:()=>{}};
 const rolls = [];
+const cards=[], missing=[], updates=[], saves=[];
+globalThis.ChatMessage = {getSpeaker:()=>({}),create:({content})=>cards.push(content)};
 globalThis.Roll = class {
   constructor(formula) { this.formula=formula; this.total=1; }
   async evaluate() { rolls.push(this.formula); return this; }
@@ -38,7 +39,11 @@ function makeToken(name,disposition=-1) {
     name,flags:{[ID]:{}},system:{attributes:{hp:{value:200,max:200},ac:{value:15}}},effects:[]
   };
   Object.assign(actor,{
-    statuses:new Set(),getFlag(ns,key){return this.flags[ns][key];},setFlag(ns,key,value){this.flags[ns][key]=value;},
+    statuses:new Set(),getFlag(ns,key){return this.flags[ns][key];},
+    async setFlag(ns,key,value){
+      this.flags[ns][key]=value;
+      updates.push(Promise.resolve().then(() => fire('updateActor',this,{flags:{[ns]:{[key]:value}}})));
+    },
     update(changes){for (const [path,value] of Object.entries(changes)) this.system.attributes.hp[path.split('.').at(-1)]=value;},
     createEmbeddedDocuments(_type,entries){
       for (const entry of entries) {
@@ -48,9 +53,16 @@ function makeToken(name,disposition=-1) {
         this.effects.push(entry);
       }
     },
-    deleteEmbeddedDocuments(_type,ids){this.effects=this.effects.filter(entry=>!ids.includes(entry.id));},
+    async deleteEmbeddedDocuments(_type,ids){
+      await new Promise(resolve => setTimeout(resolve,0));
+      for (const id of ids) if (!this.effects.some(entry => entry.id === id)) {
+        missing.push(id);
+        throw new Error('ActiveEffect "'+id+'" does not exist!');
+      }
+      this.effects=this.effects.filter(entry=>!ids.includes(entry.id));
+    },
     toggleStatusEffect(status,{active}){if (active) this.statuses.add(status); else this.statuses.delete(status);},
-    rollSavingThrow:async()=>({total:5})
+    rollSavingThrow:async ({ability,target})=>{saves.push([name,ability,target]);return {total:5};}
   });
   return {actor,name,id:name,visible:true,w:100,h:100,center:{x:20,y:30},document:{disposition,
     getFlag:(_ns,key)=>flags[key],setFlag:(_ns,key,value)=>{flags[key]=value;}}};
@@ -132,6 +144,43 @@ crit.attackRoll={dice:[{faces:20,total:19}]};
 await fire('midi-qol.AttackRollComplete',crit);
 assert.equal(crit.isCritical,true);
 const finish=code=>fire('midi-qol.RollComplete',workflow(code.startsWith('pmmoire')?loom:boss,code));
+const members = [troop,student,boss];
+const world = {...loom.actor,flags:structuredClone(loom.actor.flags)};
+for (const online of [false,true]) {
+  if (online) {
+    assert.equal(loom.actor.flags[ID].loomOffline,true);
+    world.flags[ID].loomOffline = undefined;
+  }
+  await fire('midi-qol.RollComplete',{...workflow(loom,'pmmoireloom00001'),actor:world});
+  await Promise.all(updates.splice(0));
+  assert.equal(isLoomOnline(),online);
+  assert.equal(world.flags[ID].loomOffline,!online);
+  assert.equal(loom.actor.flags[ID].loomOffline,!online);
+  assert.ok(cards.some(card => card.includes(online ? '织机运转已恢复' : '织机运转已中断')));
+  for (const member of members) {
+    assert.equal(member.actor.effects.filter(e => e.name === '织机运转·指令加持').length,Number(online));
+  }
+  assert.deepEqual(missing,[]);
+  const previous = loom.actor.effects.find(e => e.name === '丝幕退避');
+  await finish('pmmoireveil00001');
+  const veil = loom.actor.effects.find(e => e.name === '丝幕退避');
+  assert.notEqual(veil,previous);
+  assert.equal(veil.system.changes[0].key,'flags.midi-qol.grants.disadvantage.attack.all');
+  assert.deepEqual(veil.flags.dae.specialDuration,['isAttacked','turnStart']);
+  const rush = {...workflow(loom,'pmmoireroll00001'),targets:new Set()};
+  if (!online) assert.equal(await fire('midi-qol.preItemRoll',rush),false);
+  else {
+    await fire('midi-qol.RollComplete',rush);
+    assert.deepEqual(members.map(token => has(token,'加急重织')),[true,true,false]);
+  }
+}
+saves.length = 0;
+await fire('midi-qol.RollComplete',{...workflow(loom,'pmmoirelair00003'),targets:new Set(),failedSaves:new Set()});
+assert.deepEqual(saves,[['enemy','wis',16],['PC','wis',16]]);
+assert.ok(has(pc,'指令的印记'));
+assert.equal(pc.actor.effects.find(e => e.name === '指令的印记').duration.rounds,undefined);
+await fire('deleteCombat');
+assert.ok(!marked() && !has(pc,'指令的印记'));
 await finish('pmmoirelair00002');
 assert.ok(has(pc,'食指 · restrained'));
 await finish('pmmoirelair00003');

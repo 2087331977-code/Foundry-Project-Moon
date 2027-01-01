@@ -81,7 +81,7 @@ Hooks.once('init',()=>{
   });
   game.pmHomebrew = {
     openPrescriptMarkStudio, issueRandomPrescriptTarget, setPrescriptTargetToken, clearPrescriptTargets,
-    importAll, openImporter: openImportDialog, version: '1.3.0', openBodStudio, stopBoundaryOfDeathVfx,
+    importAll, openImporter: openImportDialog, version: '1.3.1', openBodStudio, stopBoundaryOfDeathVfx,
     rollBoundaryOfDeath: (...args) => game.pmHomebrew.automations?.get('shi-bod-roll')?.(...args),
     playBoundaryOfDeathVfx: (...args) => game.pmHomebrew.automations?.get('shi-bod-vfx')?.(...args)
   };

@@ -145,7 +145,7 @@ export async function importAll(mode=game.settings.get(ID,'importMode')) {
     const targetFolder = sub ? await folder(sub,'Actor',actorFolder) : actorFolder;
     await upsert(data,{collection:game.actors.contents,folderId:targetFolder.id});
   }
-  await game.settings.set(ID,'importedVersion',game.modules.get(ID)?.version ?? '1.3.0');
+  await game.settings.set(ID,'importedVersion',game.modules.get(ID)?.version ?? '1.3.1');
   ui.notifications.info(tr('complete',{items:features.length+equipment.length+subclasses.length,actors:actors.length}));
   if(missingSpells.length)ui.notifications.warn(`PM：${missingSpells.length} 个法术未在 dnd5e 合集中找到：${missingSpells.join('、')}`);
   return {items:features.length+equipment.length+subclasses.length,actors:actors.length,mode};

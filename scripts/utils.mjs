@@ -74,8 +74,8 @@ function modeToType(mode) {
 
 export async function effect(actor,label,changes,{seconds=0,rounds=0,transfer=false,origin,specialDuration=[],img='icons/svg/aura.svg',statuses=[],flags={}}={}) {
   if(!authority()||!actor) return;
-  const existing=actor.effects.find(e=>e.name===label && (!origin || e.origin===origin));
-  if(existing) await existing.delete();
+  const ids = actor.effects.filter(e => e.name === label && (!origin || e.origin === origin)).map(e => e.id);
+  await safeDeleteEffects(actor,ids);
   const data={
     name:label,
     img,
@@ -100,7 +100,30 @@ export async function effect(actor,label,changes,{seconds=0,rounds=0,transfer=fa
   };
   return actor.createEmbeddedDocuments('ActiveEffect',[data]);
 }
-export async function clearEffect(actor,label) { if(!authority()||!actor)return; const effects=actor.effects.filter(e=>e.name===label); if(effects.length) await actor.deleteEmbeddedDocuments('ActiveEffect',effects.map(e=>e.id)); }
+export async function safeDeleteEffects(actor, ids) {
+  if (!authority() || !actor) return;
+  const present = id => actor.effects.get ? actor.effects.get(id) : actor.effects.some(e => e.id === id);
+  const current = [...new Set((ids ?? []).filter(Boolean))].filter(present);
+  if (!current.length) return;
+  try {
+    await actor.deleteEmbeddedDocuments('ActiveEffect', current);
+  } catch (err) {
+    if (!/does not exist/i.test(String(err?.message ?? err))) throw err;
+    for (const id of current) {
+      if (!present(id)) continue;
+      try {
+        await actor.deleteEmbeddedDocuments('ActiveEffect', [id]);
+      } catch (retryError) {
+        if (!/does not exist/i.test(String(retryError?.message ?? retryError))) throw retryError;
+      }
+    }
+  }
+}
+
+export async function clearEffect(actor,label) {
+  if (!authority() || !actor) return;
+  await safeDeleteEffects(actor,actor.effects.filter(e => e.name === label).map(e => e.id));
+}
 export async function damage(targetOrActor, amount, type = 'none', sourceActor = null) {
   const targetActor = targetOrActor?.actor ?? targetOrActor?.document?.actor ?? targetOrActor;
   if (!authority() || !targetActor) return;
