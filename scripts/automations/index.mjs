@@ -13,10 +13,11 @@ import {registerTCorp} from './wizard-tcorp.mjs';
 
 import {registerFlameFist} from './item-flame-fist.mjs';
 import {registerShi} from './npc-shi.mjs';
+import {registerSpectrum,clearShinCobalt} from './npc-spectrum.mjs';
 import {registerIndex,setUnlockStage} from './npc-index.mjs';
 import {refreshPrescriptMarkOverlay} from '../vfx/index-mark-overlay.mjs';
 
-const registrations=[registerYou,registerWuma,registerThumb,registerMiddle,registerPaladin,registerRing,registerBloodfiend,registerMao,registerSea,registerTCorp,registerFlameFist,registerShi,registerIndex];
+const registrations=[registerYou,registerWuma,registerThumb,registerMiddle,registerPaladin,registerRing,registerBloodfiend,registerMao,registerSea,registerTCorp,registerFlameFist,registerShi,registerIndex,registerSpectrum];
 const lastTurnActors=new Map();
 export function registerAutomations() {
   if(game.system.id!=='dnd5e') return;
@@ -62,20 +63,22 @@ export function registerAutomations() {
     if(has(actor,'mao-speed')) await setFlag(actor,'maoInitBoostArmed',false);
     if(has(actor,'sea-pact')) { await setFlag(actor,'seaPactUsed',false); await setFlag(actor,'seaLinkedTarget',null); }
     if(has(actor,'sea-gaze')) await setFlag(actor,'seaLegendUsed',false);
+    if(has(actor,'spectrum-nikita-shin')) await clearShinCobalt(actor);
     if(long) {
       if(flag(actor,'indexSquad') === 'weaving-district') await setUnlockStage(actor,0);
       for(const name of ['youUndyingUsed','youDanceUsed','middleElderUsed','paladinEgoUsed','tcorpCollectionUsed','ringMasterUsed','seaEternalUsed','shiRelentlessUsed']) await setFlag(actor,name,false);
       await clearEffect(actor,'永远·等级暂降1级');
     }
   },'rest');
+  on('deleteCombat',combat=>{ lastTurnActors.delete(combat.id); });
   on('updateCombat',async(combat,changes)=>{
     if(!('turn' in changes || 'round' in changes)) return;
     const actor=combat.combatant?.actor; if(!actor)return;
     const marker=`${combat.id}:${combat.round}:${combat.turn}`;
     if(flag(actor,'pmTurnMarker')===marker)return;
-    const previousId=lastTurnActors.get(combat.id);
-    if(previousId) await Hooks.callAll('pm5e.turnEnd',game.actors.get(previousId),combat);
-    lastTurnActors.set(combat.id,actor.id);
+    const previousActor=lastTurnActors.get(combat.id);
+    if(previousActor) await Hooks.callAll('pm5e.turnEnd',previousActor,combat);
+    lastTurnActors.set(combat.id,actor);
     await setFlag(actor,'pmTurnMarker',marker);
     await Hooks.callAll('pm5e.turnStart',actor,combat);
   },'combat turn');

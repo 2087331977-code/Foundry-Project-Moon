@@ -5723,5 +5723,3190 @@
         "unlockStage": 0
       }
     }
+  },
+  {
+    "name": "尼基塔·布亚诺夫",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-portrait.png",
+    "prototypeToken": {
+      "name": "布亚诺夫",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 12,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 22,
+          "proficient": 1
+        },
+        "con": {
+          "value": 20,
+          "proficient": 1
+        },
+        "int": {
+          "value": 18,
+          "proficient": 1
+        },
+        "wis": {
+          "value": 20,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 16,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "prc": {
+          "value": 2
+        },
+        "ste": {
+          "value": 1
+        },
+        "ins": {
+          "value": 1
+        },
+        "inv": {
+          "value": 1
+        },
+        "acr": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 19,
+          "value": 19
+        },
+        "hp": {
+          "value": 247,
+          "max": 247,
+          "temp": 0,
+          "formula": "26d8+130"
+        },
+        "movement": {
+          "walk": 40,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft",
+          "darkvision": 120
+        }
+      },
+      "details": {
+        "cr": 17,
+        "alignment": "绝对中立",
+        "type": {
+          "value": "humanoid",
+          "subtype": "人类"
+        },
+        "biography": {
+          "value": "<p><strong>光谱事务所</strong> · 所长「钴蓝视界」 · 色彩收尾人</p>"
+        }
+      },
+      "resources": {
+        "legact": {
+          "value": 3,
+          "max": 3
+        },
+        "legres": {
+          "value": 3,
+          "max": 3
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ],
+          "custom": "都市通用语、事务所战术暗语"
+        },
+        "dr": {
+          "value": [
+            "radiant",
+            "force",
+            "bludgeoning",
+            "piercing",
+            "slashing"
+          ],
+          "bypasses": [
+            "mgc"
+          ]
+        },
+        "ci": {
+          "value": [
+            "blinded",
+            "frightened"
+          ]
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "逻辑工作室定制M700",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>远程武器攻击，命中 +13，射程 150/600 尺，单一目标。命中造成 <span style=\"color:#8B6761\">2d8 + 7 穿刺伤害</span>。</p>",
+            "chat": ""
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 3,
+            "units": "lb"
+          },
+          "price": {
+            "value": 0,
+            "denomination": "gp"
+          },
+          "equipped": true,
+          "proficient": 1,
+          "type": {
+            "value": "martialR",
+            "baseItem": ""
+          },
+          "properties": [
+            "mgc"
+          ],
+          "range": {
+            "value": 150,
+            "long": 600,
+            "units": "ft"
+          },
+          "damage": {
+            "base": {
+              "number": 2,
+              "denomination": 8,
+              "bonus": "",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          },
+          "activities": {
+            "pmSpectrum000001": {
+              "_id": "pmSpectrum000001",
+              "type": "attack",
+              "name": "逻辑工作室定制M700",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 150,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "ranged",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": []
+              }
+            }
+          },
+          "magicalBonus": 1
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-m700",
+            "automationId": "spectrum-nikita-m700"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-m700",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "螺旋弹",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>每日一次。远程武器攻击，命中 +13，射程 150/600 尺，单一目标。命中造成 <span style=\"color:#8B6761\">2d8 + 7 穿刺伤害</span>。标准射程内命中后可要求目标进行 DC 20 体质豁免失败则 1 小时内无法接受治疗或专注法术。每回合开始时可重掷，成功解除。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000002": {
+              "_id": "pmSpectrum000002",
+              "type": "attack",
+              "name": "螺旋弹",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 150,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "",
+                "bonus": "13",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": true,
+                "type": {
+                  "value": "ranged",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 8,
+                    "bonus": "7",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              }
+            },
+            "pmSpectrum000003": {
+              "_id": "pmSpectrum000003",
+              "type": "save",
+              "name": "螺旋弹（命中后豁免）",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 150,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "save": {
+                "ability": [
+                  "con"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "20"
+                }
+              },
+              "damage": {
+                "parts": [],
+                "onSave": "none"
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "lr",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-spiral",
+            "automationId": "spectrum-nikita-spiral"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-spiral",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "震撼弹",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>每日一次。远程武器攻击，命中 +13，射程 150/600 尺，单一目标。命中造成 <span style=\"color:#8B6761\">2d8 + 7 穿刺伤害</span>。标准射程内命中后可要求目标进行 DC 20 感知豁免失败则麻痹至尼基塔下回合结束。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000004": {
+              "_id": "pmSpectrum000004",
+              "type": "attack",
+              "name": "震撼弹",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 150,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "",
+                "bonus": "13",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": true,
+                "type": {
+                  "value": "ranged",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 8,
+                    "bonus": "7",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              }
+            },
+            "pmSpectrum000005": {
+              "_id": "pmSpectrum000005",
+              "type": "save",
+              "name": "震撼弹（命中后豁免）",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 150,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "save": {
+                "ability": [
+                  "wis"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "20"
+                }
+              },
+              "damage": {
+                "parts": [],
+                "onSave": "none"
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "lr",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-stun",
+            "automationId": "spectrum-nikita-stun"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-stun",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "龙息弹",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>每日一次。远程武器攻击，命中 +13，射程 150/600 尺，单一目标。命中造成 <span style=\"color:#8B6761\">2d8 + 7 穿刺伤害</span>。标准射程内命中后可要求目标进行 DC 20 敏捷豁免失败则点燃 1 小时。每回合开始受到 <span style=\"color:#EE5500\">3d6 火焰伤害</span>，攻击与豁免具有劣势。可用动作重掷豁免，成功扑灭。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000006": {
+              "_id": "pmSpectrum000006",
+              "type": "attack",
+              "name": "龙息弹",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 150,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "",
+                "bonus": "13",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": true,
+                "type": {
+                  "value": "ranged",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 8,
+                    "bonus": "7",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              }
+            },
+            "pmSpectrum000007": {
+              "_id": "pmSpectrum000007",
+              "type": "save",
+              "name": "龙息弹（命中后豁免）",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 150,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "save": {
+                "ability": [
+                  "dex"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "20"
+                }
+              },
+              "damage": {
+                "parts": [],
+                "onSave": "none"
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "lr",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-dragon",
+            "automationId": "spectrum-nikita-dragon"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-dragon",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "撤离式烟雾弹",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>原地留下半径 10 尺的重度遮蔽烟雾，至下回合开始或被风吹散。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000008": {
+              "_id": "pmSpectrum000008",
+              "type": "utility",
+              "name": "撤离式烟雾弹",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft",
+                  "type": "sphere",
+                  "size": "10"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature"
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-smoke",
+            "automationId": "spectrum-nikita-smoke"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-smoke",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "棱镜偏折",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>成为可见攻击的目标时，对此次攻击 AC +5。若失手，可命令一名可见且自愿的友军移动 30 尺并发动一次近战武器攻击。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000009": {
+              "_id": "pmSpectrum000009",
+              "type": "utility",
+              "name": "棱镜偏折",
+              "activation": {
+                "type": "reaction",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-deflect",
+            "automationId": "spectrum-nikita-deflect"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-deflect",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "心·钴蓝视野",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>每短休一次。回合结束时若特殊子弹剩余不超过一颗，可激活此能力。AC 和豁免 DC 各 +2，武器命中额外造成 <span style=\"color:#C04779\">3d6 力场伤害</span>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000010": {
+              "_id": "pmSpectrum000010",
+              "type": "utility",
+              "name": "心·钴蓝视野",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "sr",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-shin",
+            "automationId": "spectrum-nikita-shin"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-shin",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "战术拉扯",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>消耗 1 点传奇动作。移动至多 15 尺，不触发借机攻击。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000011": {
+              "_id": "pmSpectrum000011",
+              "type": "utility",
+              "name": "战术拉扯",
+              "activation": {
+                "type": "legendary",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "attribute",
+                    "target": "resources.legact.value",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-reposition",
+            "automationId": "spectrum-nikita-reposition"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-reposition",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "追击补射",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>消耗 1 点传奇动作。使用 M700 射击一次。远程武器攻击，命中 +13，射程 150/600 尺，单一目标。命中造成 <span style=\"color:#8B6761\">2d8 + 7 穿刺伤害</span>。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000012": {
+              "_id": "pmSpectrum000012",
+              "type": "attack",
+              "name": "追击补射",
+              "activation": {
+                "type": "legendary",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "attribute",
+                    "target": "resources.legact.value",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 150,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "",
+                "bonus": "13",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": true,
+                "type": {
+                  "value": "ranged",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 8,
+                    "bonus": "7",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-followup",
+            "automationId": "spectrum-nikita-followup"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-followup",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "火力压制",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>消耗 3 点传奇动作。扫射可见的半径 10 尺球形区域，DC 20 敏捷豁免失败者受到 <span style=\"color:#8B6761\">5d8 穿刺伤害</span>，并向远离球心的方向被推开 10 尺。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000013": {
+              "_id": "pmSpectrum000013",
+              "type": "save",
+              "name": "火力压制",
+              "activation": {
+                "type": "legendary",
+                "value": 3,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "attribute",
+                    "target": "resources.legact.value",
+                    "value": "3"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 600,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft",
+                  "type": "sphere",
+                  "size": "10"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature"
+                }
+              },
+              "save": {
+                "ability": [
+                  "dex"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "20"
+                }
+              },
+              "damage": {
+                "parts": [
+                  {
+                    "number": 5,
+                    "denomination": 8,
+                    "bonus": "",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ],
+                "onSave": "none"
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-suppress",
+            "automationId": "spectrum-nikita-suppress"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-suppress",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "多重攻击",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>使用逻辑工作室定制M700 发动两次远程武器攻击，再进行一次瞄准射击。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-multiattack",
+            "automationId": "spectrum-nikita-multiattack"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-multiattack",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "射击作训",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>远程武器攻击不因 5 尺内有敌人而具有劣势。远程攻击无视半身与四分之三掩蔽，最大射程内不受远距离劣势。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-drill",
+            "automationId": "spectrum-nikita-drill"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-drill",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "光学折射弹道",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>目标在巴兰尼科夫 15 尺内或已被安东骇入时，可折射弹道，正常攻击射程内墙后或全身掩蔽的目标。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-refraction",
+            "automationId": "spectrum-nikita-refraction"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-refraction",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "钴蓝视野",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>可见友军可以借机攻击时，尼基塔可代其攻击，消耗该友军的反应。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-horizon",
+            "automationId": "spectrum-nikita-horizon"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-horizon",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "反射闪避",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>对敏捷豁免成功可减半的伤害，成功时免伤，失败时伤害减半。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-evasion",
+            "automationId": "spectrum-nikita-evasion"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-evasion",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "传奇抗性",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/nikita-token.png",
+        "system": {
+          "description": {
+            "value": "<p>每日三次。豁免失败时可改为成功。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000014": {
+              "_id": "pmSpectrum000014",
+              "type": "utility",
+              "name": "传奇抗性",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          },
+          "uses": {
+            "max": "3",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "lr",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-nikita-legres",
+            "automationId": "spectrum-nikita-legres"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-nikita-legres",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "spectrum-nikita",
+        "subfolder": "光谱事务所",
+        "spectrumSquad": "spectrum-office",
+        "spectrumRole": "nikita"
+      }
+    }
+  },
+  {
+    "name": "维亚切斯拉夫·巴兰尼科夫",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/spectrum/balannikov-portrait.png",
+    "prototypeToken": {
+      "name": "巴兰尼科夫",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/spectrum/balannikov-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 20,
+          "proficient": 1
+        },
+        "dex": {
+          "value": 14,
+          "proficient": 0
+        },
+        "con": {
+          "value": 20,
+          "proficient": 1
+        },
+        "int": {
+          "value": 12,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 16,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 14,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "ath": {
+          "value": 2
+        },
+        "itm": {
+          "value": 1
+        },
+        "prc": {
+          "value": 1
+        },
+        "ins": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 20,
+          "value": 20
+        },
+        "hp": {
+          "value": 210,
+          "max": 210,
+          "temp": 0,
+          "formula": "20d10+100"
+        },
+        "movement": {
+          "walk": 35,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft"
+        }
+      },
+      "details": {
+        "cr": 13,
+        "alignment": "守序中立",
+        "type": {
+          "value": "humanoid",
+          "subtype": "人类"
+        },
+        "biography": {
+          "value": "<p><strong>光谱事务所</strong> · 副所长「赤锚」 · 1阶收尾人</p>"
+        }
+      },
+      "resources": {},
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ],
+          "custom": "都市通用语、事务所战术暗语"
+        },
+        "dr": {
+          "value": [
+            "fire",
+            "bludgeoning",
+            "piercing",
+            "slashing"
+          ],
+          "bypasses": [
+            "mgc"
+          ]
+        },
+        "ci": {
+          "value": [
+            "frightened"
+          ]
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "赤锚重戟",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>近战武器攻击，命中 +10，触及 10 尺。命中造成 <span style=\"color:#58586F\">2d10 + 5 挥砍或穿刺伤害</span>外加 <span style=\"color:#EE5500\">2d6 火焰伤害</span>。可要求目标进行 DC 18 力量豁免，失败则击退 10 尺或倒地。</p>",
+            "chat": ""
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 3,
+            "units": "lb"
+          },
+          "price": {
+            "value": 0,
+            "denomination": "gp"
+          },
+          "equipped": true,
+          "proficient": 1,
+          "type": {
+            "value": "martialM",
+            "baseItem": ""
+          },
+          "properties": [
+            "hvy",
+            "mgc",
+            "rch",
+            "two"
+          ],
+          "range": {
+            "value": 10,
+            "long": null,
+            "units": "ft",
+            "reach": 10
+          },
+          "damage": {
+            "base": {
+              "number": 2,
+              "denomination": 10,
+              "bonus": "",
+              "types": [
+                "slashing",
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          },
+          "activities": {
+            "pmSpectrum000015": {
+              "_id": "pmSpectrum000015",
+              "type": "attack",
+              "name": "赤锚重戟",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 10,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "str",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 6,
+                    "bonus": "",
+                    "types": [
+                      "fire"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ]
+              }
+            },
+            "pmSpectrum000016": {
+              "_id": "pmSpectrum000016",
+              "type": "save",
+              "name": "赤锚重戟（命中后豁免）",
+              "activation": {
+                "type": "special",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 10,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "save": {
+                "ability": [
+                  "str"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "18"
+                }
+              },
+              "damage": {
+                "parts": [],
+                "onSave": "none"
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-balannikov-halberd",
+            "automationId": "spectrum-balannikov-halberd"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-balannikov-halberd",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "赤铁震荡波",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/balannikov-token.png",
+        "system": {
+          "description": {
+            "value": "<p>充能 5–6。获得 15 点临时生命值。周围 15 尺内的敌人进行 DC 18 力量豁免，失败受到 <span style=\"color:#C04779\">3d8 力场伤害</span>和 <span style=\"color:#EE5500\">3d8 火焰伤害</span>，倒地且直到巴兰尼科夫下回合开始前攻击其他目标具有劣势。成功仅受一半伤害。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000017": {
+              "_id": "pmSpectrum000017",
+              "type": "save",
+              "name": "赤铁震荡波",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft",
+                  "type": "sphere",
+                  "size": "15"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature"
+                }
+              },
+              "save": {
+                "ability": [
+                  "str"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "18"
+                }
+              },
+              "damage": {
+                "parts": [
+                  {
+                    "number": 3,
+                    "denomination": 8,
+                    "bonus": "",
+                    "types": [
+                      "force"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  },
+                  {
+                    "number": 3,
+                    "denomination": 8,
+                    "bonus": "",
+                    "types": [
+                      "fire"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ],
+                "onSave": "half"
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "recharge",
+                "formula": "5",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-balannikov-shockwave",
+            "automationId": "spectrum-balannikov-shockwave"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-balannikov-shockwave",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "多重攻击",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/balannikov-token.png",
+        "system": {
+          "description": {
+            "value": "<p>使用赤锚重戟发动两次攻击。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-balannikov-multiattack",
+            "automationId": "spectrum-balannikov-multiattack"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-balannikov-multiattack",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "钢铁防线",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/balannikov-token.png",
+        "system": {
+          "description": {
+            "value": "<p>近战触及 10 尺。借机攻击命中时，目标本回合剩余速度降为 0。除非失能，否则免疫倒地。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-balannikov-line",
+            "automationId": "spectrum-balannikov-line"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-balannikov-line",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "压迫感",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/balannikov-token.png",
+        "system": {
+          "description": {
+            "value": "<p>近战武器命中的目标直到巴兰尼科夫下回合开始前，攻击其他目标具有劣势。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-balannikov-pressure",
+            "automationId": "spectrum-balannikov-pressure"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-balannikov-pressure",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "战斗掩体",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/balannikov-token.png",
+        "system": {
+          "description": {
+            "value": "<p>5 尺内的安东或尼基塔获得半身掩蔽（AC 与敏捷豁免 +2）。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-balannikov-cover",
+            "automationId": "spectrum-balannikov-cover"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-balannikov-cover",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "spectrum-balannikov",
+        "subfolder": "光谱事务所",
+        "spectrumSquad": "spectrum-office",
+        "spectrumRole": "balannikov"
+      }
+    }
+  },
+  {
+    "name": "安东·尤丁采夫",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/spectrum/anton-portrait.png",
+    "prototypeToken": {
+      "name": "尤丁采夫",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 1,
+      "height": 1,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/spectrum/anton-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 11,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 20,
+          "proficient": 1
+        },
+        "con": {
+          "value": 16,
+          "proficient": 0
+        },
+        "int": {
+          "value": 20,
+          "proficient": 1
+        },
+        "wis": {
+          "value": 18,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 16,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "ste": {
+          "value": 2
+        },
+        "inv": {
+          "value": 2
+        },
+        "prc": {
+          "value": 2
+        },
+        "slt": {
+          "value": 1
+        },
+        "dec": {
+          "value": 1
+        },
+        "acr": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 18,
+          "value": 18
+        },
+        "hp": {
+          "value": 165,
+          "max": 165,
+          "temp": 0,
+          "formula": "22d8+66"
+        },
+        "movement": {
+          "walk": 45,
+          "climb": 45,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft",
+          "darkvision": 60,
+          "truesight": 30
+        }
+      },
+      "details": {
+        "cr": 13,
+        "alignment": "混乱中立",
+        "type": {
+          "value": "humanoid",
+          "subtype": "人类"
+        },
+        "biography": {
+          "value": "<p><strong>光谱事务所</strong> · 情报官「翠频」 · 1阶收尾人</p>"
+        }
+      },
+      "resources": {},
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ],
+          "custom": "都市通用语、事务所战术暗语、主流翼与帮派加密频段"
+        },
+        "dr": {
+          "value": [
+            "psychic",
+            "poison"
+          ]
+        },
+        "ci": {
+          "value": [
+            "charmed"
+          ]
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "翡翠飞刀",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>远程武器攻击，命中 +10，射程 60/120 尺。命中造成 <span style=\"color:#8B6761\">3d6 + 5 穿刺伤害</span>，目标本次维持专注的体质豁免具有劣势。</p>",
+            "chat": ""
+          },
+          "quantity": 1,
+          "weight": {
+            "value": 3,
+            "units": "lb"
+          },
+          "price": {
+            "value": 0,
+            "denomination": "gp"
+          },
+          "equipped": true,
+          "proficient": 1,
+          "type": {
+            "value": "simpleR",
+            "baseItem": ""
+          },
+          "properties": [
+            "fin",
+            "mgc",
+            "thr"
+          ],
+          "range": {
+            "value": 60,
+            "long": 120,
+            "units": "ft"
+          },
+          "damage": {
+            "base": {
+              "number": 3,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "piercing"
+              ],
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "scaling": {
+                "mode": "",
+                "number": null,
+                "formula": ""
+              }
+            }
+          },
+          "activities": {
+            "pmSpectrum000018": {
+              "_id": "pmSpectrum000018",
+              "type": "attack",
+              "name": "翡翠飞刀",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 60,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              },
+              "attack": {
+                "ability": "dex",
+                "bonus": "",
+                "critical": {
+                  "threshold": null
+                },
+                "flat": false,
+                "type": {
+                  "value": "ranged",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "critical": {
+                  "bonus": ""
+                },
+                "includeBase": true,
+                "parts": []
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-anton-knife",
+            "automationId": "spectrum-anton-knife"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-anton-knife",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "频段干扰",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/anton-token.png",
+        "system": {
+          "description": {
+            "value": "<p>充能 4–6。向 60 尺内一点投掷干扰器，半径 15 尺内的敌人进行 DC 18 智力豁免。失败受到 <span style=\"color:#9956BB\">4d8 心灵伤害</span>，并信号断联至安东下回合开始，无法反应或成为依赖视觉或听觉的友方增益或治疗法术的目标（自身施法除外）。成功仅受一半伤害。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000019": {
+              "_id": "pmSpectrum000019",
+              "type": "save",
+              "name": "频段干扰",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [
+                  {
+                    "type": "itemUses",
+                    "target": "",
+                    "value": "1"
+                  }
+                ],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 60,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft",
+                  "type": "sphere",
+                  "size": "15"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature"
+                }
+              },
+              "save": {
+                "ability": [
+                  "int"
+                ],
+                "dc": {
+                  "calculation": "",
+                  "formula": "18"
+                }
+              },
+              "damage": {
+                "parts": [
+                  {
+                    "number": 4,
+                    "denomination": 8,
+                    "bonus": "",
+                    "types": [
+                      "psychic"
+                    ],
+                    "custom": {
+                      "enabled": false,
+                      "formula": ""
+                    },
+                    "scaling": {
+                      "mode": "",
+                      "number": null,
+                      "formula": ""
+                    }
+                  }
+                ],
+                "onSave": "half"
+              }
+            }
+          },
+          "uses": {
+            "max": "1",
+            "spent": 0,
+            "recovery": [
+              {
+                "period": "recharge",
+                "formula": "4",
+                "type": "recoverAll"
+              }
+            ]
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-anton-jam",
+            "automationId": "spectrum-anton-jam"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-anton-jam",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "骇入",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/anton-token.png",
+        "system": {
+          "description": {
+            "value": "<p>以黑客工具（奥术）检定对抗被动察觉，骇入 600 尺内或无人机 100 尺内的联网设备。成功标记位置，直到主动解除或离开范围。失败可再检定反追踪，成功则不暴露。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000020": {
+              "_id": "pmSpectrum000020",
+              "type": "utility",
+              "name": "骇入",
+              "activation": {
+                "type": "action",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "value": 600,
+                "units": "ft",
+                "override": true
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": "creature",
+                  "count": "1"
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-anton-hack",
+            "automationId": "spectrum-anton-hack"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-anton-hack",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "灵巧行动",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/anton-token.png",
+        "system": {
+          "description": {
+            "value": "<p>以附赠动作疾走、撤离或躲藏。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {
+            "pmSpectrum000021": {
+              "_id": "pmSpectrum000021",
+              "type": "utility",
+              "name": "灵巧行动",
+              "activation": {
+                "type": "bonus",
+                "value": 1,
+                "condition": "",
+                "override": false
+              },
+              "consumption": {
+                "targets": [],
+                "scaling": {
+                  "allowed": false,
+                  "max": ""
+                }
+              },
+              "description": {
+                "chatFlavor": ""
+              },
+              "duration": {
+                "units": "inst",
+                "value": "",
+                "concentration": false,
+                "override": false
+              },
+              "effects": [],
+              "range": {
+                "units": "self",
+                "override": false
+              },
+              "target": {
+                "template": {
+                  "contiguous": false,
+                  "units": "ft"
+                },
+                "affects": {
+                  "choice": false,
+                  "type": ""
+                }
+              }
+            }
+          }
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-anton-cunning",
+            "automationId": "spectrum-anton-cunning"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-anton-cunning",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "光学迷彩",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/anton-token.png",
+        "system": {
+          "description": {
+            "value": "<p>轻度遮蔽、阴影或掩体旁即可躲藏。躲藏时常规感官及视觉探测法术的察觉检定具有劣势。先攻及首轮攻击尚未行动的目标具有优势。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-anton-camo",
+            "automationId": "spectrum-anton-camo"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-anton-camo",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "快速破解",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/anton-token.png",
+        "system": {
+          "description": {
+            "value": "<p>携带已骇入设备的生物进入事务所成员触及范围时，该成员可对其借机攻击。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-anton-breach",
+            "automationId": "spectrum-anton-breach"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-anton-breach",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "快速撤退",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/anton-token.png",
+        "system": {
+          "description": {
+            "value": "<p>除非倒地，否则不会成为借机攻击的目标。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-anton-retreat",
+            "automationId": "spectrum-anton-retreat"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-anton-retreat",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "骇入无人机",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/anton-token.png",
+        "system": {
+          "description": {
+            "value": "<p>拥有一架等同寻获魔宠所召猫头鹰的无人机，其周围 100 尺视为骇入范围。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-anton-drone-trait",
+            "automationId": "spectrum-anton-drone-trait"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-anton-drone-trait",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "spectrum-anton",
+        "subfolder": "光谱事务所",
+        "spectrumSquad": "spectrum-office",
+        "spectrumRole": "anton"
+      }
+    }
+  },
+  {
+    "name": "骇入无人机",
+    "type": "npc",
+    "img": "modules/pm-homebrew-5e/assets/actors/spectrum/drone-token.png",
+    "prototypeToken": {
+      "name": "骇入无人机",
+      "actorLink": false,
+      "disposition": 0,
+      "width": 0.5,
+      "height": 0.5,
+      "texture": {
+        "src": "modules/pm-homebrew-5e/assets/actors/spectrum/drone-token.png"
+      }
+    },
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 3,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 13,
+          "proficient": 0
+        },
+        "con": {
+          "value": 8,
+          "proficient": 0
+        },
+        "int": {
+          "value": 2,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 12,
+          "proficient": 0
+        },
+        "cha": {
+          "value": 7,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "prc": {
+          "value": 1
+        },
+        "ste": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "ac": {
+          "calc": "flat",
+          "flat": 11,
+          "value": 11
+        },
+        "hp": {
+          "value": 1,
+          "max": 1,
+          "temp": 0,
+          "formula": "1d4-1"
+        },
+        "movement": {
+          "walk": 5,
+          "fly": 60,
+          "units": "ft"
+        },
+        "senses": {
+          "units": "ft",
+          "darkvision": 120
+        }
+      },
+      "details": {
+        "cr": 0,
+        "alignment": "无阵营",
+        "type": {
+          "value": "construct",
+          "subtype": ""
+        },
+        "biography": {
+          "value": "<p><strong>光谱事务所</strong> · 微型构装体 · 骇入中继</p>"
+        }
+      },
+      "resources": {},
+      "traits": {
+        "size": "tiny",
+        "languages": {
+          "value": [],
+          "custom": ""
+        }
+      }
+    },
+    "items": [
+      {
+        "name": "飞掠",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/drone-token.png",
+        "system": {
+          "description": {
+            "value": "<p>飞离敌人触及范围时不触发借机攻击。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-drone-flyby",
+            "automationId": "spectrum-drone-flyby"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-drone-flyby",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "敏锐听觉与视觉",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/drone-token.png",
+        "system": {
+          "description": {
+            "value": "<p>依靠听觉或视觉进行的察觉检定具有优势。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-drone-keen",
+            "automationId": "spectrum-drone-keen"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-drone-keen",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      },
+      {
+        "name": "骇入中继",
+        "type": "feat",
+        "img": "modules/pm-homebrew-5e/assets/actors/spectrum/drone-token.png",
+        "system": {
+          "description": {
+            "value": "<p>无人机周围 100 尺内视为安东的骇入范围。</p>",
+            "chat": ""
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "properties": [],
+          "requirements": "",
+          "activities": {}
+        },
+        "effects": [],
+        "flags": {
+          "pm-homebrew-5e": {
+            "key": "spectrum-drone-relay",
+            "automationId": "spectrum-drone-relay"
+          },
+          "chris-premades": {
+            "info": {
+              "identifier": "spectrum-drone-relay",
+              "version": "1.4.0"
+            }
+          },
+          "midi-qol": {
+            "onUseMacroName": ""
+          }
+        }
+      }
+    ],
+    "effects": [],
+    "flags": {
+      "pm-homebrew-5e": {
+        "key": "spectrum-drone",
+        "subfolder": "光谱事务所",
+        "spectrumSquad": "spectrum-office",
+        "spectrumRole": "drone"
+      }
+    }
   }
 ]

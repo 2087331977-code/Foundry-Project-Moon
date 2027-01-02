@@ -171,8 +171,31 @@ def validate():
     ring_js=(ROOT/'scripts/automations/rogue-ring.mjs').read_text(encoding='utf-8')
     for obsolete in ('macro.CE','acid,bludgeoning',"includes?.('armor')","includes('armor')",'actorData'):
         check(obsolete not in ring_js,'obsolete Ring automation: '+obsolete)
-    check(len(actors)==8,'eight actors required')
-    check(manifest['version']=='1.3.1','Index release')
+    check(len(actors)==12,'twelve actors required')
+    check(manifest['version']=='1.4.0','Spectrum release')
+    spectrum_specs={
+        'spectrum-nikita': (17,19,247,16), 'spectrum-balannikov': (13,20,210,6),
+        'spectrum-anton': (13,18,165,8), 'spectrum-drone': (0,11,1,3),
+    }
+    for key,(cr,ac,hp,count) in spectrum_specs.items():
+        npc=next(a for a in actors if a['flags'][ID]['key']==key)
+        meta=npc['flags'][ID]
+        role=key.removeprefix('spectrum-')
+        check(meta['subfolder']=='光谱事务所' and meta['spectrumSquad']=='spectrum-office'
+              and meta['spectrumRole']==role,key+' flags')
+        attrs=npc['system']['attributes']
+        check(npc['system']['details']['cr']==cr and attrs['ac']['flat']==ac,key+' CR/AC')
+        check(attrs['hp']['value']==attrs['hp']['max']==hp,key+' HP')
+        base=f'assets/actors/spectrum/{role}-'
+        for url,kind in [(npc['img'],'token' if role=='drone' else 'portrait'),
+                         (npc['prototypeToken']['texture']['src'],'token')]:
+            path=ROOT/(base+kind+'.png')
+            check(url==f'modules/{ID}/{base}{kind}.png' and path.is_file() and path.stat().st_size>0,url)
+        keys={i['flags'][ID]['key'] for i in npc['items']}
+        check(len(keys)==len(npc['items'])==count and all(k.startswith(key+'-') for k in keys),key+' items')
+        for item in npc['items']:
+            for aid,act in item['system']['activities'].items():
+                check(len(aid)==16 and aid==act['_id'],key+' activity ID')
     index_specs={
         'index-moirai': (0.5,12,27,8), 'index-proselyte': (6,16,112,3),
         'index-apprentice-proxy': (10,18,165,3), 'index-mordecai': (16,20,255,12),
@@ -252,7 +275,7 @@ def validate():
             if it['type']=='weapon' or it['name'] in {'疾风飞剑','生死界限','灵巧步伐','直觉闪避','暗杀步伐','绝命急斩','传奇抗性','闪击战术','飞剑突进','残影卸力','极意之剑','血怒突进','愤怒回斩'}:
                 check(it['system'].get('activities'),f"missing activities on {key}/{it['name']}")
     modules=list((ROOT/'scripts').rglob('*.mjs'))
-    check(len(modules)==24,'expected module count')
+    check(len(modules)==25,'expected module count')
     for file in ('templates/shi-bod-studio.hbs', 'scripts/vfx/shi-bod-config.mjs',
                  'scripts/vfx/shi-bod-sfx.mjs', 'scripts/ui/shi-bod-studio.mjs'):
         check((ROOT/file).is_file(),f'missing {file}')

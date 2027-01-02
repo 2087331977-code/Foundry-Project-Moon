@@ -72,7 +72,7 @@ function modeToType(mode) {
   return MODE_MAP[Number(mode)] ?? 'add';
 }
 
-export async function effect(actor,label,changes,{seconds=0,rounds=0,transfer=false,origin,specialDuration=[],img='icons/svg/aura.svg',statuses=[],flags={}}={}) {
+export async function effect(actor,label,changes,{seconds=0,rounds=0,turns=0,transfer=false,origin,specialDuration=[],img='icons/svg/aura.svg',statuses=[],flags={}}={}) {
   if(!authority()||!actor) return;
   const ids = actor.effects.filter(e => e.name === label && (!origin || e.origin === origin)).map(e => e.id);
   await safeDeleteEffects(actor,ids);
@@ -90,6 +90,7 @@ export async function effect(actor,label,changes,{seconds=0,rounds=0,transfer=fa
       startTime:game.time.worldTime,
       seconds:seconds||undefined,
       rounds:rounds||undefined,
+      ...(turns ? {turns} : {}),
       startRound:game.combat?.round,
       startTurn:game.combat?.turn
     },
