@@ -108,8 +108,12 @@ function resolve(subclass,refs) {
     adv.value ??= {};
     if(adv.type==='ItemGrant') {
       adv.configuration.items=(adv.configuration.items??[]).filter(entry=>!refs.get(entry.flags?.[ID]?.featureKey)?.getFlag?.(ID,'referenceOnly'));
-      for(const entry of adv.configuration.items) {
+    }
+    if(adv.type==='ItemGrant' || adv.type==='ItemChoice') {
+      const choice = adv.type==='ItemChoice';
+      for(const entry of choice ? adv.configuration.pool ?? [] : adv.configuration.items) {
         const featureKey=entry.flags?.[ID]?.featureKey;
+        if(choice && !featureKey) continue;
         const doc=refs.get(featureKey);
         if(!doc?.uuid) throw new Error(`Unresolved advancement: ${featureKey}`);
         entry.uuid=doc.uuid;

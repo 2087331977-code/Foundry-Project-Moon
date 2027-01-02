@@ -879,6 +879,72 @@
           },
           "_id": "pm5eadv000000032",
           "value": {}
+        },
+        {
+          "_id": "pm5eadv000000033",
+          "type": "Trait",
+          "level": 3,
+          "title": "艺术训练",
+          "configuration": {
+            "allowReplacements": false,
+            "choices": [],
+            "grants": [
+              "tool:art:painter",
+              "tool:art:mason"
+            ],
+            "mode": "default"
+          },
+          "value": {}
+        },
+        {
+          "_id": "pm5eadv000000034",
+          "type": "ItemChoice",
+          "title": "作品取名 · 艺术传承",
+          "hint": "选择你的环指艺术传承（点彩派 / 野兽派 / 人体派）。",
+          "configuration": {
+            "allowDrops": false,
+            "choices": {
+              "3": {
+                "count": 1,
+                "replacement": false
+              }
+            },
+            "pool": [
+              {
+                "uuid": "",
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "ring-pointillism"
+                  }
+                }
+              },
+              {
+                "uuid": "",
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "ring-fauvism"
+                  }
+                }
+              },
+              {
+                "uuid": "",
+                "flags": {
+                  "pm-homebrew-5e": {
+                    "featureKey": "ring-body"
+                  }
+                }
+              }
+            ],
+            "restriction": {
+              "level": "",
+              "list": [],
+              "subtype": "",
+              "type": "feat"
+            },
+            "spell": null,
+            "type": "feat"
+          },
+          "value": {}
         }
       ],
       "source": {

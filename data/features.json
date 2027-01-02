@@ -1321,7 +1321,12 @@
         "max": "",
         "per": ""
       },
-      "requirements": "环指 3"
+      "requirements": "环指 3",
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "activities": {}
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -1370,7 +1375,63 @@
         "max": "",
         "per": ""
       },
-      "requirements": "环指 3"
+      "requirements": "环指 3",
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "activities": {
+        "pmringpathpick00": {
+          "_id": "pmringpathpick00",
+          "type": "utility",
+          "name": "选择/切换艺术传承",
+          "activation": {
+            "type": "special",
+            "value": 1,
+            "condition": "",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": null,
+            "units": "self",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "",
+              "type": "self"
+            }
+          },
+          "roll": {
+            "formula": "",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          }
+        }
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -1419,7 +1480,63 @@
         "max": "",
         "per": ""
       },
-      "requirements": "环指 9"
+      "requirements": "环指 9",
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "activities": {
+        "pmringbodydisp00": {
+          "_id": "pmringbodydisp00",
+          "type": "utility",
+          "name": "人体派·展示艺术作品",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "condition": "",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": null,
+            "units": "self",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "",
+              "type": "self"
+            }
+          },
+          "roll": {
+            "formula": "",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          }
+        }
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -1468,7 +1585,113 @@
         "max": "",
         "per": ""
       },
-      "requirements": "环指 13"
+      "requirements": "环指 13",
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "activities": {
+        "pmringbodydoff00": {
+          "_id": "pmringbodydoff00",
+          "type": "utility",
+          "name": "人体派·解放肉体（脱甲）",
+          "activation": {
+            "type": "bonus",
+            "value": 1,
+            "condition": "",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": null,
+            "units": "self",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "",
+              "type": "self"
+            }
+          },
+          "roll": {
+            "formula": "",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          }
+        },
+        "pmringbodydon000": {
+          "_id": "pmringbodydon000",
+          "type": "utility",
+          "name": "人体派·重新着甲（穿甲）",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "condition": "",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": null,
+            "units": "self",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "",
+              "type": "self"
+            }
+          },
+          "roll": {
+            "formula": "",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          }
+        }
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -1517,7 +1740,63 @@
         "max": "",
         "per": ""
       },
-      "requirements": "环指 17"
+      "requirements": "环指 17",
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "activities": {
+        "pmringbeastroar0": {
+          "_id": "pmringbeastroar0",
+          "type": "utility",
+          "name": "野兽派·野兽战吼",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "condition": "",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": null,
+            "units": "self",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "",
+              "type": "self"
+            }
+          },
+          "roll": {
+            "formula": "",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          }
+        }
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -2670,7 +2949,12 @@
         "max": "",
         "per": ""
       },
-      "requirements": "环指 3"
+      "requirements": "环指 3",
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "activities": {}
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -2720,7 +3004,12 @@
         "max": "",
         "per": ""
       },
-      "requirements": "环指 3"
+      "requirements": "环指 3",
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "activities": {}
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -2770,7 +3059,63 @@
         "max": "",
         "per": ""
       },
-      "requirements": "环指 3"
+      "requirements": "环指 3",
+      "type": {
+        "value": "class",
+        "subtype": "subclass"
+      },
+      "activities": {
+        "pmringbodybind00": {
+          "_id": "pmringbodybind00",
+          "type": "utility",
+          "name": "绑定人体派武器原型",
+          "activation": {
+            "type": "special",
+            "value": 1,
+            "condition": "",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": null,
+            "units": "self",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "",
+              "type": "self"
+            }
+          },
+          "roll": {
+            "formula": "",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          }
+        }
+      }
     },
     "flags": {
       "pm-homebrew-5e": {

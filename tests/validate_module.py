@@ -78,6 +78,22 @@ def validate():
         check(sys['classIdentifier']==EXPECTED[ident][0],f'{ident} class')
         check(sys['description']['value'].startswith('<p>'),f'{ident} description')
         grants=[a for a in sys['advancement'] if a['type']=='ItemGrant']
+        choices=[a['configuration'] for a in sys['advancement'] if a['type']=='ItemChoice']
+        for config in choices:
+            check(isinstance(config.get('choices'),dict) and config['choices'],f'{ident} empty choices')
+            check(isinstance(config.get('pool'),list) and config['pool'],f'{ident} empty pool')
+            for entry in config['pool']:
+                key=entry['flags'][ID]['featureKey']
+                check(key in feature_keys,f'{ident} missing choice {key}')
+                feat=next(f for f in features if f['flags'][ID]['key']==key)
+                check(feat['flags'][ID]['subclass']==ident,f'{key} wrong choice subclass')
+        if ident=='ring':
+            check(any(a['type']=='Trait' and a['level']==3 and
+                      {'tool:art:painter','tool:art:mason'}<=set(a['configuration']['grants'])
+                      for a in sys['advancement']),'Ring tool proficiencies')
+            check(any(c['choices'].get('3')=={'count':1,'replacement':False} and len(c['pool'])==3 and
+                      {e['flags'][ID]['featureKey'] for e in c['pool']}==
+                      {'ring-pointillism','ring-fauvism','ring-body'} for c in choices),'Ring path choice')
         check({a['level'] for a in grants}==EXPECTED[ident][1],f'{ident} grant levels')
         for scale in (a for a in sys['advancement'] if a['type']=='ScaleValue'):
             kind=scale['configuration']['type']
@@ -138,6 +154,23 @@ def validate():
     check(any(x['flags'][ID]['key']=='hardblood-template' for x in items),'hardblood template')
     check(any(x['flags'][ID]['key']=='flame-fist-gauntlets' for x in items),'flame fist gauntlets')
     check(any(x['flags'][ID]['key']=='flame-fist-fuel' for x in items),'flame fist fuel')
+    ring_feats=[f for f in features if f['flags'][ID].get('subclass')=='ring']
+    check(len(ring_feats)==8 and all(f['system'].get('type')=={'value':'class','subtype':'subclass'}
+                                    for f in ring_feats),'Ring subclass features')
+    for key,count,props,die in [('ring-brush',2,{'fin','mgc','rch'},10),('ring-claw',3,{'fin','mgc'},8)]:
+        weapon=next(i for i in items if i['flags'][ID]['key']==key)
+        system=weapon['system']
+        check(weapon['type']=='weapon' and set(system['properties'])==props,key+' properties')
+        check(system['damage']['base']['denomination']==die,key+' damage')
+        attacks=system.get('activities',{})
+        check(len(attacks)==count and all(len(k)==16 and a['_id']==k and a['type']=='attack' and
+              a['damage']['includeBase'] for k,a in attacks.items()),key+' attacks')
+    utilities=[(k,a) for f in ring_feats for k,a in f['system']['activities'].items()]
+    check(len(utilities)==6 and all(len(k)==16 and a['_id']==k and a['type']=='utility'
+                                   for k,a in utilities),'Ring utility activities')
+    ring_js=(ROOT/'scripts/automations/rogue-ring.mjs').read_text(encoding='utf-8')
+    for obsolete in ('macro.CE','acid,bludgeoning',"includes?.('armor')","includes('armor')",'actorData'):
+        check(obsolete not in ring_js,'obsolete Ring automation: '+obsolete)
     check(len(actors)==8,'eight actors required')
     check(manifest['version']=='1.3.1','Index release')
     index_specs={

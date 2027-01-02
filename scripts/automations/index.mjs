@@ -5,7 +5,7 @@ import {registerWuma} from './barbarian-wuma.mjs';
 import {registerThumb} from './fighter-thumb.mjs';
 import {registerMiddle} from './monk-middle.mjs';
 import {registerPaladin} from './paladin-confucian.mjs';
-import {registerRing} from './rogue-ring.mjs';
+import {registerRing, clearCorpseIndicator} from './rogue-ring.mjs';
 import {registerBloodfiend} from './sorcerer-bloodfiend.mjs';
 import {registerMao} from './warlock-mao.mjs';
 import {registerSea} from './warlock-sea.mjs';
@@ -47,9 +47,15 @@ export function registerAutomations() {
     const long=!!(data?.longRest || data?.type==='long' || data?.restType==='long');
     if(has(actor,'thumb-bullets')) await setFlag(actor,'bullets',{piercing:prof(actor)*2,burning:0,freezing:0,tiger:0,shock:0,greatTiger:0,tracer:0});
     if(has(actor,'middle-repay')) await setFlag(actor,'repayFree',Math.max(1,mod(actor,'wis')));
-    if(has(actor,'ring-path')) await setFlag(actor,'corpseStacks',0);
-    if(has(actor,'ring-refine')) await setFlag(actor,'ringSneakUses',prof(actor));
-    if(has(actor,'ring-refine')) await setFlag(actor,'ringDisplayUsed',false);
+    if(has(actor,'ring-path')) {
+      await setFlag(actor,'corpseStacks',0);
+      await clearCorpseIndicator(actor);
+    }
+    if(has(actor,'ring-refine') || has(actor,'ring-path')) {
+      await setFlag(actor,'ringSneakUses',prof(actor));
+      await setFlag(actor,'ringDisplayUsed',false);
+    }
+    if(flag(actor,'ringRoarImmune')) await setFlag(actor,'ringRoarImmune',false);
     if(has(actor,'blood-ultimate')) await setFlag(actor,'ultimateUsed',false);
     if(has(actor,'wuma-moon')) await setFlag(actor,'moonUses',prof(actor));
     if(has(actor,'mao-speed')) await setFlag(actor,'maoInitReaction',false);

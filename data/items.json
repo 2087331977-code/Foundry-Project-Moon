@@ -32,17 +32,169 @@
       "quantity": 1,
       "properties": [
         "fin",
-        "mgc"
+        "mgc",
+        "rch"
       ],
       "damage": {
-        "parts": [
-          [
-            "1d10 + @mod + 1",
-            "slashing"
-          ]
-        ]
+        "base": {
+          "number": 1,
+          "denomination": 10,
+          "bonus": "",
+          "types": [
+            "slashing",
+            "piercing"
+          ],
+          "custom": {
+            "enabled": false,
+            "formula": ""
+          },
+          "scaling": {
+            "mode": "",
+            "number": null,
+            "formula": ""
+          }
+        }
       },
-      "attackBonus": "1"
+      "type": {
+        "value": "martialM",
+        "baseItem": "glaive"
+      },
+      "proficient": 1,
+      "magicalBonus": 1,
+      "range": {
+        "value": null,
+        "long": null,
+        "reach": 10,
+        "units": "ft"
+      },
+      "activities": {
+        "pmringbrushslash": {
+          "_id": "pmringbrushslash",
+          "type": "attack",
+          "name": "画笔斩击（挥砍）",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "condition": "",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": 10,
+            "units": "ft",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "type": "creature"
+            }
+          },
+          "attack": {
+            "ability": "",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "value": "melee",
+              "classification": "weapon"
+            }
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "includeBase": true,
+            "parts": []
+          }
+        },
+        "pmringbrushpierc": {
+          "_id": "pmringbrushpierc",
+          "type": "attack",
+          "name": "画笔刺击（穿刺）",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "condition": "",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": 10,
+            "units": "ft",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "type": "creature"
+            }
+          },
+          "attack": {
+            "ability": "",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "value": "melee",
+              "classification": "weapon"
+            }
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "includeBase": true,
+            "parts": []
+          }
+        }
+      }
     },
     "flags": {
       "pm-homebrew-5e": {
@@ -94,12 +246,227 @@
         "mgc"
       ],
       "damage": {
-        "parts": [
-          [
-            "1d8 + @mod",
-            "slashing"
-          ]
-        ]
+        "base": {
+          "number": 1,
+          "denomination": 8,
+          "bonus": "",
+          "types": [
+            "slashing",
+            "bludgeoning"
+          ],
+          "custom": {
+            "enabled": false,
+            "formula": ""
+          },
+          "scaling": {
+            "mode": "",
+            "number": null,
+            "formula": ""
+          }
+        }
+      },
+      "type": {
+        "value": "natural",
+        "baseItem": ""
+      },
+      "proficient": 1,
+      "magicalBonus": 0,
+      "range": {
+        "value": null,
+        "long": null,
+        "reach": 5,
+        "units": "ft"
+      },
+      "activities": {
+        "pmringclawslash0": {
+          "_id": "pmringclawslash0",
+          "type": "attack",
+          "name": "兽爪挥砍",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "condition": "",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": 5,
+            "units": "ft",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "type": "creature"
+            }
+          },
+          "attack": {
+            "ability": "",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "value": "melee",
+              "classification": "weapon"
+            }
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "includeBase": true,
+            "parts": []
+          }
+        },
+        "pmringclawbludg0": {
+          "_id": "pmringclawbludg0",
+          "type": "attack",
+          "name": "兽爪钝击",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "condition": "",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": 5,
+            "units": "ft",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "type": "creature"
+            }
+          },
+          "attack": {
+            "ability": "",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "value": "melee",
+              "classification": "weapon"
+            }
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "includeBase": true,
+            "parts": []
+          }
+        },
+        "pmringclawbonus0": {
+          "_id": "pmringclawbonus0",
+          "type": "attack",
+          "name": "附赠动作·兽爪打击",
+          "activation": {
+            "type": "bonus",
+            "value": 1,
+            "condition": "环指 9级起",
+            "override": false
+          },
+          "consumption": {
+            "targets": [],
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            }
+          },
+          "description": {
+            "chatFlavor": ""
+          },
+          "duration": {
+            "units": "inst",
+            "value": "",
+            "concentration": false,
+            "override": false
+          },
+          "effects": [],
+          "range": {
+            "value": 5,
+            "units": "ft",
+            "override": false
+          },
+          "target": {
+            "template": {
+              "contiguous": false,
+              "units": "ft"
+            },
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "type": "creature"
+            }
+          },
+          "attack": {
+            "ability": "",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "value": "melee",
+              "classification": "weapon"
+            }
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "includeBase": true,
+            "parts": []
+          }
+        }
       }
     },
     "flags": {
